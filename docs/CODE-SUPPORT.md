@@ -17,9 +17,9 @@ Every manufacturer has its own section below, with its manufacturer-specific cod
 - On GitHub, open the outline (the list button at the top right of this page) and type the manufacturer's name into its filter box.
 - Use your browser's find (Ctrl+F, or Find in page on a phone) for a manufacturer, a model or a code such as P1326.
 
-**With manufacturer-specific codes** (30 makes, 271 codes, 321 definitions, because makers reuse code numbers for different faults):
+**With manufacturer-specific codes** (33 makes, 306 codes, 418 definitions, because makers reuse code numbers for different faults):
 
-[Acura](#acura) (7) · [Audi](#audi) (2) · [Buick](#buick) (1) · [Chevrolet](#chevrolet) (5) · [Chrysler](#chrysler) (11) · [Dodge](#dodge) (14) · [Ford](#ford) (8) · [Genesis](#genesis) (1) · [GMC](#gmc) (3) · [Holden](#holden) (1) · [Honda](#honda) (3) · [Hyundai](#hyundai) (26) · [Infiniti](#infiniti) (6) · [Isuzu](#isuzu) (2) · [Jaguar](#jaguar) (1) · [Jeep](#jeep) (5) · [Kia](#kia) (24) · [Land Rover](#land-rover) (2) · [Lexus](#lexus) (1) · [Lincoln](#lincoln) (8) · [Mazda](#mazda) (4) · [Mitsubishi](#mitsubishi) (4) · [Nissan](#nissan) (19) · [Porsche](#porsche) (86) · [Ram](#ram) (16) · [Saab](#saab) (2) · [Saturn](#saturn) (2) · [Subaru](#subaru) (13) · [Toyota](#toyota) (19) · [Volkswagen](#volkswagen) (30)
+[Acura](#acura) (7) · [Alfa Romeo](#alfa-romeo) (3) · [Audi](#audi) (2) · [Buick](#buick) (4) · [Cadillac](#cadillac) (25) · [Chevrolet](#chevrolet) (33) · [Chrysler](#chrysler) (11) · [Dodge](#dodge) (15) · [Ford](#ford) (8) · [Genesis](#genesis) (1) · [GMC](#gmc) (29) · [Holden](#holden) (1) · [Honda](#honda) (3) · [Hyundai](#hyundai) (26) · [Infiniti](#infiniti) (6) · [Isuzu](#isuzu) (2) · [Jaguar](#jaguar) (1) · [Jeep](#jeep) (11) · [Kia](#kia) (24) · [Land Rover](#land-rover) (2) · [Lexus](#lexus) (1) · [Lincoln](#lincoln) (8) · [Mazda](#mazda) (4) · [Mercedes-Benz](#mercedes-benz) (2) · [Mitsubishi](#mitsubishi) (4) · [Nissan](#nissan) (19) · [Porsche](#porsche) (86) · [Ram](#ram) (19) · [Saab](#saab) (2) · [Saturn](#saturn) (2) · [Subaru](#subaru) (13) · [Toyota](#toyota) (19) · [Volkswagen](#volkswagen) (30)
 
 **All 87 manufacturers, A to Z:**
 
@@ -92,7 +92,13 @@ Manufacturer-specific codes: 7. Each is explained only on the cars listed beside
 
 ### Alfa Romeo
 
-Manufacturer-specific codes: none yet. A manufacturer-specific code on these cars is shown with the maker's name and where to look it up.
+Manufacturer-specific codes: 3. Each is explained only on the cars listed beside it.
+
+| Code | Name | Cars | Source |
+|---|---|---|---|
+| P164E | A/C clutch relay control range/performance | Giulia 2017–2018 (2.0 turbo)<br>Stelvio 2018 (2.0 turbo) | FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA |
+| P1CEA | Boost side EVAP purge system performance | Giulia 2017–2018 (2.0 turbo)<br>Stelvio 2018 (2.0 turbo) | FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA |
+| U1008 | LIN bus 1 fault | Giulia 2017–2018 (2.0 turbo)<br>Stelvio 2018 (2.0 turbo) | FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
@@ -102,12 +108,12 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 | 166 | 1998–2007 | Yes | None yet |
 | 4C | 2013–2020 | Yes | None yet |
 | Brera / Spider | 2006–2010 | Yes | None yet |
-| Giulia | 2016–2026 | Yes | None yet |
+| Giulia | 2016–2026 | Yes | 2017–2018: 3 codes (depending on the engine) |
 | Giulietta | 2010–2020 | Yes | None yet |
 | GT | 2004–2010 | Yes | None yet |
 | GTV / Spider | 1995–2005 | Yes | None yet |
 | MiTo | 2008–2018 | Yes | None yet |
-| Stelvio | 2017–2026 | Yes | None yet |
+| Stelvio | 2017–2026 | Yes | 2018: 3 codes (depending on the engine) |
 | Tonale | 2022–2026 | Yes | None yet |
 
 [Back to the manufacturer list](#find-your-manufacturer)
@@ -220,18 +226,21 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Buick
 
-Manufacturer-specific codes: 1. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 4. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
 | P1101 | Intake air flow system performance | Encore 2016–2022 (1.4 turbo) | GM 22-NA-224: the maker's own service bulletin, filed with NHTSA |
+| P15FF | Battery monitor sensor message counter incorrect | Envision 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P305D | DC/DC converter crank control circuit high voltage | Envision 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P305E | DC/DC converter crank control circuit low voltage | Envision 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
 | Century | 1994–2005 | Yes | None yet |
 | Enclave | 2008–2026 | Yes | None yet |
 | Encore | 2013–2026 | Yes | 2016–2022: 1 code (depending on the engine) |
-| Envision | 2016–2026 | Yes | None yet |
+| Envision | 2016–2026 | Yes | 2021–2023: 3 codes |
 | LaCrosse | 2005–2019 | Yes | None yet |
 | LeSabre | 1994–2005 | Yes | None yet |
 | Lucerne | 2006–2011 | Yes | None yet |
@@ -262,16 +271,44 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Cadillac
 
-Manufacturer-specific codes: none yet. A manufacturer-specific code on these cars is shown with the maker's name and where to look it up.
+Manufacturer-specific codes: 25. Each is explained only on the cars listed beside it.
+
+| Code | Name | Cars | Source |
+|---|---|---|---|
+| P1098 | Engine coolant control valve position sensor: minimum stop fault | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P10C6 | Engine diagnostic status message counter incorrect | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P129F | Fuel pump control module: fuel pump speed signal incorrect | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P12A6 | Fuel pump control module enable circuit performance | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P15FF | Battery monitor sensor message counter incorrect | CT4 2020–2023<br>Escalade 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P1789 | Current transmission range unknown | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P189C | Transmission range command message performance | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P305D | DC/DC converter crank control circuit high voltage | CT4 2020–2023<br>Escalade 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P305E | DC/DC converter crank control circuit low voltage | CT4 2020–2023<br>Escalade 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P3187 | Fuel pump pressure performance: low pressure | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P31C3 | Stop/start system performance | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1345 | Engine computer LIN bus 1 fault | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1346 | Engine computer LIN bus 2 fault | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1347 | Engine computer LIN bus 3 fault | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1600 | Lost communication with transmission computer on engine LIN bus 1 | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1608 | Lost communication with gateway module on CAN bus 2 | CT4 2020–2023<br>CT5 2020<br>Escalade 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1609 | Lost communication with gateway module on CAN bus 3 | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U160F | Lost communication with brake control module on CAN bus 1 | CT4 2020–2023<br>CT5 2020<br>Escalade 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1610 | Lost communication with brake control module on CAN bus 2 | CT4 2020–2023<br>CT5 2020<br>Escalade 2021<br>Escalade 2023–2024 (3.0 diesel) | GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA |
+| U1611 | Lost communication with engine computer on CAN bus 2 | CT4 2020–2023<br>CT5 2020<br>Escalade 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1643 | Lost communication with transmission computer on CAN bus 2 | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U220F | Gateway module lost contact with transmission computer | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U2212 | Exhaust fluid (reductant) module lost contact with engine computer | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241C | Gateway module lost contact with engine computer on CAN bus 2 | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241D | Gateway module lost contact with engine computer on CAN bus 3 | Escalade 2023–2024 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
 | ATS | 2013–2019 | Yes | None yet |
-| CT4 | 2020–2026 | Yes | None yet |
-| CT5 | 2020–2026 | Yes | None yet |
+| CT4 | 2020–2026 | Yes | 2020–2023: 7 codes |
+| CT5 | 2020–2026 | Yes | 2020: 4 codes |
 | CTS | 2003–2019 | Yes | None yet |
 | DeVille / DTS | 1994–2011 | Yes | None yet |
-| Escalade | 1999–2026 | Yes | None yet |
+| Escalade | 1999–2026 | Yes | 2021: 7 codes · 2023–2024: 19 codes (depending on the engine) |
 | Seville | 1994–2004 | Yes | None yet |
 | SRX | 2004–2016 | Yes | None yet |
 | STS | 2005–2011 | Yes | None yet |
@@ -299,16 +336,44 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Chevrolet
 
-Manufacturer-specific codes: 5. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 33. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
+| P1098 | Engine coolant control valve position sensor: minimum stop fault | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P10C6 | Engine diagnostic status message counter incorrect | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 | P1101 | Intake rationality crosscheck out of range | Cobalt 2006 (2.0 supercharged (SS), 2.2 I4)<br>Colorado 2006 (2.8 I4)<br>Malibu 2006 (2.2 I4)<br>TrailBlazer 2006 (4.2 I6) | GM 2006 engine diagnostic parameters: the maker's own published document |
 | P1101 | Intake air flow system performance | Cruze 2016–2019 (1.4 turbo)<br>Equinox 2018–2022 (1.5 turbo)<br>Malibu 2016–2022 (1.5 turbo)<br>Trax 2019–2022 (1.4 turbo)<br>Volt 2016–2019 (1.5 plug-in hybrid) | GM 22-NA-224: the maker's own service bulletin, filed with NHTSA |
 | P1133 | Oxygen sensor insufficient switching (bank 1, sensor 1) | Cobalt 2006 (2.0 supercharged (SS), 2.2 I4)<br>Colorado 2006 (2.8 I4)<br>Malibu 2006 (2.2 I4)<br>TrailBlazer 2006 (4.2 I6) | GM 2006 engine diagnostic parameters: the maker's own published document |
+| P129F | Fuel pump control module: fuel pump speed signal incorrect | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P12A6 | Fuel pump control module enable circuit performance | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P1467 | EVAP purge pump under speed | Silverado 2019 (2.7 turbo) | GM 19-NA-148: the maker's own service bulletin, filed with NHTSA |
+| P15FF | Battery monitor sensor message counter incorrect | Colorado 2023<br>Corvette 2020<br>Silverado 2022–2023<br>Suburban 2021–2023<br>Tahoe 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
 | P1682 | Ignition 1 switch circuit 2 | Silverado 2019–2021 (5.3 V8, 6.2 V8) | GM 21-NA-032: the maker's own service bulletin, filed with NHTSA |
+| P16A1 | Sensor communication circuit high voltage | Colorado 2015–2022 (2.5 I4) | GM 18-NA-307: the maker's own service bulletin, filed with NHTSA |
+| P16A2 | Sensor communication circuit performance | Colorado 2015–2022 (2.5 I4) | GM 18-NA-307: the maker's own service bulletin, filed with NHTSA |
+| P1789 | Current transmission range unknown | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P189C | Transmission range command message performance | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 | P1B0F | Drive motor A position sensor learn incorrect | Volt 2011–2013 (1.4 plug-in hybrid) | GM PIP4871C: the maker's own service bulletin, filed with NHTSA |
 | P1B10 | Drive motor B position sensor learn incorrect | Volt 2011–2013 (1.4 plug-in hybrid) | GM PIP4871C: the maker's own service bulletin, filed with NHTSA |
+| P305D | DC/DC converter crank control circuit high voltage | Colorado 2023<br>Corvette 2020<br>Silverado 2022–2023<br>Suburban 2021–2023<br>Tahoe 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P305E | DC/DC converter crank control circuit low voltage | Colorado 2023<br>Corvette 2020<br>Silverado 2022–2023<br>Suburban 2021–2023<br>Tahoe 2021 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P3187 | Fuel pump pressure performance: low pressure | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P31C3 | Stop/start system performance | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1345 | Engine computer LIN bus 1 fault | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1346 | Engine computer LIN bus 2 fault | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1347 | Engine computer LIN bus 3 fault | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1600 | Lost communication with transmission computer on engine LIN bus 1 | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1608 | Lost communication with gateway module on CAN bus 2 | Corvette 2020–2023<br>Suburban 2021<br>Tahoe 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1609 | Lost communication with gateway module on CAN bus 3 | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U160F | Lost communication with brake control module on CAN bus 1 | Corvette 2020–2023<br>Suburban 2021<br>Tahoe 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1610 | Lost communication with brake control module on CAN bus 2 | Corvette 2020–2023<br>Silverado 2022–2025 (3.0 diesel)<br>Suburban 2021<br>Tahoe 2021<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA |
+| U1611 | Lost communication with engine computer on CAN bus 2 | Corvette 2020–2023<br>Suburban 2021<br>Tahoe 2021 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1643 | Lost communication with transmission computer on CAN bus 2 | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U220F | Gateway module lost contact with transmission computer | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U2212 | Exhaust fluid (reductant) module lost contact with engine computer | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241C | Gateway module lost contact with engine computer on CAN bus 2 | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241D | Gateway module lost contact with engine computer on CAN bus 3 | Silverado 2022–2025 (3.0 diesel)<br>Suburban 2023–2025 (3.0 diesel)<br>Tahoe 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
@@ -321,9 +386,9 @@ Manufacturer-specific codes: 5. Each is explained only on the cars listed beside
 | Cavalier | 1994–2005 | Yes | None yet |
 | Celta | 2000–2015 | Yes | None yet |
 | Cobalt | 2005–2010 | Yes | 2006: 2 codes (depending on the engine) |
-| Colorado | 2004–2026 | Yes | 2006: 2 codes (depending on the engine) |
+| Colorado | 2004–2026 | Yes | 2006: 2 codes · 2015–2022: 2 codes · 2023: 3 codes (depending on the engine) |
 | Corsa | 1994–2012 | Yes | None yet |
-| Corvette | 1994–2026 | Yes | None yet |
+| Corvette | 1994–2026 | Yes | 2020: 7 codes · 2021–2023: 4 codes |
 | Cruze | 2011–2019 | Yes | 2016–2019: 1 code (depending on the engine) |
 | Equinox | 2005–2026 | Yes | 2018–2022: 1 code (depending on the engine) |
 | Express | 1996–2026 | Yes | None yet |
@@ -338,10 +403,10 @@ Manufacturer-specific codes: 5. Each is explained only on the cars listed beside
 | Prisma | 2006–2019 | Yes | None yet |
 | S-10 | 1994–2004 | Yes | None yet |
 | Sail | 2010–2026 | Yes | None yet |
-| Silverado | 1999–2026 | Yes | 2019–2021: 1 code (depending on the engine) |
+| Silverado | 1999–2026 | Yes | 2019: 2 codes · 2020–2021: 1 code · 2022–2023: 22 codes · 2024–2025: 19 codes (depending on the engine) |
 | Spark | 2013–2022 | Yes | None yet |
-| Suburban | 1994–2026 | Yes | None yet |
-| Tahoe | 1995–2026 | Yes | None yet |
+| Suburban | 1994–2026 | Yes | 2021: 7 codes · 2022: 3 codes · 2023: 22 codes · 2024–2025: 19 codes (depending on the engine) |
+| Tahoe | 1995–2026 | Yes | 2021: 7 codes · 2023–2025: 19 codes (depending on the engine) |
 | TrailBlazer | 2002–2009 | Yes | 2006: 2 codes (depending on the engine) |
 | Trax | 2015–2026 | Yes | 2019–2022: 1 code (depending on the engine) |
 | Volt | 2011–2019 | Yes | 2011–2013: 2 codes · 2016–2019: 1 code (depending on the engine) |
@@ -461,10 +526,11 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Dodge
 
-Manufacturer-specific codes: 14. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 15. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
+| B23C3 | Stop/start disable switch 1/2 correlation | Durango 2016–2017 (3.6 V6) | FCA 18-049-20: the maker's own service bulletin, filed with NHTSA |
 | P1217 | Active exhaust valve 1 performance | Challenger 2015 (6.2 V8 supercharged)<br>Charger 2015 (6.2 V8 supercharged) | FCA 18-047-16: the maker's own service bulletin, filed with NHTSA |
 | P121B | Active exhaust valve 2 performance | Challenger 2015 (6.2 V8 supercharged)<br>Charger 2015 (6.2 V8 supercharged) | FCA 18-047-16: the maker's own service bulletin, filed with NHTSA |
 | P1239 | Engine oil temperature too low | Avenger 2011 (3.6 V6)<br>Challenger 2011–2012 (3.6 V6)<br>Charger 2011–2012 (3.6 V6)<br>Grand Caravan 2011 (3.6 V6)<br>Journey 2011 (3.6 V6) | FCA 18-085-15: the maker's own service bulletin, filed with NHTSA |
@@ -478,7 +544,7 @@ Manufacturer-specific codes: 14. Each is explained only on the cars listed besid
 | P162A | Supercharger bypass valve actuator: maximum drive exceeded | Challenger 2015 (6.2 V8 supercharged)<br>Charger 2015 (6.2 V8 supercharged) | FCA 18-047-16: the maker's own service bulletin, filed with NHTSA |
 | P162C | Supercharger bypass valve control circuit | Challenger 2015 (6.2 V8 supercharged)<br>Charger 2015 (6.2 V8 supercharged) | FCA 18-047-16: the maker's own service bulletin, filed with NHTSA |
 | P3032 | Barometric pressure sensor performance plausibility | Challenger 2016 (6.2 V8 supercharged)<br>Charger 2016 (6.2 V8 supercharged) | FCA 18-062-17: the maker's own service bulletin, filed with NHTSA |
-| U1424 | Implausible engine torque signal received | Challenger 2016 (6.2 V8 supercharged)<br>Charger 2016 (6.2 V8 supercharged) | FCA 18-062-17: the maker's own service bulletin, filed with NHTSA |
+| U1424 | Implausible engine torque signal received | Challenger 2016 (6.2 V8 supercharged)<br>Charger 2016 (6.2 V8 supercharged)<br>Durango 2017 (3.6 V6, 5.7 V8) | FCA 18-062-17, 18-049-20: the maker's own service bulletins, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
@@ -487,7 +553,7 @@ Manufacturer-specific codes: 14. Each is explained only on the cars listed besid
 | Challenger | 2008–2023 | Yes | 2011–2012: 1 code · 2015: 11 codes · 2016: 2 codes (depending on the engine) |
 | Charger | 2006–2023 | Yes | 2011–2012: 1 code · 2015: 11 codes · 2016: 2 codes (depending on the engine) |
 | Dakota | 1994–2011 | Yes | None yet |
-| Durango | 1998–2026 | Yes | None yet |
+| Durango | 1998–2026 | Yes | 2016: 1 code · 2017: 2 codes (depending on the engine) |
 | Grand Caravan | 1994–2020 | Yes | 2011: 1 code (depending on the engine) |
 | Intrepid | 1994–2004 | Yes | None yet |
 | Journey | 2009–2020 | Yes | 2011: 1 code (depending on the engine) |
@@ -650,24 +716,50 @@ Manufacturer-specific codes: 1. Each is explained only on the cars listed beside
 
 ### GMC
 
-Manufacturer-specific codes: 3. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 29. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
+| P1098 | Engine coolant control valve position sensor: minimum stop fault | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P10C6 | Engine diagnostic status message counter incorrect | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 | P1101 | Intake rationality crosscheck out of range | Canyon 2006 (2.8 I4)<br>Envoy 2006 (4.2 I6) | GM 2006 engine diagnostic parameters: the maker's own published document |
 | P1101 | Intake air flow system performance | Terrain 2018–2022 (1.5 turbo) | GM 22-NA-224: the maker's own service bulletin, filed with NHTSA |
 | P1133 | Oxygen sensor insufficient switching (bank 1, sensor 1) | Canyon 2006 (2.8 I4)<br>Envoy 2006 (4.2 I6) | GM 2006 engine diagnostic parameters: the maker's own published document |
+| P129F | Fuel pump control module: fuel pump speed signal incorrect | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P12A6 | Fuel pump control module enable circuit performance | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P1467 | EVAP purge pump under speed | Sierra 2019 (2.7 turbo) | GM 19-NA-148: the maker's own service bulletin, filed with NHTSA |
+| P15FF | Battery monitor sensor message counter incorrect | Canyon 2023<br>Sierra 2022–2023<br>Yukon 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
 | P1682 | Ignition 1 switch circuit 2 | Sierra 2019–2021 (5.3 V8, 6.2 V8) | GM 21-NA-032: the maker's own service bulletin, filed with NHTSA |
+| P1789 | Current transmission range unknown | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P189C | Transmission range command message performance | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P305D | DC/DC converter crank control circuit high voltage | Canyon 2023<br>Sierra 2022–2023<br>Yukon 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P305E | DC/DC converter crank control circuit low voltage | Canyon 2023<br>Sierra 2022–2023<br>Yukon 2021–2023 | GM 22-NA-214: the maker's own service bulletin, filed with NHTSA |
+| P3187 | Fuel pump pressure performance: low pressure | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| P31C3 | Stop/start system performance | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1345 | Engine computer LIN bus 1 fault | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1346 | Engine computer LIN bus 2 fault | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1347 | Engine computer LIN bus 3 fault | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1600 | Lost communication with transmission computer on engine LIN bus 1 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U1608 | Lost communication with gateway module on CAN bus 2 | Yukon 2021–2023 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1609 | Lost communication with gateway module on CAN bus 3 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U160F | Lost communication with brake control module on CAN bus 1 | Yukon 2021–2023 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1610 | Lost communication with brake control module on CAN bus 2 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2021–2023<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA |
+| U1611 | Lost communication with engine computer on CAN bus 2 | Yukon 2021–2023 | GM 23-NA-206: the maker's own service bulletin, filed with NHTSA |
+| U1643 | Lost communication with transmission computer on CAN bus 2 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U220F | Gateway module lost contact with transmission computer | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U2212 | Exhaust fluid (reductant) module lost contact with engine computer | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241C | Gateway module lost contact with engine computer on CAN bus 2 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
+| U241D | Gateway module lost contact with engine computer on CAN bus 3 | Sierra 2022–2025 (3.0 diesel)<br>Yukon 2023–2025 (3.0 diesel) | GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
 | Acadia | 2007–2026 | Yes | None yet |
-| Canyon | 2004–2026 | Yes | 2006: 2 codes (depending on the engine) |
+| Canyon | 2004–2026 | Yes | 2006: 2 codes · 2023: 3 codes (depending on the engine) |
 | Envoy | 2000–2009 | Yes | 2006: 2 codes (depending on the engine) |
 | Savana | 1996–2026 | Yes | None yet |
-| Sierra | 1994–2026 | Yes | 2019–2021: 1 code (depending on the engine) |
+| Sierra | 1994–2026 | Yes | 2019: 2 codes · 2020–2021: 1 code · 2022–2023: 22 codes · 2024–2025: 19 codes (depending on the engine) |
 | Terrain | 2010–2026 | Yes | 2018–2022: 1 code (depending on the engine) |
-| Yukon | 1994–2026 | Yes | None yet |
+| Yukon | 1994–2026 | Yes | 2021–2022: 7 codes · 2023: 25 codes · 2024–2025: 19 codes (depending on the engine) |
 
 [Back to the manufacturer list](#find-your-manufacturer)
 
@@ -930,14 +1022,20 @@ Manufacturer-specific codes: 1. Each is explained only on the cars listed beside
 
 ### Jeep
 
-Manufacturer-specific codes: 5. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 11. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
+| B23C3 | Stop/start disable switch 1/2 correlation | Grand Cherokee 2016–2017 (3.6 V6) | FCA 18-049-20: the maker's own service bulletin, filed with NHTSA |
 | C1252 | Vacuum pump control circuit performance or incorrect operation | Cherokee / Liberty 2019 (2.0 turbo) | FCA 18-161-22: the maker's own service bulletin, filed with NHTSA |
 | P152F | Engine hood switch 1 and 2 correlation | Cherokee / Liberty 2019 (2.0 turbo) | FCA 18-161-22: the maker's own service bulletin, filed with NHTSA |
+| P16F0 | Hybrid control processor SPI communication hardware fault | Grand Cherokee 2023 (2.0 turbo plug-in hybrid (4xe)) | FCA TSB 18-001-24 and 08-013-24: the maker's own service bulletin, filed with NHTSA |
+| P1B0F | Drive motor A position sensor offset incorrect | Grand Cherokee 2023–2024 (2.0 turbo plug-in hybrid (4xe))<br>Wrangler 2023–2024 (2.0 turbo plug-in hybrid (4xe)) | FCA TSB 08-144-24: the maker's own service bulletin, filed with NHTSA |
+| P1CEA | Boost side EVAP purge system performance | Grand Cherokee 2022–2023 (2.0 turbo plug-in hybrid (4xe)) | FCA TSB 25-002-23: the maker's own service bulletin, filed with NHTSA |
 | P1D73 | Active grille shutter performance | Cherokee / Liberty 2019 (2.0 turbo) | FCA 18-161-22: the maker's own service bulletin, filed with NHTSA |
+| P1DB7 | Torque converter clutch performance | Wrangler 2024 (3.6 V6) | FCA TSB 21-020-25 REV. A: the maker's own service bulletin, filed with NHTSA |
 | P1DD2 | Torque request signal from gearbox denied | Compass 2018 (2.4 I4) | FCA 18-091-19: the maker's own service bulletin, filed with NHTSA |
+| U1424 | Implausible engine torque signal received | Grand Cherokee 2017 (3.6 V6, 5.7 V8) | FCA 18-049-20: the maker's own service bulletin, filed with NHTSA |
 | U1428 | Inaccurate engine torque received | Compass 2018 (2.4 I4) | FCA 18-091-19: the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
@@ -946,11 +1044,11 @@ Manufacturer-specific codes: 5. Each is explained only on the cars listed beside
 | Commander | 2006–2010 | Yes | None yet |
 | Compass | 2007–2026 | Yes | 2018: 2 codes (depending on the engine) |
 | Gladiator | 2020–2026 | Yes | None yet |
-| Grand Cherokee | 1994–2026 | Yes | None yet |
+| Grand Cherokee | 1994–2026 | Yes | 2016: 1 code · 2017: 2 codes · 2022: 1 code · 2023: 3 codes · 2024: 1 code (depending on the engine) |
 | Patriot | 2007–2017 | Yes | None yet |
 | Renegade | 2015–2026 | Yes | None yet |
 | Wagoneer | 2022–2026 | Yes | None yet |
-| Wrangler | 1997–2026 | Yes | None yet |
+| Wrangler | 1997–2026 | Yes | 2023: 1 code · 2024: 2 codes (depending on the engine) |
 
 [Back to the manufacturer list](#find-your-manufacturer)
 
@@ -1307,21 +1405,26 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Mercedes-Benz
 
-Manufacturer-specific codes: none yet. A manufacturer-specific code on these cars is shown with the maker's name and where to look it up.
+Manufacturer-specific codes: 2. Each is explained only on the cars listed beside it.
+
+| Code | Name | Cars | Source |
+|---|---|---|---|
+| P1CE5 | Injector quantity adjustment found a lean mixture | A-Class 2019–2022 (2.0 turbo)<br>C-Class 2019–2023 (2.0 turbo)<br>CLA 2020–2022 (2.0 turbo)<br>E-Class 2018–2023 (2.0 turbo)<br>GLA 2021–2022 (2.0 turbo)<br>GLC 2020–2023 (2.0 turbo)<br>GLE / M-Class 2020–2023 (2.0 turbo) | Mercedes-Benz USA emission extended warranty letters (exhaust valve assembly 2023-08-04; M264 cylinder head 2026-01-09): the maker's own service bulletin, filed with NHTSA |
+| P1CEF | Injector quantity adjustment for cylinder balancing near its upper limit | A-Class 2019–2022 (2.0 turbo)<br>C-Class 2019–2023 (2.0 turbo)<br>CLA 2020–2022 (2.0 turbo)<br>E-Class 2018–2023 (2.0 turbo)<br>GLA 2021–2022 (2.0 turbo)<br>GLC 2020–2023 (2.0 turbo)<br>GLE / M-Class 2020–2023 (2.0 turbo) | Mercedes-Benz USA emission extended warranty letters (exhaust valve assembly 2023-08-04; M264 cylinder head 2026-01-09): the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
-| A-Class | 1997–2026 | Yes | None yet |
+| A-Class | 1997–2026 | Yes | 2019–2022: 2 codes (depending on the engine) |
 | B-Class | 2005–2026 | Yes | None yet |
-| C-Class | 1994–2026 | Yes | None yet |
-| CLA | 2013–2026 | Yes | None yet |
+| C-Class | 1994–2026 | Yes | 2019–2023: 2 codes (depending on the engine) |
+| CLA | 2013–2026 | Yes | 2020–2022: 2 codes (depending on the engine) |
 | CLK | 1997–2010 | Yes | None yet |
 | CLS | 2004–2026 | Yes | None yet |
-| E-Class | 1994–2026 | Yes | None yet |
+| E-Class | 1994–2026 | Yes | 2018–2023: 2 codes (depending on the engine) |
 | G-Class | 1994–2026 | Yes | None yet |
-| GLA | 2014–2026 | Yes | None yet |
-| GLC | 2015–2026 | Yes | None yet |
-| GLE / M-Class | 1998–2026 | Yes | None yet |
+| GLA | 2014–2026 | Yes | 2021–2022: 2 codes (depending on the engine) |
+| GLC | 2015–2026 | Yes | 2020–2023: 2 codes (depending on the engine) |
+| GLE / M-Class | 1998–2026 | Yes | 2020–2023: 2 codes (depending on the engine) |
 | GLS / GL | 2006–2026 | Yes | None yet |
 | S-Class | 1994–2026 | Yes | None yet |
 | SL | 1994–2026 | Yes | None yet |
@@ -1734,13 +1837,14 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Ram
 
-Manufacturer-specific codes: 16. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 19. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
 | P1451 | Diesel particulate filter system performance | 2500 / 3500 2013 (6.7 diesel)<br>2500 / 3500 2015 (6.7 diesel) | FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA |
 | P1775 | Solenoid switch valve latched in TCC position | 2500 / 3500 2013 (6.7 diesel) | FCA 18-018-13: the maker's own service bulletin, filed with NHTSA |
 | P1776 | Solenoid switch valve latched in LR position | 2500 / 3500 2013 (6.7 diesel) | FCA 18-018-13: the maker's own service bulletin, filed with NHTSA |
+| P1B13 | Park-by-wire: unintended out-of-park position | 1500 2015 (3.6 V6) | FCA 21-036-16: the maker's own service bulletin, filed with NHTSA |
 | P1B14 | Park-by-wire: unintended park position | 1500 2020–2021 (6.2 supercharged V8 (TRX)) | FCA 09-003-21: the maker's own service bulletin, filed with NHTSA |
 | P1C55 | NOx sensor intermittent (bank 1, sensor 1) | 2500 / 3500 2015 (6.7 diesel) | FCA 18-076-22: the maker's own service bulletin, filed with NHTSA |
 | P1C70 | Exhaust fluid (SCR) error detected: engine disabled | 2500 / 3500 2013 (6.7 diesel) | FCA 18-018-13: the maker's own service bulletin, filed with NHTSA |
@@ -1751,13 +1855,15 @@ Manufacturer-specific codes: 16. Each is explained only on the cars listed besid
 | P1D95 | Gearbox clutch failure, undetermined | 1500 2020–2021 (6.2 supercharged V8 (TRX)) | FCA 09-003-21: the maker's own service bulletin, filed with NHTSA |
 | P1D99 | Incorrect gear ratio: clutch B or E defective | 1500 2020–2021 (6.2 supercharged V8 (TRX)) | FCA 09-003-21: the maker's own service bulletin, filed with NHTSA |
 | P1D9A | Incorrect gear ratio: clutch C or D defective | 1500 2020–2021 (6.2 supercharged V8 (TRX)) | FCA 09-003-21: the maker's own service bulletin, filed with NHTSA |
+| P1DB7 | Torque converter clutch performance | 1500 2022–2023 (3.6 V6) | FCA TSB 21-010-24: the maker's own service bulletin, filed with NHTSA |
+| P1DCD | Gearbox monitoring processor: multiple clutches locked up | 1500 2015 (3.6 V6) | FCA 21-036-16: the maker's own service bulletin, filed with NHTSA |
 | U110E | Lost ambient temperature message | 2500 / 3500 2013 (6.7 diesel)<br>2500 / 3500 2015 (6.7 diesel) | FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA |
 | U1421 | Implausible ignition key-off time received | 2500 / 3500 2013 (6.7 diesel)<br>2500 / 3500 2015 (6.7 diesel) | FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA |
 | U1A24 | Lost communication with ammonia sensor | 2500 / 3500 2013 (6.7 diesel) | FCA 18-091-16: the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
-| 1500 | 2010–2026 | Yes | 2020–2021: 8 codes (depending on the engine) |
+| 1500 | 2010–2026 | Yes | 2015: 2 codes · 2020–2021: 8 codes · 2022–2023: 1 code (depending on the engine) |
 | 2500 / 3500 | 2010–2026 | Yes | 2013: 7 codes · 2015: 4 codes (depending on the engine) |
 | ProMaster | 2014–2026 | Yes | None yet |
 
