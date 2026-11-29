@@ -39,15 +39,18 @@ class ObdConnectionService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        CrashCatcher.install(this)
         createChannel()
-        try {
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, build(ObdSession.state.value), foregroundType())
-        } catch (e: RuntimeException) {
-            // Android can refuse a foreground service (for example started from the background on
-            // Android 12+). The connection still works while the app or Android Auto is open.
+        // Started with startForegroundService, this service must call startForeground: if it stops
+        // without doing so, Android closes the whole app ("did not then call startForeground"). So
+        // when the full type is refused (location needs its permission while the app is on screen),
+        // it tries again as a plain connected-device service, which needs nothing more.
+        if (!goForeground(foregroundType()) && (foregroundType() == plainType() || !goForeground(plainType()))) {
+            // Refused both ways. The connection still works while the app or Android Auto is open.
             stopSelf()
             return
         }
+        running = true
 
         scope.launch {
             ObdSession.state.collect { s ->
@@ -64,6 +67,17 @@ class ObdConnectionService : Service() {
             }
         }
     }
+
+    /** Shows the notification and makes this a foreground service of [type]; false if Android refused. */
+    private fun goForeground(type: Int): Boolean = try {
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, build(ObdSession.state.value), type)
+        true
+    } catch (e: RuntimeException) {
+        android.util.Log.w("OBD2Service", "foreground refused (type $type): ${e.javaClass.simpleName}: ${e.message?.take(120)}")
+        false
+    }
+
+    private fun plainType(): Int = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) 0 else ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
 
     /** Connected device, plus location only while a recorded drive is saving its route. */
     private fun foregroundType(): Int {
@@ -82,7 +96,7 @@ class ObdConnectionService : Service() {
         } else if (idle()) finish()
         else if (LocationFeed.running) {
             // A drive started recording its route: keep the location going with the screen off.
-            try { ServiceCompat.startForeground(this, NOTIFICATION_ID, build(ObdSession.state.value), foregroundType()) } catch (ignored: RuntimeException) {}
+            goForeground(foregroundType())
         }
         return START_NOT_STICKY
     }
@@ -94,6 +108,7 @@ class ObdConnectionService : Service() {
     }
 
     override fun onDestroy() {
+        running = false
         scope.cancel()
         // A refresh posted just as the service was stopping would otherwise stay on screen
         // as an ordinary notification, with a Disconnect button that does nothing.
@@ -162,7 +177,16 @@ class ObdConnectionService : Service() {
             }
         }
 
+        /**
+         * True once the service is up and in the foreground. Until then it isn't stopped from
+         * outside: stopping a service Android is still starting with startForegroundService, before it
+         * could call startForeground, closes the whole app. It stops itself instead, straight after
+         * going foreground, when it finds nothing left to do (a connection that failed at once).
+         */
+        @Volatile private var running = false
+
         fun stop(context: Context) {
+            if (!running) return
             context.stopService(Intent(context, ObdConnectionService::class.java))
         }
     }

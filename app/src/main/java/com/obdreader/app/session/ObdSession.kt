@@ -41,6 +41,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -122,6 +123,8 @@ object ObdSession {
     const val VOLTAGE_KEY = "VOLT"
     const val IDLE_HINT = "Plug your adapter into the car and turn the ignition on, or try demo mode."
     private const val MAX_LOG_LINES = 200
+    /** Shown when the connection stopped over a problem in the app itself, not the adapter or the car. */
+    const val UNEXPECTED_ERROR = "Something went wrong in the app while talking to the adapter. Tap Connect to try again. If it keeps happening, share the adapter log from the Diagnostics tab with the app's developer."
     private const val FIRST_CODE_CHECK_MS = 8_000L
     private const val MISSES_BEFORE_NA = 3
     /** How often the codes are read again while connected, so a new one shows up within half a minute. */
@@ -148,7 +151,22 @@ object ObdSession {
     /** Every reading as it arrives, with its time. */
     val samples: SharedFlow<Sample> = _samples.asSharedFlow()
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    /**
+     * Anything the connection didn't expect ends that connection with a message instead of closing
+     * the whole app (an error left uncaught in a coroutine closes it). The connection's own job
+     * normally handles every error itself; this is the safety net under it.
+     */
+    private val safetyNet = CoroutineExceptionHandler { _, e ->
+        android.util.Log.e("OBD2Session", "connection error nothing caught", e)
+        appendLog("= Something went wrong in the app (${e.javaClass.simpleName}), so it stopped this connection")
+        try { transport?.close() } catch (ignored: Throwable) { }
+        client = null
+        transport = null
+        _state.value = State(phase = Phase.ERROR, title = "Couldn't connect", detail = UNEXPECTED_ERROR)
+        appContext?.let { ObdConnectionService.stop(it) }
+    }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safetyNet)
 
     @Volatile
     var client: ElmClient? = null
@@ -176,6 +194,7 @@ object ObdSession {
         if (isActive) return
         val app = context.applicationContext
         appContext = app
+        CrashCatcher.install(app)
         val prefs = AppPrefs.of(app)
         // A replayed recording is like the demo car: nothing is saved as this car's history.
         val isDemo = t is DemoTransport || t is ReplayTransport
