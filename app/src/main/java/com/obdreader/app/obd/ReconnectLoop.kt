@@ -60,6 +60,10 @@ class ReconnectLoop<L>(
                 throw e
             } catch (e: Exception) {
                 lastError = e
+            } catch (e: Throwable) {
+                // Not an exception but an error (out of memory, say): it ends this connection like
+                // any other failure, with a message, instead of closing the whole app.
+                lastError = UnexpectedError(e)
             } finally {
                 close(current)
             }
@@ -84,3 +88,8 @@ class ReconnectLoop<L>(
         }
     }
 }
+
+/** A connection that ended over an error in the app itself (not an exception), carried as one so it can be shown. */
+class UnexpectedError(cause: Throwable) : Exception(
+    "Something went wrong in the app while talking to the adapter (${cause.javaClass.simpleName}). Tap Connect to try again.", cause,
+)

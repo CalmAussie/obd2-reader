@@ -504,6 +504,9 @@ open class MainActivity : AppCompatActivity() {
         // Drawn again in another style while connected: the traces carry on from the last 30 seconds.
         seedDashTraces()
         if (savedInstanceState == null) Exports.cleanUp(this) // shared reports and logs are temporary copies
+        com.obdreader.app.session.CrashCatcher.install(this)
+        // The app closed unexpectedly last time: offer the report (after the clean-up above, which would delete its copy).
+        if (savedInstanceState == null) offerCrashReport()
 
         bottomNav.setOnItemSelectedListener { item ->
             showPage(item.itemId)

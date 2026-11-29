@@ -110,7 +110,13 @@ class ElmClient(
         for (p in attempts) {
             val proto = ObdProtocols.byCode(p)
             onProgress(if (proto == null) "Searching for the car's protocol…" else "Trying ${proto.name}…")
-            command("ATSP$p")
+            // A busy adapter can miss this (an STN chip still finishing the last protocol's search):
+            // that's one protocol not tried, not the end of the search.
+            try {
+                command("ATSP$p")
+            } catch (e: AdapterTimeoutException) {
+                continue
+            }
             val probe = try {
                 // The first request wakes the car's ECU; K-line protocols take several seconds.
                 val wait = when {
