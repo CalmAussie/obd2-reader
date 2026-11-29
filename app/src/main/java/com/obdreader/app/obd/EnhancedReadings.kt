@@ -74,8 +74,37 @@ object EnhancedReadings {
         r("toyota.fuel_litres", "Fuel in the tank", "Instrument cluster", "7C0", "2129", "L", 1) { b -> u(b, 0, 1)?.div(2) },
     )
 
+    private const val TCM = "Transmission"
+
+    /**
+     * Subaru's CVT (Lineartronic) and all-wheel-drive readings. Owners have found them under different
+     * numbers on different cars, so each is listed under every number it's been found under, best
+     * known first: the transmission computer at 7E1 on 2013–2022 CVT cars, then at 7A3 on newer ones.
+     * They share an id, and only the first that answers is shown (see [shown]).
+     */
     private val SUBARU = listOf(
-        r("subaru.trans_temp", "Transmission fluid temperature", "Transmission", "7A3", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7E1", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221017", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7A3", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7A3", "221017", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7E1", "22113E", "", 2) { b -> u(b, 0, 2)?.div(256) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7E1", "2230DA", "", 2) { b -> u(b, 0, 2)?.div(255) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7A3", "2230DA", "", 2) { b -> u(b, 0, 2)?.div(255) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7E1", "221146", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7E1", "22300E", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7A3", "22300E", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7E1", "221138", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7E1", "2230D0", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7A3", "2230D0", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7E1", "2210CB", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7E1", "221067", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7A3", "221067", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7E1", "2210C8", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7E1", "221045", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7A3", "221045", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7E1", "2210C9", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7E1", "221065", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7A3", "221065", "%", 0) { b -> u(b, 0, 1)?.div(2) },
         r("subaru.maf", "Airflow (engine computer)", PCM, "7A2", "2212ED", "g/s", 2) { b -> u(b, 0, 2)?.div(100) },
     )
 
@@ -118,6 +147,16 @@ object EnhancedReadings {
         if (m == "opel / vauxhall" || m == "opel" || m == "vauxhall") list += OPEL
         return list
     }
+
+    /**
+     * The readings to show, from [values] read for [tried]: those that answered, and for a reading
+     * listed under several numbers, only the first that answered.
+     */
+    fun shown(tried: List<Reading>, values: Map<Reading, Double?>): List<Reading> =
+        tried.filter { values[it] != null }.distinctBy { it.id }
+
+    /** How many different readings [tried] holds: one listed under several numbers counts once. */
+    fun known(tried: List<Reading>): Int = tried.distinctBy { it.id }.size
 
     /** Every reading, for tests. */
     val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + LEAF + ZOE + OPEL

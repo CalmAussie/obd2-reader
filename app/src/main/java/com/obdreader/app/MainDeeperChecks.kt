@@ -547,7 +547,8 @@ internal suspend fun MainActivity.showEnhanced() {
     val volvo = ObdSession.isVolvoD3B0(this)
     val volvoKm = if (volvo) ObdSession.readVolvoMileage() else null
     if (volvo) android.util.Log.i("OBD2Deep", "volvo mileage: " + (volvoKm?.let { String.format(Locale.US, "%.0f km", it) } ?: "none"))
-    val answered = tried.filter { first[it] != null }
+    val answered = EnhancedReadings.shown(tried, first)
+    val known = EnhancedReadings.known(tried)
     android.util.Log.i("OBD2Deep", "enhanced: tried ${tried.size}, answered " + answered.joinToString(", ") { "${it.name}=${first[it]?.let(it::format)}" }.ifEmpty { "none" })
     val values = mutableMapOf<EnhancedReadings.Reading, TextView>()
     infoSheet(getString(R.string.enhanced_title)) { heading, line, body ->
@@ -570,7 +571,7 @@ internal suspend fun MainActivity.showEnhanced() {
         when {
             volvo && tried.isEmpty() -> {}
             tried.isEmpty() -> line("No manufacturer readings are known for ${make ?: "this make"} yet. Module information, below, works on every make.", true)
-            answered.isEmpty() -> line("Your car didn't answer any of the ${tried.size} readings known for ${make ?: "its make"}. Not every model has them.", true)
+            answered.isEmpty() -> line("Your car didn't answer any of the $known readings known for ${make ?: "its make"}. Not every model has them.", true)
             else -> answered.forEach { r ->
                 body.addView(LinearLayout(this).apply {
                     orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(6f).toInt(), 0, 0)
@@ -586,7 +587,7 @@ internal suspend fun MainActivity.showEnhanced() {
                 })
             }
         }
-        if (answered.isNotEmpty() && answered.size < tried.size) line("${tried.size - answered.size} more known for your make weren't answered by your car.", true)
+        if (answered.isNotEmpty() && answered.size < known) line("${known - answered.size} more known for your make weren't answered by your car.", true)
         if (tried.isNotEmpty()) line(getString(R.string.enhanced_source), true)
         heading("Module information")
         line("Part numbers, software versions and the VIN each module holds, read with the standard identifiers every make's modules use.", true)
