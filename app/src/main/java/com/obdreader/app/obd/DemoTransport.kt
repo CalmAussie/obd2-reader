@@ -131,7 +131,10 @@ class DemoTransport(
             // temperatures, the since-cleared counters and the usual dashboard readings.
             0x00 -> "BE3FA813"
             0x20 -> "B007E015"
-            0x40 -> "FEDCC014"
+            0x40 -> "FEDCC015"
+            // Beyond 60: just the gear ratio (A4) and the odometer (A6).
+            0x60, 0x80 -> "00000001"
+            0xA0 -> "14000000"
             0x0C -> two((rpm * 4).toInt())
             0x0D -> one(DemoTestHooks.fixedSpeed?.toDouble() ?: (drive * 95))
             0x11 -> one(pct(12 + drive * 70))
@@ -189,6 +192,9 @@ class DemoTransport(
             0x49 -> one(pct(15 + drive * 65))
             0x4A -> one(pct(7.5 + drive * 32.5))
             0x4C -> one(pct(5 + drive * 70))
+            // A gear ratio that steps down as the car speeds up, and the odometer at 84,213 km.
+            0xA4 -> "02" + "00" + two((when { drive < 0.15 -> 3.538; drive < 0.4 -> 2.06; drive < 0.7 -> 1.404; else -> 1.0 } * 1000).toInt())
+            0xA6 -> String.format(Locale.US, "%08X", 842_130 + (t / 30).toInt())
             0x4D -> two(9)
             0x4E -> two(41)
             0x51 -> "01"

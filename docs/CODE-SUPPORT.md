@@ -2080,7 +2080,7 @@ Manufacturer-specific codes: 14. Each is explained only on the cars listed besid
 | U122E | Lost communication with a door mirror module | Liberty / Legacy 2020<br>Outback 2020 | Subaru TechTIPS January 2020: the maker's own technician newsletter, filed with NHTSA |
 | U122F | Lost communication with a door mirror module | Liberty / Legacy 2020<br>Outback 2020 | Subaru TechTIPS January 2020: the maker's own technician newsletter, filed with NHTSA |
 | U1235 | Lost communication with EyeSight | Ascent 2020<br>Impreza 2020 | Subaru TechTIPS February 2021: the maker's own technician newsletter, filed with NHTSA |
-| U1566 | Multi-View system data abnormality | Ascent 2023–2024<br>Forester 2025<br>Crosstrek / XV 2024<br>Impreza 2024<br>Liberty / Legacy 2023–2025<br>Outback 2023–2025 | Subaru 15-305-22R: the maker's own service bulletin, filed with NHTSA |
+| U1566 | Multi-View system data fault | Ascent 2023–2024<br>Forester 2025<br>Crosstrek / XV 2024<br>Impreza 2024<br>Liberty / Legacy 2023–2025<br>Outback 2023–2025 | Subaru 15-305-22R: the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|

@@ -169,7 +169,7 @@ class MoreReadingsTest {
         val c = ElmClient(DemoTransport().apply { open() })
         val supported = c.supportedPids()!!
         val listed = Pids.extra.filter { it.number in supported }
-        assertEquals(listOf("03", "06", "07", "15", "1F", "23", "24", "32", "3C", "3E", "42", "43", "44", "45", "47", "49", "4A", "4C", "51", "52", "5E"), listed.map { it.hex }.sorted())
+        assertEquals(listOf("03", "06", "07", "15", "1F", "23", "24", "32", "3C", "3E", "42", "43", "44", "45", "47", "49", "4A", "4C", "51", "52", "5E", "A4", "A6"), listed.map { it.hex }.sorted())
         for (chunk in listed.chunked(ElmClient.MAX_MULTI_PIDS)) {
             val got = c.readPids(chunk)
             chunk.forEach { p -> assertNotNull("demo answers ${p.hex}", got[p]) }

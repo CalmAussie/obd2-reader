@@ -2639,7 +2639,7 @@ internal object MakerCodeData {
                 f(2024, 2024, "Impreza|Crosstrek"),
                 f(2023, 2025, "Legacy|Outback"),
             ),
-            "Multi-View system data abnormality",
+            "Multi-View system data fault",
             "Subaru's definition: a data fault has been reported for the Multi-View system. Subaru's bulletin for these cars says the code can be set when there's no real fault, and lists it among the problems an infotainment software update fixes.",
             L,
             listOf("The infotainment unit's software, which Subaru's bulletin says can set this code falsely", "A genuine fault in the Multi-View system or its wiring"),

@@ -113,7 +113,7 @@ object Pids {
             // A bit 1 says whether the ratio is given; CD is the ratio of the gear engaged, in thousandths.
             if (b[0] and 0x02 == 0) Double.NaN else (b[2] * 256 + b[3]) / 1000.0
         },
-        Pid(0xA5, "Diesel exhaust fluid dosing", "%", 1, 4, false, 0.0, 100.0, null) { b ->
+        Pid(0xA5, "AdBlue (DEF) dosing", "%", 1, 4, false, 0.0, 100.0, null) { b ->
             // A bit 0 says whether dosing is reported; B is the commanded dosing in half per cent.
             if (b[0] and 0x01 == 0) Double.NaN else b[1] / 2.0
         },
@@ -177,7 +177,12 @@ object Pids {
                 "After the catalytic converter, it should stay fairly steady. If it flicks like the first sensor, the converter may be tired."
             in 0x24..0x2B -> "1.00 is the ideal mixture: below 1 is rich (extra fuel), above 1 lean (extra air). Diesels, and some petrol engines cruising, run lean on purpose."
             in 0x34..0x3B -> "The current the sensor pumps to read the mixture: about 0 mA at the ideal mixture, negative when rich, positive when lean."
+            0x43 -> "How much air the engine takes in for its size. It can go past 100 % on a turbo engine."
             0x44 -> "The mixture the engine computer is aiming for: 1.00 is the ideal mixture, below 1 rich, above 1 lean."
+            0x45 -> "The throttle measured from where it rests when released, so 0 % is closed."
+            0x47, 0x48 -> "Another sensor on the same throttle, which the engine computer checks against the first."
+            0x49, 0x4A, 0x4B -> "Another sensor on the same accelerator pedal, which the engine computer checks against the others."
+            0x5A -> "The accelerator pedal measured from where it rests when released, so 0 % is not pressed."
             0xA4 -> "The ratio of the gear the gearbox is in, as the car reports it: higher in low gears, lower in high gears."
             0xA6 -> "The distance the car has covered, as the engine computer stores it. A replaced computer may show a different figure from the dashboard."
             else -> null
