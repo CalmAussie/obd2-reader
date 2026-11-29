@@ -3,5 +3,6 @@
      and shared files never leave the phone unless you share them yourself. -->
 <full-backup-content>
     <exclude domain="file" path="logs/" />
+    <exclude domain="file" path="crash/" />
     <exclude domain="root" path="cache/" />
 </full-backup-content>

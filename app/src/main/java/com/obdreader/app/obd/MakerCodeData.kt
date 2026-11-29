@@ -53,6 +53,8 @@ internal object MakerCodeData {
         dodge(sink)
         ram(sink)
         porsche(sink)
+        alfaRomeo(sink)
+        mercedesBenz(sink)
     }
 
     private fun kia(sink: Sink) = with(sink) {
@@ -978,6 +980,800 @@ internal object MakerCodeData {
             listOf("Reduced engine power", "Hesitation", "A rough idle"),
             listOf("Check the large hose from the intercooler is firmly clamped onto the throttle body", "Look for other loose or split intake and turbo hoses", "Have the air flow sensor readings checked if the hoses are sound"),
             "GM PIP5651F (wording from GM 22-NA-224): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P12A6", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Fuel pump control module enable circuit performance",
+            "GM's definition: the engine computer has found a fault in the circuit that switches on the fuel pump control module. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A fault in the fuel pump control module or its wiring"),
+            listOf("Check-engine light on", "Long cranking, rough running or the engine cutting out"),
+            listOf("If the engine cuts out or won't start, don't keep cranking; have it checked", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P12A6", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Fuel pump control module enable circuit performance",
+            "GM's definition: the engine computer has found a fault in the circuit that switches on the fuel pump control module. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A fault in the fuel pump control module or its wiring"),
+            listOf("Check-engine light on", "Long cranking, rough running or the engine cutting out"),
+            listOf("If the engine cuts out or won't start, don't keep cranking; have it checked", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P12A6", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Fuel pump control module enable circuit performance",
+            "GM's definition: the engine computer has found a fault in the circuit that switches on the fuel pump control module. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A fault in the fuel pump control module or its wiring"),
+            listOf("Check-engine light on", "Long cranking, rough running or the engine cutting out"),
+            listOf("If the engine cuts out or won't start, don't keep cranking; have it checked", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P129F", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Fuel pump control module: fuel pump speed signal incorrect",
+            "GM's definition: the fuel pump control module's report of the fuel pump's speed doesn't make sense to the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A failing fuel pump or control module"),
+            listOf("Check-engine light on", "Hesitation, low power or the engine cutting out"),
+            listOf("Note whether it happens with low fuel or on rough roads", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P129F", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Fuel pump control module: fuel pump speed signal incorrect",
+            "GM's definition: the fuel pump control module's report of the fuel pump's speed doesn't make sense to the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A failing fuel pump or control module"),
+            listOf("Check-engine light on", "Hesitation, low power or the engine cutting out"),
+            listOf("Note whether it happens with low fuel or on rough roads", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P129F", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Fuel pump control module: fuel pump speed signal incorrect",
+            "GM's definition: the fuel pump control module's report of the fuel pump's speed doesn't make sense to the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A failing fuel pump or control module"),
+            listOf("Check-engine light on", "Hesitation, low power or the engine cutting out"),
+            listOf("Note whether it happens with low fuel or on rough roads", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P3187", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Fuel pump pressure low",
+            "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
+            listOf("Check-engine light on", "Hesitation or low power under load", "Hard starting"),
+            listOf("Check when the fuel filter was last changed", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P3187", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Fuel pump pressure low",
+            "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
+            listOf("Check-engine light on", "Hesitation or low power under load", "Hard starting"),
+            listOf("Check when the fuel filter was last changed", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P3187", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Fuel pump pressure low",
+            "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
+            listOf("Check-engine light on", "Hesitation or low power under load", "Hard starting"),
+            listOf("Check when the fuel filter was last changed", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1098", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Engine coolant control valve position sensor: minimum stop fault",
+            "GM's definition: the position sensor on the valve that steers coolant around the engine has found an internal fault at the valve's minimum stop. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A faulty coolant control valve"),
+            listOf("Check-engine light on", "Slow warm-up, or the temperature gauge reading higher than usual"),
+            listOf("Watch the temperature gauge and stop if it climbs towards hot", "Check the coolant level with the engine cold", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1098", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Engine coolant control valve position sensor: minimum stop fault",
+            "GM's definition: the position sensor on the valve that steers coolant around the engine has found an internal fault at the valve's minimum stop. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A faulty coolant control valve"),
+            listOf("Check-engine light on", "Slow warm-up, or the temperature gauge reading higher than usual"),
+            listOf("Watch the temperature gauge and stop if it climbs towards hot", "Check the coolant level with the engine cold", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1098", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Engine coolant control valve position sensor: minimum stop fault",
+            "GM's definition: the position sensor on the valve that steers coolant around the engine has found an internal fault at the valve's minimum stop. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A faulty coolant control valve"),
+            listOf("Check-engine light on", "Slow warm-up, or the temperature gauge reading higher than usual"),
+            listOf("Watch the temperature gauge and stop if it climbs towards hot", "Check the coolant level with the engine cold", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P10C6", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Engine diagnostic status message counter incorrect",
+            "GM's definition: a status message from the engine computer arrived with a wrong message counter, so the module receiving it can't trust it. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light or other warning lights on", "Often several communication codes at once"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P10C6", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Engine diagnostic status message counter incorrect",
+            "GM's definition: a status message from the engine computer arrived with a wrong message counter, so the module receiving it can't trust it. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light or other warning lights on", "Often several communication codes at once"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P10C6", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Engine diagnostic status message counter incorrect",
+            "GM's definition: a status message from the engine computer arrived with a wrong message counter, so the module receiving it can't trust it. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light or other warning lights on", "Often several communication codes at once"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P31C3", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Stop/start system performance",
+            "GM's definition: the automatic engine stop/start system isn't working as it should. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            L,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A weak 12-volt battery, which makes the system switch stop/start off"),
+            listOf("The engine no longer stops at traffic lights", "A stop/start unavailable message"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P31C3", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Stop/start system performance",
+            "GM's definition: the automatic engine stop/start system isn't working as it should. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            L,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A weak 12-volt battery, which makes the system switch stop/start off"),
+            listOf("The engine no longer stops at traffic lights", "A stop/start unavailable message"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P31C3", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Stop/start system performance",
+            "GM's definition: the automatic engine stop/start system isn't working as it should. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            L,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A weak 12-volt battery, which makes the system switch stop/start off"),
+            listOf("The engine no longer stops at traffic lights", "A stop/start unavailable message"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1789", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Current transmission range unknown",
+            "GM's definition: the engine computer can't tell which gear range (P, R, N, D) the transmission is in. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The gear indicator not showing the right range"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1789", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Current transmission range unknown",
+            "GM's definition: the engine computer can't tell which gear range (P, R, N, D) the transmission is in. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The gear indicator not showing the right range"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P1789", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Current transmission range unknown",
+            "GM's definition: the engine computer can't tell which gear range (P, R, N, D) the transmission is in. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The gear indicator not showing the right range"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P189C", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Transmission range command message performance",
+            "GM's definition: the message that tells the transmission which gear range to select isn't arriving correctly. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the gear selector, engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The selector not responding as expected"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P189C", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Transmission range command message performance",
+            "GM's definition: the message that tells the transmission which gear range to select isn't arriving correctly. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the gear selector, engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The selector not responding as expected"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("P189C", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Transmission range command message performance",
+            "GM's definition: the message that tells the transmission which gear range to select isn't arriving correctly. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            H,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A communication fault between the gear selector, engine and transmission computers"),
+            listOf("Harsh or rough gear changes", "Warning lights on", "The selector not responding as expected"),
+            listOf("Check the car holds in Park before getting out", "Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1345", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Engine computer LIN bus 1 fault",
+            "GM's definition: a fault on LIN bus 1, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1345", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Engine computer LIN bus 1 fault",
+            "GM's definition: a fault on LIN bus 1, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1345", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Engine computer LIN bus 1 fault",
+            "GM's definition: a fault on LIN bus 1, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1346", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Engine computer LIN bus 2 fault",
+            "GM's definition: a fault on LIN bus 2, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1346", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Engine computer LIN bus 2 fault",
+            "GM's definition: a fault on LIN bus 2, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1346", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Engine computer LIN bus 2 fault",
+            "GM's definition: a fault on LIN bus 2, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1347", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Engine computer LIN bus 3 fault",
+            "GM's definition: a fault on LIN bus 3, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1347", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Engine computer LIN bus 3 fault",
+            "GM's definition: a fault on LIN bus 3, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1347", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Engine computer LIN bus 3 fault",
+            "GM's definition: a fault on LIN bus 3, a small local network the engine computer uses to talk to parts such as pumps, fans and grille shutters. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A part on that bus, such as a cooling pump or grille shutter, not working"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1600", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Lost communication with transmission computer on engine LIN bus 1",
+            "GM's definition: the engine computer has lost contact with the transmission computer over its LIN bus 1. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1600", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Lost communication with transmission computer on engine LIN bus 1",
+            "GM's definition: the engine computer has lost contact with the transmission computer over its LIN bus 1. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1600", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Lost communication with transmission computer on engine LIN bus 1",
+            "GM's definition: the engine computer has lost contact with the transmission computer over its LIN bus 1. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1609", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Lost communication with gateway module on CAN bus 3",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1609", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Lost communication with gateway module on CAN bus 3",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1609", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Lost communication with gateway module on CAN bus 3",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1610", "Cadillac", listOf(
+                f(2020, 2023, "CT4"),
+                f(2020, 2020, "CT5"),
+                f(2021, 2021, "Escalade"),
+                f(2023, 2024, "Escalade", "3.0 diesel"),
+            ),
+            "Lost communication with brake control module on CAN bus 2",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            M,
+            listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
+            listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only; GM says history-only can be ignored on the cars it lists", "Have the 12-volt battery tested and check the battery terminals and engine earth straps"),
+            "GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1610", "Chevrolet", listOf(
+                f(2020, 2023, "Corvette"),
+                f(2022, 2025, "Silverado", "3.0 diesel"),
+                f(2021, 2021, "Suburban|Tahoe"),
+                f(2023, 2025, "Suburban|Tahoe", "3.0 diesel"),
+            ),
+            "Lost communication with brake control module on CAN bus 2",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            M,
+            listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
+            listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only; GM says history-only can be ignored on the cars it lists", "Have the 12-volt battery tested and check the battery terminals and engine earth straps"),
+            "GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1610", "GMC", listOf(
+                f(2022, 2025, "Sierra", "3.0 diesel"),
+                f(2021, 2023, "Yukon"),
+                f(2023, 2025, "Yukon", "3.0 diesel"),
+            ),
+            "Lost communication with brake control module on CAN bus 2",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            M,
+            listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
+            listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only; GM says history-only can be ignored on the cars it lists", "Have the 12-volt battery tested and check the battery terminals and engine earth straps"),
+            "GM 23-NA-206, 23-NA-102 (versions 7 and 8): the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1643", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Lost communication with transmission computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the transmission computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1643", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Lost communication with transmission computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the transmission computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U1643", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Lost communication with transmission computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the transmission computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Warning lights on", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U2212", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
+            "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A diesel exhaust fluid system warning in some cases"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U2212", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
+            "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A diesel exhaust fluid system warning in some cases"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U2212", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
+            "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Check-engine light on", "A diesel exhaust fluid system warning in some cases"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241C", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 2",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241C", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 2",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241C", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 2",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 2. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241D", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 3",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241D", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 3",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U241D", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Gateway module lost contact with engine computer on CAN bus 3",
+            "GM's definition: the serial data gateway module, which passes messages between the car's networks, has lost contact with the engine computer on CAN bus 3. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Often many communication codes stored together"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U220F", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
+            "Gateway module lost contact with transmission computer",
+            "GM's definition: the serial data gateway module has lost contact with the transmission computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U220F", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
+            "Gateway module lost contact with transmission computer",
+            "GM's definition: the serial data gateway module has lost contact with the transmission computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
+        e("U220F", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
+            "Gateway module lost contact with transmission computer",
+            "GM's definition: the serial data gateway module has lost contact with the transmission computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
+            M,
+            listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
+            listOf("Several warning lights on at once", "Rough or harsh gear changes"),
+            listOf("Have the 12-volt battery tested and check the battery terminals and engine earth straps", "Note which other codes are stored with it; they usually point to the real fault", "Ask a GM dealer to check the wiring and connectors GM's bulletin names before any module is replaced"),
+            "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P15FF", "Buick", listOf(f(2021, 2023, "Envision")),
+            "Battery monitor sensor message counter incorrect",
+            "GM's definition: messages from the battery monitor sensor arrived with a wrong message counter, so the car can't trust its battery readings. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("An intermittent or poor connection on the battery sensor's LIN bus wiring", "A faulty battery monitor module"),
+            listOf("Stop/start no longer working", "A service battery or stop/start message"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P15FF", "Cadillac", listOf(f(2020, 2023, "CT4"), f(2021, 2021, "Escalade")),
+            "Battery monitor sensor message counter incorrect",
+            "GM's definition: messages from the battery monitor sensor arrived with a wrong message counter, so the car can't trust its battery readings. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("An intermittent or poor connection on the battery sensor's LIN bus wiring", "A faulty battery monitor module"),
+            listOf("Stop/start no longer working", "A service battery or stop/start message"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P15FF", "Chevrolet", listOf(
+                f(2023, 2023, "Colorado"),
+                f(2020, 2020, "Corvette"),
+                f(2022, 2023, "Silverado"),
+                f(2021, 2023, "Suburban"),
+                f(2021, 2021, "Tahoe"),
+            ),
+            "Battery monitor sensor message counter incorrect",
+            "GM's definition: messages from the battery monitor sensor arrived with a wrong message counter, so the car can't trust its battery readings. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("An intermittent or poor connection on the battery sensor's LIN bus wiring", "A faulty battery monitor module"),
+            listOf("Stop/start no longer working", "A service battery or stop/start message"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P15FF", "GMC", listOf(
+                f(2023, 2023, "Canyon"),
+                f(2022, 2023, "Sierra"),
+                f(2021, 2023, "Yukon"),
+            ),
+            "Battery monitor sensor message counter incorrect",
+            "GM's definition: messages from the battery monitor sensor arrived with a wrong message counter, so the car can't trust its battery readings. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("An intermittent or poor connection on the battery sensor's LIN bus wiring", "A faulty battery monitor module"),
+            listOf("Stop/start no longer working", "A service battery or stop/start message"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305D", "Buick", listOf(f(2021, 2023, "Envision")),
+            "DC/DC converter crank control circuit high voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads higher than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305D", "Cadillac", listOf(f(2020, 2023, "CT4"), f(2021, 2021, "Escalade")),
+            "DC/DC converter crank control circuit high voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads higher than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305D", "Chevrolet", listOf(
+                f(2023, 2023, "Colorado"),
+                f(2020, 2020, "Corvette"),
+                f(2022, 2023, "Silverado"),
+                f(2021, 2023, "Suburban"),
+                f(2021, 2021, "Tahoe"),
+            ),
+            "DC/DC converter crank control circuit high voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads higher than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305D", "GMC", listOf(
+                f(2023, 2023, "Canyon"),
+                f(2022, 2023, "Sierra"),
+                f(2021, 2023, "Yukon"),
+            ),
+            "DC/DC converter crank control circuit high voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads higher than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305E", "Buick", listOf(f(2021, 2023, "Envision")),
+            "DC/DC converter crank control circuit low voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads lower than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305E", "Cadillac", listOf(f(2020, 2023, "CT4"), f(2021, 2021, "Escalade")),
+            "DC/DC converter crank control circuit low voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads lower than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305E", "Chevrolet", listOf(
+                f(2023, 2023, "Colorado"),
+                f(2020, 2020, "Corvette"),
+                f(2022, 2023, "Silverado"),
+                f(2021, 2023, "Suburban"),
+                f(2021, 2021, "Tahoe"),
+            ),
+            "DC/DC converter crank control circuit low voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads lower than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2022/MC-10225711-0001.pdf
+        e("P305E", "GMC", listOf(
+                f(2023, 2023, "Canyon"),
+                f(2022, 2023, "Sierra"),
+                f(2021, 2023, "Yukon"),
+            ),
+            "DC/DC converter crank control circuit low voltage",
+            "GM's definition: the control circuit for the DC/DC converter, which steadies the car's voltage while the engine restarts, reads lower than it should. GM's bulletin for this code covers models with automatic engine stop/start.",
+            L,
+            listOf("A poor connection or wiring fault in the converter's circuit", "A faulty DC/DC converter or battery monitor module"),
+            listOf("Stop/start no longer working", "Lights or the screen flickering when the engine restarts"),
+            listOf("Have the 12-volt battery tested; a weak battery is a common reason for stop/start being switched off", "Check the battery sensor connector on the battery's negative terminal", "Ask a GM dealer to follow their bulletin before the battery monitor module is replaced"),
+            "GM 22-NA-214: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1611", "Cadillac", listOf(
+                f(2020, 2023, "CT4"),
+                f(2020, 2020, "CT5"),
+                f(2021, 2021, "Escalade"),
+            ),
+            "Lost communication with engine computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the engine computer on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1611", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
+            "Lost communication with engine computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the engine computer on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1611", "GMC", listOf(f(2021, 2023, "Yukon")),
+            "Lost communication with engine computer on CAN bus 2",
+            "GM's definition: a module has lost contact with the engine computer on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U160F", "Cadillac", listOf(
+                f(2020, 2023, "CT4"),
+                f(2020, 2020, "CT5"),
+                f(2021, 2021, "Escalade"),
+            ),
+            "Lost communication with brake control module on CAN bus 1",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U160F", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
+            "Lost communication with brake control module on CAN bus 1",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U160F", "GMC", listOf(f(2021, 2023, "Yukon")),
+            "Lost communication with brake control module on CAN bus 1",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1608", "Cadillac", listOf(
+                f(2020, 2023, "CT4"),
+                f(2020, 2020, "CT5"),
+                f(2021, 2021, "Escalade"),
+            ),
+            "Lost communication with gateway module on CAN bus 2",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1608", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
+            "Lost communication with gateway module on CAN bus 2",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
+        e("U1608", "GMC", listOf(f(2021, 2023, "Yukon")),
+            "Lost communication with gateway module on CAN bus 2",
+            "GM's definition: a module has lost contact with the serial data gateway module, which passes messages between the car's networks, on CAN bus 2. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
+            L,
+            listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2019/MC-10166615-9999.pdf
+        e("P1467", "Chevrolet", listOf(f(2019, 2019, "Silverado", "2.7 turbo")),
+            "EVAP purge pump running too slowly",
+            "GM's definition: the electric pump that pushes fuel vapour from the charcoal canister into the engine is running slower than commanded. GM's bulletin covers 2019 Silverado and Sierra 1500s with the 2.7 litre turbo.",
+            M,
+            listOf("Engine computer software, which GM updated for this code", "A faulty purge pump or its wiring if it comes back after the update"),
+            listOf("Check-engine light on", "Usually no change in how it drives"),
+            listOf("Check the fuel cap is tight", "Ask a GM dealer whether the engine computer update in their bulletin has been done"),
+            "GM 19-NA-148: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2019/MC-10166615-9999.pdf
+        e("P1467", "GMC", listOf(f(2019, 2019, "Sierra", "2.7 turbo")),
+            "EVAP purge pump running too slowly",
+            "GM's definition: the electric pump that pushes fuel vapour from the charcoal canister into the engine is running slower than commanded. GM's bulletin covers 2019 Silverado and Sierra 1500s with the 2.7 litre turbo.",
+            M,
+            listOf("Engine computer software, which GM updated for this code", "A faulty purge pump or its wiring if it comes back after the update"),
+            listOf("Check-engine light on", "Usually no change in how it drives"),
+            listOf("Check the fuel cap is tight", "Ask a GM dealer whether the engine computer update in their bulletin has been done"),
+            "GM 19-NA-148: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10235583-0001.pdf
+        e("P16A1", "Chevrolet", listOf(f(2015, 2022, "Colorado", "2.5 I4")),
+            "Sensor communication circuit high voltage",
+            "GM's definition: a sensor communication circuit reads a voltage that's too high. GM's bulletin covers Colorados with the 2.5 litre engine and lists this code with camshaft position and sensor reference voltage codes.",
+            H,
+            listOf("The engine wiring harness rubbing through on the edge of the camshaft cover or cylinder head", "A faulty sensor or connector"),
+            listOf("Check-engine light on", "Reduced power", "Rough idle, or a stability control light on"),
+            listOf("Avoid hard driving until it's checked", "Have the harness near the camshaft cover inspected for chafing", "Ask a GM dealer about the wiring repair in their bulletin"),
+            "GM 18-NA-307: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10235583-0001.pdf
+        e("P16A2", "Chevrolet", listOf(f(2015, 2022, "Colorado", "2.5 I4")),
+            "Sensor communication circuit performance",
+            "GM's definition: a sensor communication circuit isn't working as it should. GM's bulletin covers Colorados with the 2.5 litre engine and lists this code with camshaft position and sensor reference voltage codes.",
+            H,
+            listOf("The engine wiring harness rubbing through on the edge of the camshaft cover or cylinder head", "A faulty sensor or connector"),
+            listOf("Check-engine light on", "Reduced power", "Rough idle, or a stability control light on"),
+            listOf("Avoid hard driving until it's checked", "Have the harness near the camshaft cover inspected for chafing", "Ask a GM dealer about the wiring repair in their bulletin"),
+            "GM 18-NA-307: the maker's own service bulletin, filed with NHTSA")
     }
 
     private fun honda(sink: Sink) = with(sink) {
@@ -1960,7 +2756,7 @@ internal object MakerCodeData {
             H,
             listOf("A sticking valve or solenoid in the gearbox", "An internal gearbox fault", "Gearbox software that needs updating"),
             listOf("A harsh jolt or the car slowing suddenly", "The gearbox dropping into limp-home mode", "A transmission warning"),
-            listOf("Drive gently and avoid motorways until it's checked", "Ask a Chrysler dealer to test the gearbox and check for software updates"),
+            listOf("Drive gently and avoid freeways until it's checked", "Ask a Chrysler dealer to test the gearbox and check for software updates"),
             "FCA 21-027-17: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2017/MC-10138918-9999.pdf
         e("P1CC9", "Chrysler", listOf(f(2017, 2017, "Pacifica", "3.6 V6")),
@@ -2052,6 +2848,60 @@ internal object MakerCodeData {
             listOf("A warning light for the gearbox, stability control or engine", "Odd gear change behaviour in some cases"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
             "FCA 18-091-19: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2024/MC-11002313-0001.pdf
+        e("P1B0F", "Jeep", listOf(f(2023, 2024, "Wrangler|Grand Cherokee", "2.0 turbo plug-in hybrid (4xe)")),
+            "Drive motor A position sensor offset incorrect",
+            "Jeep's definition: the position sensor offset for the plug-in hybrid's motor generator unit (drive motor A) is wrong. Jeep's bulletin covers 2023–2024 Wrangler and Grand Cherokee 4xe models.",
+            M,
+            listOf("A manufacturing fault in some motor generator units; Jeep replaces units in listed serial number ranges"),
+            listOf("Check-engine or hybrid system warning on", "Reduced performance in some cases"),
+            listOf("Don't touch the orange high-voltage cables or open any high-voltage part yourself", "Ask a Jeep dealer to check the motor generator unit's serial number against their bulletin"),
+            "FCA 08-144-24: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2025/MC-11016273-0001.pdf
+        e("P1DB7", "Jeep", listOf(f(2024, 2024, "Wrangler", "3.6 V6")),
+            "Torque converter clutch performance",
+            "Jeep's definition: the torque converter clutch, which locks the engine to the gearbox at cruising speed, isn't working as it should. Jeep's bulletin covers 2024 Wranglers with the 3.6 litre V6 and 8-speed automatic.",
+            M,
+            listOf("Transmission computer software, which Jeep updated", "Old or low transmission fluid, or a worn torque converter, if it comes back after the update"),
+            listOf("Check-engine light on", "A shudder or flare in engine revs at steady speeds"),
+            listOf("Ask a Jeep dealer whether the transmission software update in their bulletin has been done"),
+            "FCA 21-020-25 REV. A: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10241087-9999.pdf
+        e("P1CEA", "Jeep", listOf(f(2022, 2023, "Grand Cherokee", "2.0 turbo plug-in hybrid (4xe)")),
+            "Boost side EVAP purge system performance",
+            "Jeep's definition: the part of the fuel vapour (EVAP) purge system that works while the turbo is boosting isn't flowing as expected. Jeep's bulletin covers 2022–2023 Grand Cherokee 4xe models.",
+            M,
+            listOf("EVAP vacuum lines not fully clipped together at the air cleaner cover", "A split or loose EVAP hose"),
+            listOf("Check-engine light on", "Usually no change in how it drives"),
+            listOf("Check the fuel cap is tight", "Ask a Jeep dealer to check the two EVAP quick connectors at the air cleaner cover, as their bulletin describes"),
+            "FCA 25-002-23: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2024/MC-10251836-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-10251834-9999.pdf
+        e("P16F0", "Jeep", listOf(f(2023, 2023, "Grand Cherokee", "2.0 turbo plug-in hybrid (4xe)")),
+            "Hybrid control processor internal communication fault",
+            "Jeep's definition: the hybrid control processor has found a fault in its internal (SPI) communication hardware. Jeep's bulletin covers 2023 Grand Cherokee 4xe models.",
+            M,
+            listOf("Control module software, which Jeep updated", "A fault in the hybrid control processor if it comes back after the update"),
+            listOf("Hybrid system or check-engine warning on", "Reduced hybrid performance in some cases"),
+            listOf("Don't touch the orange high-voltage cables or open any high-voltage part yourself", "Ask a Jeep dealer whether the module updates in their bulletin have been done"),
+            "FCA 18-001-24 and 08-013-24: the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
+        e("B23C3", "Jeep", listOf(f(2016, 2017, "Grand Cherokee", "3.6 V6")),
+            "Stop/start off switch signals don't agree",
+            "Jeep's definition: the two signals from the stop/start off switch don't agree with each other.",
+            L,
+            listOf("Engine computer software, which Jeep updated for 2016–2017 models", "A faulty switch or its wiring"),
+            listOf("Stop/start not working, or not switching off when the button is pressed", "A stop/start warning message"),
+            listOf("Try the stop/start button a few times and note what the dash shows", "Ask a Jeep dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-049-20: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
+        e("U1424", "Jeep", listOf(f(2017, 2017, "Grand Cherokee", "5.7 V8|3.6 V6")),
+            "Implausible engine torque signal received",
+            "Jeep's definition: a module received an engine torque signal that doesn't make sense. The module that sent the signal usually stores its own code too.",
+            M,
+            listOf("Engine computer software, which Jeep updated for 2017 models", "A communication fault between modules", "Low battery voltage"),
+            listOf("A warning light for the gearbox, stability control or engine", "Odd gear change behaviour in some cases"),
+            listOf("Have the 12-volt battery tested and check its terminals", "Look for other codes stored at the same time", "Ask a Jeep dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-049-20: the maker's own service bulletin, filed with NHTSA")
     }
 
     private fun dodge(sink: Sink) = with(sink) {
@@ -2178,15 +3028,24 @@ internal object MakerCodeData {
             listOf("Check-engine light on", "Slightly uneven power or fuel use"),
             listOf("Have the pressure sensors compared with the engine off; they should all read the same", "Replace the sensor that disagrees"),
             "FCA 18-062-17: the maker's own service bulletin, filed with NHTSA")
-        // https://static.nhtsa.gov/odi/tsbs/2017/MC-10138935-9999.pdf
-        e("U1424", "Dodge", listOf(f(2016, 2016, "Challenger|Charger", "6.2 V8 supercharged")),
+        // https://static.nhtsa.gov/odi/tsbs/2017/MC-10138935-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
+        e("U1424", "Dodge", listOf(f(2016, 2016, "Challenger|Charger", "6.2 V8 supercharged"), f(2017, 2017, "Durango", "5.7 V8|3.6 V6")),
             "Implausible engine torque signal received",
             "Dodge's definition: a module received an engine torque signal that doesn't make sense. The module that sent the signal usually stores its own code too.",
             M,
             listOf("A fault in the module or sensor that sends the signal", "A communication fault between modules", "Low battery voltage", "Software that needs updating"),
             listOf("A warning light for the gearbox, stability control or engine", "Odd gear change behaviour in some cases"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
-            "FCA 18-062-17: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-062-17, 18-049-20: the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
+        e("B23C3", "Dodge", listOf(f(2016, 2017, "Durango", "3.6 V6")),
+            "Stop/start off switch signals don't agree",
+            "Dodge's definition: the two signals from the stop/start off switch don't agree with each other.",
+            L,
+            listOf("Engine computer software, which Dodge updated for 2016–2017 models", "A faulty switch or its wiring"),
+            listOf("Stop/start not working, or not switching off when the button is pressed", "A stop/start warning message"),
+            listOf("Try the stop/start button a few times and note what the dash shows", "Ask a Dodge dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-049-20: the maker's own service bulletin, filed with NHTSA")
     }
 
     private fun ram(sink: Sink) = with(sink) {
@@ -2243,7 +3102,7 @@ internal object MakerCodeData {
             listOf("A filter loaded with soot or ash", "A cracked or damaged filter", "A faulty exhaust pressure sensor or blocked sensor pipe", "Lots of short trips that never let the filter clean itself"),
             listOf("Check-engine light on", "More frequent filter regenerations", "Reduced power if the filter is blocked"),
             listOf("Take a longer drive at steady speed to let the filter regenerate", "Have the exhaust pressure sensor and its pipes checked", "Have the filter inspected if the code returns"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2021/MC-10190734-9999.pdf
         e("P1D90", "Ram", listOf(f(2020, 2021, "1500", "6.2 supercharged V8 (TRX)")),
             "Incorrect gear ratio: clutch 2 defective",
@@ -2315,7 +3174,7 @@ internal object MakerCodeData {
             listOf("A fault in the module or sensor that sends the signal", "A communication fault between modules", "Low battery voltage", "Software that needs updating"),
             listOf("Usually nothing you'd notice"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2022/MC-10228032-9999.pdf
         e("U110E", "Ram", listOf(f(2013, 2013, "2500", "6.7 diesel"), f(2015, 2015, "2500", "6.7 diesel")),
             "Lost ambient temperature message",
@@ -2324,7 +3183,7 @@ internal object MakerCodeData {
             listOf("A faulty ambient temperature sensor or its wiring", "A communication fault between modules"),
             listOf("A blank or wrong outside temperature display", "Climate control behaving oddly"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2016/MC-10136532-9999.pdf
         e("U1A24", "Ram", listOf(f(2013, 2013, "2500", "6.7 diesel")),
             "Lost communication with ammonia sensor",
@@ -2334,6 +3193,33 @@ internal object MakerCodeData {
             listOf("Check-engine light on", "An exhaust fluid system warning in some cases"),
             listOf("Check the sensor wiring along the exhaust for chafing or heat damage", "Check the fuses for the exhaust treatment system", "Have the sensor tested and replaced if it's faulty"),
             "FCA 18-091-16: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2024/MC-10251874-9999.pdf
+        e("P1DB7", "Ram", listOf(f(2022, 2023, "1500", "3.6 V6")),
+            "Torque converter clutch performance",
+            "Ram's definition: the torque converter clutch, which locks the engine to the gearbox at cruising speed, isn't working as it should. Ram's bulletin covers 2022–2023 1500s with the 3.6 litre V6 and 8-speed automatic.",
+            M,
+            listOf("Transmission computer software, which Ram updated", "Old or low transmission fluid, or a worn torque converter, if it comes back after the update"),
+            listOf("Check-engine light on", "A shudder or flare in engine revs at steady speeds"),
+            listOf("Ask a Ram dealer whether the transmission software update in their bulletin has been done"),
+            "FCA 21-010-24: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2016/MC-10121879-9999.pdf
+        e("P1DCD", "Ram", listOf(f(2015, 2015, "1500", "3.6 V6")),
+            "Gearbox monitoring processor: multiple clutches locked up",
+            "Ram's definition: the gearbox computer's safety monitor detected more clutches applied at once than should be, which could lock the gearbox. Ram's bulletin covers 2015 1500s with the 3.6 litre V6.",
+            H,
+            listOf("Gearbox software, which Ram updated", "A sticking valve or solenoid in the gearbox", "An internal gearbox fault"),
+            listOf("A harsh jolt or sudden slowing", "The gearbox dropping into limp-home mode", "A transmission warning"),
+            listOf("Drive gently and avoid freeways until it's checked", "Ask a Ram dealer whether the gearbox software update in their bulletin has been done"),
+            "FCA 21-036-16: the maker's own service bulletin, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2016/MC-10121879-9999.pdf
+        e("P1B13", "Ram", listOf(f(2015, 2015, "1500", "3.6 V6")),
+            "Gearbox came out of Park unexpectedly",
+            "Ram's definition: the gearbox computer found the transmission out of Park when it hadn't been asked to leave Park. Ram's bulletin covers 2015 1500s with the 3.6 litre V6.",
+            H,
+            listOf("Gearbox software, which Ram updated", "A fault in the park-by-wire actuator or its sensor"),
+            listOf("A transmission warning or 'service shifter' message", "The gear display not matching the selector"),
+            listOf("Always apply the parking brake before getting out", "Ask a Ram dealer to test the park system and check for updates before relying on Park"),
+            "FCA 21-036-16: the maker's own service bulletin, filed with NHTSA")
     }
 
     private fun porsche(sink: Sink) = with(sink) {
@@ -2553,5 +3439,72 @@ internal object MakerCodeData {
             listOf("A transmission warning on the dash", "Harsh, delayed or missing gear changes", "The gearbox using only some gears (limp-home mode)"),
             listOf("Note which gears are affected and whether the warning is yellow or red", "Have the PDK fluid level and condition checked", "Ask a Porsche dealer or PDK specialist to read the gearbox's own fault memory"),
             "Porsche TI 43/10: the maker's own service bulletin, filed with NHTSA")
+    }
+
+    private fun alfaRomeo(sink: Sink) = with(sink) {
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10175580-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10174245-9999.pdf
+        e("P1CEA", "Alfa Romeo", listOf(f(2017, 2018, "Giulia", "2.0 turbo"), f(2018, 2018, "Stelvio", "2.0 turbo")),
+            "Boost side EVAP purge system performance",
+            "Alfa Romeo's definition: the part of the fuel vapour (EVAP) purge system that works while the turbo is boosting isn't flowing as expected. Alfa Romeo's bulletins cover the 2.0 litre turbo Giulia and Stelvio.",
+            M,
+            listOf("Engine computer software, which Alfa Romeo updated", "A split or loose EVAP hose"),
+            listOf("Check-engine light on", "Usually no change in how it drives"),
+            listOf("Check the fuel cap is tight", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10175580-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10174245-9999.pdf
+        e("P164E", "Alfa Romeo", listOf(f(2017, 2018, "Giulia", "2.0 turbo"), f(2018, 2018, "Stelvio", "2.0 turbo")),
+            "Air-con compressor clutch relay control fault",
+            "Alfa Romeo's definition: the circuit the engine computer uses to switch the air-conditioning compressor clutch relay isn't working as expected.",
+            L,
+            listOf("Engine computer software, which Alfa Romeo updated", "A faulty relay or wiring"),
+            listOf("Check-engine light on", "Air conditioning not cooling in some cases"),
+            listOf("Check whether the air conditioning still cools", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2020/MC-10175580-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10174245-9999.pdf
+        e("U1008", "Alfa Romeo", listOf(f(2017, 2018, "Giulia", "2.0 turbo"), f(2018, 2018, "Stelvio", "2.0 turbo")),
+            "LIN bus 1 fault",
+            "Alfa Romeo's definition: a fault on LIN bus 1, a small local network the engine computer uses to talk to parts such as the alternator or battery sensor.",
+            L,
+            listOf("Engine computer software, which Alfa Romeo updated", "A loose connector or wiring fault on the bus"),
+            listOf("Check-engine light on", "Usually no change in how it drives"),
+            listOf("Have the 12-volt battery tested", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
+    }
+
+    private fun mercedesBenz(sink: Sink) = with(sink) {
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10241534-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2026/MC-11027580-0001.pdf
+        e("P1CEF", "Mercedes-Benz", listOf(
+                f(2019, 2022, "A-Class", "2.0 turbo"),
+                f(2019, 2023, "C-Class", "2.0 turbo"),
+                f(2020, 2022, "CLA", "2.0 turbo"),
+                f(2018, 2023, "E-Class", "2.0 turbo"),
+                f(2021, 2022, "GLA", "2.0 turbo"),
+                f(2020, 2023, "GLC", "2.0 turbo"),
+                f(2020, 2023, "GLE", "2.0 turbo"),
+            ),
+            "Fuel injector balancing near its upper limit",
+            "Mercedes-Benz's definition: the engine computer is adding close to the most fuel it's allowed to at least one cylinder to keep the cylinders running evenly. Mercedes-Benz names this code among those seen when exhaust valve guides or seats wear on its 2.0 litre turbo engines (M260 and M264), and has extended the warranty on those parts in the US.",
+            M,
+            listOf("Worn exhaust valve guides or seats letting a cylinder lose compression", "A faulty fuel injector", "An air leak into the intake"),
+            listOf("Check-engine light on", "Rough running or misfires, often worse from cold"),
+            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether Mercedes-Benz offers the same extended warranty where you live"),
+            "Mercedes-Benz USA emission warranty extensions (exhaust valve assembly, 4 Aug 2023; M264 cylinder head, 9 Jan 2026): the maker's own warranty letters, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2023/MC-10241534-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2026/MC-11027580-0001.pdf
+        e("P1CE5", "Mercedes-Benz", listOf(
+                f(2019, 2022, "A-Class", "2.0 turbo"),
+                f(2019, 2023, "C-Class", "2.0 turbo"),
+                f(2020, 2022, "CLA", "2.0 turbo"),
+                f(2018, 2023, "E-Class", "2.0 turbo"),
+                f(2021, 2022, "GLA", "2.0 turbo"),
+                f(2020, 2023, "GLC", "2.0 turbo"),
+                f(2020, 2023, "GLE", "2.0 turbo"),
+            ),
+            "Fuel injector balancing found a lean cylinder",
+            "Mercedes-Benz's definition: while evening out the fuel mixture, the engine computer found at least one cylinder running too lean (too much air for the fuel). Mercedes-Benz names this code among those seen when exhaust valve guides or seats wear on its 2.0 litre turbo engines (M260 and M264), and has extended the warranty on those parts in the US.",
+            M,
+            listOf("Worn exhaust valve guides or seats letting a cylinder lose compression", "A faulty fuel injector", "An air leak into the intake"),
+            listOf("Check-engine light on", "Rough running or misfires, often worse from cold"),
+            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether Mercedes-Benz offers the same extended warranty where you live"),
+            "Mercedes-Benz USA emission warranty extensions (exhaust valve assembly, 4 Aug 2023; M264 cylinder head, 9 Jan 2026): the maker's own warranty letters, filed with NHTSA")
     }
 }

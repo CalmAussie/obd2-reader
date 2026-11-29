@@ -657,6 +657,27 @@ PY
 done
 done
 adb shell wm density reset; adb shell settings put system font_scale 1.0; sleep 3
+# The crash report window, for the design check, in the light Pit lane and the dark Asphalt style.
+# Debug builds make a sample report when asked (crash_report_demo), and the window shows when the
+# app opens afresh. Release builds (the install test) ignore the request, so it's only checked here.
+crash_window() {   # $1 style
+  local slug; slug=$(echo "$1" | tr ' A-Z' '-a-z')
+  app_front; disconnect_app; close_trip || true
+  if tap_text "Style"; then sleep 1; for i in 1 2 3 4 5 6; do tap_text "$1" && break; adb shell input swipe 540 1800 540 700 300; sleep 1; done; sleep 3; fi
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --ez crash_report_demo true > /dev/null 2>&1
+  local i; for i in 1 2 3 4; do
+    sleep 3; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null
+    grep -q "closed unexpectedly" "$OUT/ui.xml" && break
+  done
+  shot "11c-crash-window-$slug"; cp "$OUT/ui.xml" "$OUT/ui-crash-$slug.xml" 2>/dev/null
+  if grep -q "closed unexpectedly" "$OUT/ui.xml"; then log "crash report window ($1): shown"; tap_text "No thanks"; sleep 2
+  else log "crash report window ($1): FAILED (not shown)"; FAIL=1; adb shell input keyevent KEYCODE_BACK; fi
+}
+if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q DEBUGGABLE; then
+  crash_window "Pit lane"; crash_window "Asphalt"
+  connect_demo || log "connected after crash window: FAILED (no Demo car)"
+fi
 adb shell am start -n $PKG/.HomeActivity --ei demo_speed 0 > /dev/null 2>&1; sleep 2   # back to normal driving
 # A longer drive, then Disconnect: the trip summary should sum it up.
 sleep 35

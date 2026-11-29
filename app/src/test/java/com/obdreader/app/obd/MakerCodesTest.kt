@@ -314,6 +314,44 @@ class MakerCodesTest {
     }
 
     @Test
+    fun finalRoundCodesOnlyForTheCarsTheirBulletinsName() {
+        // GM 23-NA-102: 3.0 litre Duramax diesel trucks and SUVs only.
+        assertEquals("Fuel pump control module enable circuit performance", DtcLibrary.lookup("P12A6", "Chevrolet", 2023, "Silverado", "3.0 diesel").title)
+        assertTrue(DtcLibrary.lookup("P12A6", "Cadillac", 2024, "Escalade", "3.0 diesel").known)
+        assertFalse(DtcLibrary.lookup("P12A6", "Chevrolet", 2023, "Silverado", "5.3 V8").known)
+        assertFalse(DtcLibrary.lookup("P12A6", "Holden", 2019, "Commodore", null).known)
+        // U1610 is in two GM bulletins: the diesel one and the 2020-2023 history-codes one.
+        assertTrue(DtcLibrary.lookup("U1610", "GMC", 2025, "Sierra", "3.0 diesel").known)
+        assertTrue(DtcLibrary.lookup("U1610", "Chevrolet", 2022, "Corvette", "6.2 V8").known)
+        assertFalse(DtcLibrary.lookup("U1610", "Chevrolet", 2024, "Corvette", "6.2 V8").known)
+        // GM 22-NA-214 stop/start codes, 19-NA-148 and 18-NA-307.
+        assertTrue(DtcLibrary.lookup("P15FF", "Buick", 2022, "Envision", null).known)
+        assertFalse(DtcLibrary.lookup("P15FF", "Chevrolet", 2022, "Tahoe", null).known)
+        assertTrue(DtcLibrary.lookup("P1467", "GMC", 2019, "Sierra", "2.7 turbo").known)
+        assertFalse(DtcLibrary.lookup("P1467", "GMC", 2020, "Sierra", "2.7 turbo").known)
+        assertTrue(DtcLibrary.lookup("P16A2", "Chevrolet", 2018, "Colorado", "2.5 I4").known)
+        assertFalse(DtcLibrary.lookup("P16A2", "GMC", 2018, "Canyon", "2.5 I4").known)
+        // Jeep 4xe, Wrangler 3.6 and 2016-2017 Grand Cherokee / Durango.
+        assertTrue(DtcLibrary.lookup("P1B0F", "Jeep", 2023, "Wrangler", "2.0 turbo plug-in hybrid (4xe)").known)
+        assertFalse(DtcLibrary.lookup("P1B0F", "Jeep", 2023, "Wrangler", "3.6 V6").known)
+        assertTrue(DtcLibrary.lookup("P1DB7", "Jeep", 2024, "Wrangler", "3.6 V6").known)
+        assertTrue(DtcLibrary.lookup("B23C3", "Dodge", 2016, "Durango", "3.6 V6").known)
+        assertTrue(DtcLibrary.lookup("U1424", "Dodge", 2017, "Durango", "5.7 V8").known)
+        assertTrue(DtcLibrary.lookup("U1424", "Dodge", 2016, "Charger", "6.2 V8 supercharged").known)
+        assertFalse(DtcLibrary.lookup("U1424", "Jeep", 2016, "Grand Cherokee", "5.7 V8").known)
+        // Ram 1500 3.6 V6: P1DB7 on 2022-2023, P1DCD and P1B13 on 2015.
+        assertTrue(DtcLibrary.lookup("P1DB7", "Ram", 2023, "1500", "3.6 V6").known)
+        assertFalse(DtcLibrary.lookup("P1DB7", "Ram", 2023, "1500", "5.7 V8").known)
+        assertTrue(DtcLibrary.lookup("P1B13", "Ram", 2015, "1500", "3.6 V6").known)
+        assertFalse(DtcLibrary.lookup("P1DCD", "Ram", 2016, "1500", "3.6 V6").known)
+        // Alfa Romeo and Mercedes-Benz, first maker codes for both.
+        assertTrue(DtcLibrary.lookup("P1CEA", "Alfa Romeo", 2017, "Giulia", "2.0 turbo").known)
+        assertFalse(DtcLibrary.lookup("P1CEA", "Alfa Romeo", 2017, "Stelvio", "2.0 turbo").known)
+        assertTrue(DtcLibrary.lookup("P1CEF", "Mercedes-Benz", 2021, "GLE / M-Class", "2.0 turbo").known)
+        assertFalse(DtcLibrary.lookup("P1CEF", "Mercedes-Benz", 2021, "C-Class", "4.0 V8 twin-turbo (AMG)").known)
+    }
+
+    @Test
     fun fordCodesDontDependOnModelOrEngine() {
         assertTrue(DtcLibrary.lookup("P1450", "Ford", 2016, "Escape", "2.0 EcoBoost").known)
         assertTrue(DtcLibrary.lookup("P1450", "Ford", 2016, "Mustang", null).known)
