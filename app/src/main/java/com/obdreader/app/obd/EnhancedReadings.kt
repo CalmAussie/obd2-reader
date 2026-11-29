@@ -59,6 +59,11 @@ object EnhancedReadings {
     /** Ford's (and the Ford-built Mazdas') engine computer and body module. */
     private val FORD = listOf(
         r("ford.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+        // The same temperature on cars that give it from the transmission computer, and under the number
+        // older Fords (such as the 2002–2010 Explorer) use, which comes in eighths of a °F.
+        r("ford.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+        r("ford.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221674", "°C", 1) { b -> u(b, 0, 2)?.let { (it / 8 - 32) * 5 / 9 } },
+        r("ford.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221674", "°C", 1) { b -> u(b, 0, 2)?.let { (it / 8 - 32) * 5 / 9 } },
         r("ford.gear", "Gear engaged", PCM, "7E0", "221E12", "", 0) { b -> u(b, 0, 1) },
         r("ford.oil_life", "Oil life remaining", PCM, "7E0", "22054B", "%", 0) { b -> u(b, 0, 1) },
         r("ford.fuel_pump", "Fuel pump duty", PCM, "7E0", "220307", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
@@ -72,6 +77,12 @@ object EnhancedReadings {
         r("toyota.odometer", "Odometer", PCM, "7E0", "2128", "km", 0) { b -> u(b, 0, 3) },
         r("toyota.oil_temp", "Engine oil temperature", PCM, "7E0", "2151", "°C", 0) { b -> u(b, 11, 1)?.minus(40) },
         r("toyota.fuel_litres", "Fuel in the tank", "Instrument cluster", "7C0", "2129", "L", 1) { b -> u(b, 0, 1)?.div(2) },
+        // Automatic transmission fluid in the pan (first two bytes) and at the torque converter (next two),
+        // in 1/256 °C above -40: from the transmission computer, or the engine computer on some cars.
+        r("toyota.trans_temp", "Transmission fluid temperature", TCM, "7E1", "2182", "°C", 0) { b -> u(b, 0, 2)?.let { it / 256 - 40 } },
+        r("toyota.trans_temp", "Transmission fluid temperature", PCM, "7E0", "2182", "°C", 0) { b -> u(b, 0, 2)?.let { it / 256 - 40 } },
+        r("toyota.converter_temp", "Torque converter fluid temperature", TCM, "7E1", "2182", "°C", 0) { b -> u(b, 2, 2)?.let { it / 256 - 40 } },
+        r("toyota.converter_temp", "Torque converter fluid temperature", PCM, "7E0", "2182", "°C", 0) { b -> u(b, 2, 2)?.let { it / 256 - 40 } },
     )
 
     private const val TCM = "Transmission"

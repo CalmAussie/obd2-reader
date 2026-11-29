@@ -86,6 +86,23 @@ class EnhancedReadingsTest {
     }
 
     @Test
+    fun toyotaAndOlderFordTransmissionTemperatures() {
+        val toyota = EnhancedReadings.forCar("Lexus", "ES", 2015)
+        val pan = toyota.first { it.id == "toyota.trans_temp" }
+        val converter = toyota.first { it.id == "toyota.converter_temp" }
+        assertEquals("7E1", pan.header); assertEquals("6182", pan.replyHeader)
+        // 0x7D00 is 125 × 256: 85 °C in the pan; the converter's two bytes follow.
+        assertEquals(85.0, pan.decode(intArrayOf(0x7D, 0x00, 0x82, 0x80))!!, 1e-9)
+        assertEquals(90.5, converter.decode(intArrayOf(0x7D, 0x00, 0x82, 0x80))!!, 1e-9)
+        assertNull(converter.decode(intArrayOf(0x7D, 0x00)))   // a car that only gives the pan
+        // Ford: the newer number first (the demo car answers it), then the older one, in eighths of a °F.
+        val ford = EnhancedReadings.forCar("Ford", "Explorer", 2007).filter { it.id == "ford.trans_temp" }
+        assertEquals(listOf("7E0" to "221E1C", "7E1" to "221E1C", "7E1" to "221674", "7E0" to "221674"), ford.map { it.header to it.request })
+        assertEquals(80.0, ford[2].decode(intArrayOf(0x05, 0x80))!!, 1e-9)   // 1408 / 8 = 176 °F
+        assertEquals("80.0 °C", ford[2].format(80.0))
+    }
+
+    @Test
     fun aReadingUnderSeveralNumbersShowsOnce() {
         val tried = EnhancedReadings.forCar("Subaru", "Forester", 2018)
         assertEquals(8, EnhancedReadings.known(tried))
@@ -98,9 +115,10 @@ class EnhancedReadingsTest {
         assertEquals(listOf("subaru.trans_temp", "subaru.cvt_ratio"), shown.map { it.id })
         assertEquals(40.0, values[shown[0]]!!, 1e-9)
         assertTrue(EnhancedReadings.shown(tried, emptyMap()).isEmpty())
-        // Makes without repeated readings count as before.
-        val ford = EnhancedReadings.forCar("Ford", "Focus", 2012)
-        assertEquals(ford.size, EnhancedReadings.known(ford))
+        // Readings listed once count as before; Ford's transmission temperature counts once.
+        val leaf = EnhancedReadings.forCar("Nissan", "Leaf", 2015)
+        assertEquals(leaf.size, EnhancedReadings.known(leaf))
+        assertEquals(8, EnhancedReadings.known(EnhancedReadings.forCar("Ford", "Focus", 2012)))
     }
 
     @Test
