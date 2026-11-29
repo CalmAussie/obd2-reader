@@ -26,3 +26,11 @@ internal fun MainActivity.offerCrashReport() {
         .setNegativeButton(R.string.crash_no_thanks) { _, _ -> copy.delete() }
         .show()
 }
+
+/** Debug builds: the test tour asks for a sample report (made-up error, no car), so the window can be checked. */
+internal fun MainActivity.crashReportDemoIfAsked(intent: android.content.Intent?) {
+    if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0 || intent?.getBooleanExtra("crash_report_demo", false) != true) return
+    intent.removeExtra("crash_report_demo")
+    CrashCatcher.saveSample(this)
+}
+

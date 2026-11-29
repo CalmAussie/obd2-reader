@@ -58,6 +58,9 @@ object CrashCatcher {
         f.writeText(text)
     }
 
+    /** Debug builds only (the test tour): a sample report, as if the app had just closed. */
+    fun saveSample(context: Context) = save(context, IllegalStateException("Sample error for the test tour"))
+
     /** The report from the last unexpected close, if there is one. */
     fun pending(context: Context): File? = file(context).takeIf { it.isFile && it.length() > 0 }
 
