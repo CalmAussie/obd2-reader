@@ -124,7 +124,7 @@ object ObdSession {
     const val IDLE_HINT = "Plug your adapter into the car and turn the ignition on, or try demo mode."
     private const val MAX_LOG_LINES = 200
     /** Shown when the connection stopped over a problem in the app itself, not the adapter or the car. */
-    const val UNEXPECTED_ERROR = "Something went wrong in the app while talking to the adapter. Tap Connect to try again. If it keeps happening, share the adapter log from the Diagnostics tab with the app's developer."
+    const val UNEXPECTED_ERROR = "Something went wrong in the app. Tap Connect to try again. If it keeps happening, share the adapter log from the Diagnostics tab with the developer."
     private const val FIRST_CODE_CHECK_MS = 8_000L
     private const val MISSES_BEFORE_NA = 3
     /** How often the codes are read again while connected, so a new one shows up within half a minute. */

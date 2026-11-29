@@ -127,6 +127,10 @@ class ConnectCrashTest {
         assertTrue(text.contains("IllegalStateException"))
         assertTrue(text.contains("> 0100  < 4100BE3FA813"))
         assertNotNull(text.lines().firstOrNull { it.startsWith("Connection: Talking to the car") })
+        // The connection line and the car line are scrubbed too.
+        val other = "1M8GDM9AXKP042788"
+        val leaky = CrashReport.build(facts.copy(state = "Couldn't connect. VIN $other didn't match", car = "Car $other"), "x", emptyList(), emptyList())
+        assertFalse(leaky, leaky.contains(other))
     }
 
     @Test
@@ -137,5 +141,22 @@ class ConnectCrashTest {
         assertFalse(text.contains("410C0FA700\n"))
         assertTrue(text.contains("410C0FA1000"))
         assertTrue(text.length < 50_000)
+    }
+
+    @Test
+    fun crashReportScrubsTheConnectionLineAndCapsLongLines() {
+        val vin = "WDDZF6EB1HA000000"
+        val state = "Talking to the car…. Adapter said: VIN $vin " + "x".repeat(2_000)
+        val facts = CrashReport.Facts("v", "a", "p", state, "OBDLink LX", null, "t")
+        // A trace whose VIN sits right at the trim edge must still be hidden.
+        val trace = "at Foo.bar ".repeat(CrashReport.MAX_TRACE_CHARS / 10) + "bad VIN " + vin
+        val log = listOf("> ATI  < " + "z".repeat(64_000))
+        val text = CrashReport.build(facts, trace, log, emptyList())
+        assertFalse(text, text.contains(vin))
+        assertFalse(text, text.contains("WDDZF6EB"))
+        val conn = text.lines().first { it.startsWith("Connection: ") }
+        assertTrue(conn.length <= "Connection: ".length + CrashReport.MAX_STATE_CHARS)
+        assertTrue(text.lines().all { it.length <= CrashReport.MAX_TRACE_CHARS })
+        assertTrue(text.lines().filter { it.startsWith("> ATI") }.all { it.length <= CrashReport.MAX_LINE_CHARS })
     }
 }

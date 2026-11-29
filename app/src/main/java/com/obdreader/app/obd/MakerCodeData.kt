@@ -1036,7 +1036,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("P3187", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
-            "Fuel pump pressure performance: low pressure",
+            "Fuel pump pressure low",
             "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             H,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
@@ -1045,7 +1045,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("P3187", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
-            "Fuel pump pressure performance: low pressure",
+            "Fuel pump pressure low",
             "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             H,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
@@ -1054,7 +1054,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("P3187", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
-            "Fuel pump pressure performance: low pressure",
+            "Fuel pump pressure low",
             "GM's definition: the pressure from the fuel pump is lower than the engine computer expects. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             H,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "A blocked fuel filter or a weak fuel pump"),
@@ -1339,7 +1339,7 @@ internal object MakerCodeData {
                 f(2023, 2024, "Escalade", "3.0 diesel"),
             ),
             "Lost communication with brake control module on CAN bus 2",
-            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel trucks and SUVs, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
             M,
             listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
             listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
@@ -1353,7 +1353,7 @@ internal object MakerCodeData {
                 f(2023, 2025, "Suburban|Tahoe", "3.0 diesel"),
             ),
             "Lost communication with brake control module on CAN bus 2",
-            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel trucks and SUVs, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
             M,
             listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
             listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
@@ -1366,7 +1366,7 @@ internal object MakerCodeData {
                 f(2023, 2025, "Yukon", "3.0 diesel"),
             ),
             "Lost communication with brake control module on CAN bus 2",
-            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel trucks and SUVs, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
+            "GM's definition: a module has lost contact with the brake system control module on CAN bus 2. GM's bulletins cover some 3.0 litre diesel models, where wiring faults on the engine can set it, and other 2020–2023 models, where GM says it can be ignored if it's only stored as history with no warnings showing.",
             M,
             listOf("A brief communication drop-out, for example after a flat battery or software update", "A loose earth or chafed wiring", "A fault in the brake control module or its wiring"),
             listOf("Often nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
@@ -1401,7 +1401,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("U2212", "Cadillac", listOf(f(2023, 2024, "Escalade", "3.0 diesel")),
-            "Exhaust fluid (reductant) module lost contact with engine computer",
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
             "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             M,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
@@ -1410,7 +1410,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("U2212", "Chevrolet", listOf(f(2022, 2025, "Silverado", "3.0 diesel"), f(2023, 2025, "Suburban|Tahoe", "3.0 diesel")),
-            "Exhaust fluid (reductant) module lost contact with engine computer",
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
             "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             M,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
@@ -1419,7 +1419,7 @@ internal object MakerCodeData {
             "GM 23-NA-102 (versions 7 and 8): the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11014080-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-11004876-0001.pdf
         e("U2212", "GMC", listOf(f(2022, 2025, "Sierra", "3.0 diesel"), f(2023, 2025, "Yukon", "3.0 diesel")),
-            "Exhaust fluid (reductant) module lost contact with engine computer",
+            "AdBlue (exhaust fluid) module lost contact with engine computer",
             "GM's definition: the reductant control module, which runs the diesel exhaust fluid (AdBlue/DEF) system, has lost contact with the engine computer. GM's bulletin for this code covers the 3.0 litre Duramax diesel, and lists it among codes that a wiring fault on the engine can set.",
             M,
             listOf("A loose earth (ground) connection at the front of the engine", "The engine wiring harness rubbing through on the alternator bracket", "Water or corrosion in the charge air cooler pump or grille shutter connector"),
@@ -1656,7 +1656,7 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U1611", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
@@ -1665,7 +1665,7 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U1611", "GMC", listOf(f(2021, 2023, "Yukon")),
@@ -1674,7 +1674,7 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U160F", "Cadillac", listOf(
@@ -1686,8 +1686,8 @@ internal object MakerCodeData {
             "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
-            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U160F", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
@@ -1695,8 +1695,8 @@ internal object MakerCodeData {
             "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
-            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U160F", "GMC", listOf(f(2021, 2023, "Yukon")),
@@ -1704,8 +1704,8 @@ internal object MakerCodeData {
             "GM's definition: a module has lost contact with the brake system control module on CAN bus 1. GM says that on the 2020–2023 models its bulletin lists, this code can be ignored if it's stored only as history and no warning lights or messages are showing.",
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
-            listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Usually nothing you'd notice when it's only stored as history", "ABS, stability control or brake warnings if it's current"),
+            listOf("If a brake warning stays on, have the brakes checked before driving on", "Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U1608", "Cadillac", listOf(
@@ -1718,7 +1718,7 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U1608", "Chevrolet", listOf(f(2020, 2023, "Corvette"), f(2021, 2021, "Suburban|Tahoe")),
@@ -1727,7 +1727,7 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10246289-0001.pdf
         e("U1608", "GMC", listOf(f(2021, 2023, "Yukon")),
@@ -1736,11 +1736,11 @@ internal object MakerCodeData {
             L,
             listOf("A brief communication drop-out, often after a flat battery, jump start or software update", "A loose connector or wiring fault if it keeps coming back"),
             listOf("Usually nothing you'd notice when it's only stored as history", "Warning lights or messages if it's current"),
-            listOf("Check whether the code is current or history only", "Clear it and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
+            listOf("Check whether the code is current or history only", "Have it cleared with a scan tool that can clear codes (this app only reads) and see whether it comes back", "If it's current or keeps returning, have the 12-volt battery tested and ask a GM dealer to diagnose it"),
             "GM 23-NA-206: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2019/MC-10166615-9999.pdf
         e("P1467", "Chevrolet", listOf(f(2019, 2019, "Silverado", "2.7 turbo")),
-            "EVAP purge pump under speed",
+            "EVAP purge pump running too slowly",
             "GM's definition: the electric pump that pushes fuel vapour from the charcoal canister into the engine is running slower than commanded. GM's bulletin covers 2019 Silverado and Sierra 1500s with the 2.7 litre turbo.",
             M,
             listOf("Engine computer software, which GM updated for this code", "A faulty purge pump or its wiring if it comes back after the update"),
@@ -1749,7 +1749,7 @@ internal object MakerCodeData {
             "GM 19-NA-148: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2019/MC-10166615-9999.pdf
         e("P1467", "GMC", listOf(f(2019, 2019, "Sierra", "2.7 turbo")),
-            "EVAP purge pump under speed",
+            "EVAP purge pump running too slowly",
             "GM's definition: the electric pump that pushes fuel vapour from the charcoal canister into the engine is running slower than commanded. GM's bulletin covers 2019 Silverado and Sierra 1500s with the 2.7 litre turbo.",
             M,
             listOf("Engine computer software, which GM updated for this code", "A faulty purge pump or its wiring if it comes back after the update"),
@@ -2756,7 +2756,7 @@ internal object MakerCodeData {
             H,
             listOf("A sticking valve or solenoid in the gearbox", "An internal gearbox fault", "Gearbox software that needs updating"),
             listOf("A harsh jolt or the car slowing suddenly", "The gearbox dropping into limp-home mode", "A transmission warning"),
-            listOf("Drive gently and avoid motorways until it's checked", "Ask a Chrysler dealer to test the gearbox and check for software updates"),
+            listOf("Drive gently and avoid freeways until it's checked", "Ask a Chrysler dealer to test the gearbox and check for software updates"),
             "FCA 21-027-17: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2017/MC-10138918-9999.pdf
         e("P1CC9", "Chrysler", listOf(f(2017, 2017, "Pacifica", "3.6 V6")),
@@ -2856,7 +2856,7 @@ internal object MakerCodeData {
             listOf("A manufacturing fault in some motor generator units; Jeep replaces units in listed serial number ranges"),
             listOf("Check-engine or hybrid system warning on", "Reduced performance in some cases"),
             listOf("Don't touch the orange high-voltage cables or open any high-voltage part yourself", "Ask a Jeep dealer to check the motor generator unit's serial number against their bulletin"),
-            "FCA TSB 08-144-24: the maker's own service bulletin, filed with NHTSA")
+            "FCA 08-144-24: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2025/MC-11016273-0001.pdf
         e("P1DB7", "Jeep", listOf(f(2024, 2024, "Wrangler", "3.6 V6")),
             "Torque converter clutch performance",
@@ -2865,7 +2865,7 @@ internal object MakerCodeData {
             listOf("Transmission computer software, which Jeep updated", "Old or low transmission fluid, or a worn torque converter, if it comes back after the update"),
             listOf("Check-engine light on", "A shudder or flare in engine revs at steady speeds"),
             listOf("Ask a Jeep dealer whether the transmission software update in their bulletin has been done"),
-            "FCA TSB 21-020-25 REV. A: the maker's own service bulletin, filed with NHTSA")
+            "FCA 21-020-25 REV. A: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10241087-9999.pdf
         e("P1CEA", "Jeep", listOf(f(2022, 2023, "Grand Cherokee", "2.0 turbo plug-in hybrid (4xe)")),
             "Boost side EVAP purge system performance",
@@ -2874,22 +2874,22 @@ internal object MakerCodeData {
             listOf("EVAP vacuum lines not fully clipped together at the air cleaner cover", "A split or loose EVAP hose"),
             listOf("Check-engine light on", "Usually no change in how it drives"),
             listOf("Check the fuel cap is tight", "Ask a Jeep dealer to check the two EVAP quick connectors at the air cleaner cover, as their bulletin describes"),
-            "FCA TSB 25-002-23: the maker's own service bulletin, filed with NHTSA")
+            "FCA 25-002-23: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2024/MC-10251836-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2024/MC-10251834-9999.pdf
         e("P16F0", "Jeep", listOf(f(2023, 2023, "Grand Cherokee", "2.0 turbo plug-in hybrid (4xe)")),
-            "Hybrid control processor SPI communication hardware fault",
+            "Hybrid control processor internal communication fault",
             "Jeep's definition: the hybrid control processor has found a fault in its internal (SPI) communication hardware. Jeep's bulletin covers 2023 Grand Cherokee 4xe models.",
             M,
             listOf("Control module software, which Jeep updated", "A fault in the hybrid control processor if it comes back after the update"),
             listOf("Hybrid system or check-engine warning on", "Reduced hybrid performance in some cases"),
             listOf("Don't touch the orange high-voltage cables or open any high-voltage part yourself", "Ask a Jeep dealer whether the module updates in their bulletin have been done"),
-            "FCA TSB 18-001-24 and 08-013-24: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-001-24 and 08-013-24: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
         e("B23C3", "Jeep", listOf(f(2016, 2017, "Grand Cherokee", "3.6 V6")),
-            "Stop/start disable switch 1/2 correlation",
+            "Stop/start off switch signals don't agree",
             "Jeep's definition: the two signals from the stop/start off switch don't agree with each other.",
             L,
-            listOf("Engine computer software, which the maker updated for 2016–2017 models", "A faulty switch or its wiring"),
+            listOf("Engine computer software, which Jeep updated for 2016–2017 models", "A faulty switch or its wiring"),
             listOf("Stop/start not working, or not switching off when the button is pressed", "A stop/start warning message"),
             listOf("Try the stop/start button a few times and note what the dash shows", "Ask a Jeep dealer whether the engine computer update in their bulletin has been done"),
             "FCA 18-049-20: the maker's own service bulletin, filed with NHTSA")
@@ -3039,10 +3039,10 @@ internal object MakerCodeData {
             "FCA 18-062-17, 18-049-20: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2020/MC-10176589-9999.pdf
         e("B23C3", "Dodge", listOf(f(2016, 2017, "Durango", "3.6 V6")),
-            "Stop/start disable switch 1/2 correlation",
+            "Stop/start off switch signals don't agree",
             "Dodge's definition: the two signals from the stop/start off switch don't agree with each other.",
             L,
-            listOf("Engine computer software, which the maker updated for 2016–2017 models", "A faulty switch or its wiring"),
+            listOf("Engine computer software, which Dodge updated for 2016–2017 models", "A faulty switch or its wiring"),
             listOf("Stop/start not working, or not switching off when the button is pressed", "A stop/start warning message"),
             listOf("Try the stop/start button a few times and note what the dash shows", "Ask a Dodge dealer whether the engine computer update in their bulletin has been done"),
             "FCA 18-049-20: the maker's own service bulletin, filed with NHTSA")
@@ -3102,7 +3102,7 @@ internal object MakerCodeData {
             listOf("A filter loaded with soot or ash", "A cracked or damaged filter", "A faulty exhaust pressure sensor or blocked sensor pipe", "Lots of short trips that never let the filter clean itself"),
             listOf("Check-engine light on", "More frequent filter regenerations", "Reduced power if the filter is blocked"),
             listOf("Take a longer drive at steady speed to let the filter regenerate", "Have the exhaust pressure sensor and its pipes checked", "Have the filter inspected if the code returns"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2021/MC-10190734-9999.pdf
         e("P1D90", "Ram", listOf(f(2020, 2021, "1500", "6.2 supercharged V8 (TRX)")),
             "Incorrect gear ratio: clutch 2 defective",
@@ -3174,7 +3174,7 @@ internal object MakerCodeData {
             listOf("A fault in the module or sensor that sends the signal", "A communication fault between modules", "Low battery voltage", "Software that needs updating"),
             listOf("Usually nothing you'd notice"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2022/MC-10228032-9999.pdf
         e("U110E", "Ram", listOf(f(2013, 2013, "2500", "6.7 diesel"), f(2015, 2015, "2500", "6.7 diesel")),
             "Lost ambient temperature message",
@@ -3183,7 +3183,7 @@ internal object MakerCodeData {
             listOf("A faulty ambient temperature sensor or its wiring", "A communication fault between modules"),
             listOf("A blank or wrong outside temperature display", "Climate control behaving oddly"),
             listOf("Have the 12-volt battery tested and check its terminals; low voltage causes many communication codes", "Look for other codes stored at the same time, which usually point to the real fault", "Have a dealer check the wiring between the modules and whether a software update applies"),
-            "FCA 18-076-22 and 18-091-16: the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-076-22 and 18-091-16: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2016/MC-10136532-9999.pdf
         e("U1A24", "Ram", listOf(f(2013, 2013, "2500", "6.7 diesel")),
             "Lost communication with ammonia sensor",
@@ -3201,19 +3201,19 @@ internal object MakerCodeData {
             listOf("Transmission computer software, which Ram updated", "Old or low transmission fluid, or a worn torque converter, if it comes back after the update"),
             listOf("Check-engine light on", "A shudder or flare in engine revs at steady speeds"),
             listOf("Ask a Ram dealer whether the transmission software update in their bulletin has been done"),
-            "FCA TSB 21-010-24: the maker's own service bulletin, filed with NHTSA")
+            "FCA 21-010-24: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2016/MC-10121879-9999.pdf
         e("P1DCD", "Ram", listOf(f(2015, 2015, "1500", "3.6 V6")),
             "Gearbox monitoring processor: multiple clutches locked up",
             "Ram's definition: the gearbox computer's safety monitor detected more clutches applied at once than should be, which could lock the gearbox. Ram's bulletin covers 2015 1500s with the 3.6 litre V6.",
             H,
             listOf("Gearbox software, which Ram updated", "A sticking valve or solenoid in the gearbox", "An internal gearbox fault"),
-            listOf("A harsh jolt or the truck slowing suddenly", "The gearbox dropping into limp-home mode", "A transmission warning"),
-            listOf("Drive gently and avoid motorways until it's checked", "Ask a Ram dealer whether the gearbox software update in their bulletin has been done"),
+            listOf("A harsh jolt or sudden slowing", "The gearbox dropping into limp-home mode", "A transmission warning"),
+            listOf("Drive gently and avoid freeways until it's checked", "Ask a Ram dealer whether the gearbox software update in their bulletin has been done"),
             "FCA 21-036-16: the maker's own service bulletin, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2016/MC-10121879-9999.pdf
         e("P1B13", "Ram", listOf(f(2015, 2015, "1500", "3.6 V6")),
-            "Park-by-wire: unintended out-of-park position",
+            "Gearbox came out of Park unexpectedly",
             "Ram's definition: the gearbox computer found the transmission out of Park when it hadn't been asked to leave Park. Ram's bulletin covers 2015 1500s with the 3.6 litre V6.",
             H,
             listOf("Gearbox software, which Ram updated", "A fault in the park-by-wire actuator or its sensor"),
@@ -3450,16 +3450,16 @@ internal object MakerCodeData {
             listOf("Engine computer software, which Alfa Romeo updated", "A split or loose EVAP hose"),
             listOf("Check-engine light on", "Usually no change in how it drives"),
             listOf("Check the fuel cap is tight", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
-            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2020/MC-10175580-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10174245-9999.pdf
         e("P164E", "Alfa Romeo", listOf(f(2017, 2018, "Giulia", "2.0 turbo"), f(2018, 2018, "Stelvio", "2.0 turbo")),
-            "A/C clutch relay control range/performance",
+            "Air-con compressor clutch relay control fault",
             "Alfa Romeo's definition: the circuit the engine computer uses to switch the air-conditioning compressor clutch relay isn't working as expected.",
             L,
             listOf("Engine computer software, which Alfa Romeo updated", "A faulty relay or wiring"),
             listOf("Check-engine light on", "Air conditioning not cooling in some cases"),
             listOf("Check whether the air conditioning still cools", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
-            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2020/MC-10175580-9999.pdf; https://static.nhtsa.gov/odi/tsbs/2020/MC-10174245-9999.pdf
         e("U1008", "Alfa Romeo", listOf(f(2017, 2018, "Giulia", "2.0 turbo"), f(2018, 2018, "Stelvio", "2.0 turbo")),
             "LIN bus 1 fault",
@@ -3468,7 +3468,7 @@ internal object MakerCodeData {
             listOf("Engine computer software, which Alfa Romeo updated", "A loose connector or wiring fault on the bus"),
             listOf("Check-engine light on", "Usually no change in how it drives"),
             listOf("Have the 12-volt battery tested", "Ask an Alfa Romeo dealer whether the engine computer update in their bulletin has been done"),
-            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletin, filed with NHTSA")
+            "FCA 18-027-20 (Giulia) and 18-026-20 (Stelvio): the maker's own service bulletins, filed with NHTSA")
     }
 
     private fun mercedesBenz(sink: Sink) = with(sink) {
@@ -3482,13 +3482,13 @@ internal object MakerCodeData {
                 f(2020, 2023, "GLC", "2.0 turbo"),
                 f(2020, 2023, "GLE", "2.0 turbo"),
             ),
-            "Injector quantity adjustment for cylinder balancing near its upper limit",
+            "Fuel injector balancing near its upper limit",
             "Mercedes-Benz's definition: the engine computer is adding close to the most fuel it's allowed to at least one cylinder to keep the cylinders running evenly. Mercedes-Benz names this code among those seen when exhaust valve guides or seats wear on its 2.0 litre turbo engines (M260 and M264), and has extended the warranty on those parts in the US.",
             M,
             listOf("Worn exhaust valve guides or seats letting a cylinder lose compression", "A faulty fuel injector", "An air leak into the intake"),
             listOf("Check-engine light on", "Rough running or misfires, often worse from cold"),
-            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether the extended warranty covers the car"),
-            "Mercedes-Benz USA emission extended warranty letters (exhaust valve assembly 2023-08-04; M264 cylinder head 2026-01-09): the maker's own service bulletin, filed with NHTSA")
+            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether Mercedes-Benz offers the same extended warranty where you live"),
+            "Mercedes-Benz USA emission warranty extensions (exhaust valve assembly, 4 Aug 2023; M264 cylinder head, 9 Jan 2026): the maker's own warranty letters, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10241534-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2026/MC-11027580-0001.pdf
         e("P1CE5", "Mercedes-Benz", listOf(
                 f(2019, 2022, "A-Class", "2.0 turbo"),
@@ -3499,12 +3499,12 @@ internal object MakerCodeData {
                 f(2020, 2023, "GLC", "2.0 turbo"),
                 f(2020, 2023, "GLE", "2.0 turbo"),
             ),
-            "Injector quantity adjustment found a lean mixture",
+            "Fuel injector balancing found a lean cylinder",
             "Mercedes-Benz's definition: while evening out the fuel mixture, the engine computer found at least one cylinder running too lean (too much air for the fuel). Mercedes-Benz names this code among those seen when exhaust valve guides or seats wear on its 2.0 litre turbo engines (M260 and M264), and has extended the warranty on those parts in the US.",
             M,
             listOf("Worn exhaust valve guides or seats letting a cylinder lose compression", "A faulty fuel injector", "An air leak into the intake"),
             listOf("Check-engine light on", "Rough running or misfires, often worse from cold"),
-            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether the extended warranty covers the car"),
-            "Mercedes-Benz USA emission extended warranty letters (exhaust valve assembly 2023-08-04; M264 cylinder head 2026-01-09): the maker's own service bulletin, filed with NHTSA")
+            listOf("Note any misfire codes stored with it", "Ask a Mercedes-Benz dealer to check the cylinder compression and whether Mercedes-Benz offers the same extended warranty where you live"),
+            "Mercedes-Benz USA emission warranty extensions (exhaust valve assembly, 4 Aug 2023; M264 cylinder head, 9 Jan 2026): the maker's own warranty letters, filed with NHTSA")
     }
 }
