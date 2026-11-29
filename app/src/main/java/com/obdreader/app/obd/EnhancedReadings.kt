@@ -126,6 +126,16 @@ object EnhancedReadings {
         r("zoe.batt_temp", "Battery temperature", "Electric vehicle controller", null, "222001", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
     )
 
+    /**
+     * GM's own makes, Holden included, on CAN (about 2008 on): transmission fluid temperature,
+     * which GM keeps under the same number on its older cars. Some cars give it from the
+     * transmission computer (7E2, Allison gearboxes among them), others from the engine computer.
+     */
+    private val GM = listOf(
+        r("gm.trans_temp", "Transmission fluid temperature", TCM, "7E2", "221940", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("gm.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221940", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+    )
+
     /** Opel and Vauxhall: GM's own read service, 1A, on the engine computer. */
     private val OPEL = listOf(
         r("opel.oil_life", "Oil life remaining", PCM, "7E0", "1A6D", "%", 0) { b -> u(b, 0, 1)?.div(2.55) },
@@ -142,6 +152,7 @@ object EnhancedReadings {
         if (m in setOf("ford", "lincoln", "mercury") || fordBuiltMazda) list += FORD
         if (m in setOf("toyota", "lexus", "scion")) list += TOYOTA
         if (m == "subaru") list += SUBARU
+        if (m in setOf("chevrolet", "gmc", "holden", "buick", "cadillac", "pontiac", "saturn", "hummer")) list += GM
         if (m == "nissan" && mo == "leaf" && (year == null || year <= 2017)) list += LEAF
         if (m == "renault" && mo == "zoe" && (year == null || year <= 2019)) list += ZOE
         if (m == "opel / vauxhall" || m == "opel" || m == "vauxhall") list += OPEL
@@ -159,7 +170,7 @@ object EnhancedReadings {
     fun known(tried: List<Reading>): Int = tried.distinctBy { it.id }.size
 
     /** Every reading, for tests. */
-    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + LEAF + ZOE + OPEL
+    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + GM + LEAF + ZOE + OPEL
 
     /**
      * Module information: the identifiers every UDS module is meant to answer (ISO 14229), so it
