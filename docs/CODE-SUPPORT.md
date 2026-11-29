@@ -17,9 +17,9 @@ Every manufacturer has its own section below, with its manufacturer-specific cod
 - On GitHub, open the outline (the list button at the top right of this page) and type the manufacturer's name into its filter box.
 - Use your browser's find (Ctrl+F, or Find in page on a phone) for a manufacturer, a model or a code such as P1326.
 
-**With manufacturer-specific codes** (33 makes, 306 codes, 418 definitions, because makers reuse code numbers for different faults):
+**With manufacturer-specific codes** (33 makes, 307 codes, 419 definitions, because makers reuse code numbers for different faults):
 
-[Acura](#acura) (7) · [Alfa Romeo](#alfa-romeo) (3) · [Audi](#audi) (2) · [Buick](#buick) (4) · [Cadillac](#cadillac) (25) · [Chevrolet](#chevrolet) (33) · [Chrysler](#chrysler) (11) · [Dodge](#dodge) (15) · [Ford](#ford) (8) · [Genesis](#genesis) (1) · [GMC](#gmc) (29) · [Holden](#holden) (1) · [Honda](#honda) (3) · [Hyundai](#hyundai) (26) · [Infiniti](#infiniti) (6) · [Isuzu](#isuzu) (2) · [Jaguar](#jaguar) (1) · [Jeep](#jeep) (11) · [Kia](#kia) (24) · [Land Rover](#land-rover) (2) · [Lexus](#lexus) (1) · [Lincoln](#lincoln) (8) · [Mazda](#mazda) (4) · [Mercedes-Benz](#mercedes-benz) (2) · [Mitsubishi](#mitsubishi) (4) · [Nissan](#nissan) (19) · [Porsche](#porsche) (86) · [Ram](#ram) (19) · [Saab](#saab) (2) · [Saturn](#saturn) (2) · [Subaru](#subaru) (13) · [Toyota](#toyota) (19) · [Volkswagen](#volkswagen) (30)
+[Acura](#acura) (7) · [Alfa Romeo](#alfa-romeo) (3) · [Audi](#audi) (2) · [Buick](#buick) (4) · [Cadillac](#cadillac) (25) · [Chevrolet](#chevrolet) (33) · [Chrysler](#chrysler) (11) · [Dodge](#dodge) (15) · [Ford](#ford) (8) · [Genesis](#genesis) (1) · [GMC](#gmc) (29) · [Holden](#holden) (1) · [Honda](#honda) (3) · [Hyundai](#hyundai) (26) · [Infiniti](#infiniti) (6) · [Isuzu](#isuzu) (2) · [Jaguar](#jaguar) (1) · [Jeep](#jeep) (11) · [Kia](#kia) (24) · [Land Rover](#land-rover) (2) · [Lexus](#lexus) (1) · [Lincoln](#lincoln) (8) · [Mazda](#mazda) (4) · [Mercedes-Benz](#mercedes-benz) (2) · [Mitsubishi](#mitsubishi) (4) · [Nissan](#nissan) (19) · [Porsche](#porsche) (86) · [Ram](#ram) (19) · [Saab](#saab) (2) · [Saturn](#saturn) (2) · [Subaru](#subaru) (14) · [Toyota](#toyota) (19) · [Volkswagen](#volkswagen) (30)
 
 **All 87 manufacturers, A to Z:**
 
@@ -2063,7 +2063,7 @@ Manufacturer-specific codes: none yet. A manufacturer-specific code on these car
 
 ### Subaru
 
-Manufacturer-specific codes: 13. Each is explained only on the cars listed beside it.
+Manufacturer-specific codes: 14. Each is explained only on the cars listed beside it.
 
 | Code | Name | Cars | Source |
 |---|---|---|---|
@@ -2080,18 +2080,19 @@ Manufacturer-specific codes: 13. Each is explained only on the cars listed besid
 | U122E | Lost communication with a door mirror module | Liberty / Legacy 2020<br>Outback 2020 | Subaru TechTIPS January 2020: the maker's own technician newsletter, filed with NHTSA |
 | U122F | Lost communication with a door mirror module | Liberty / Legacy 2020<br>Outback 2020 | Subaru TechTIPS January 2020: the maker's own technician newsletter, filed with NHTSA |
 | U1235 | Lost communication with EyeSight | Ascent 2020<br>Impreza 2020 | Subaru TechTIPS February 2021: the maker's own technician newsletter, filed with NHTSA |
+| U1566 | Multi-View system data fault | Ascent 2023–2024<br>Forester 2025<br>Crosstrek / XV 2024<br>Impreza 2024<br>Liberty / Legacy 2023–2025<br>Outback 2023–2025 | Subaru 15-305-22R: the maker's own service bulletin, filed with NHTSA |
 
 | Model | Years | Generic codes | Manufacturer-specific codes |
 |---|---|---|---|
-| Ascent | 2019–2026 | Yes | 2019: 1 code · 2020: 2 codes · 2021–2024: 1 code |
+| Ascent | 2019–2026 | Yes | 2019: 1 code · 2020: 2 codes · 2021–2022: 1 code · 2023–2024: 2 codes |
 | Baja | 2003–2006 | Yes | None yet |
 | BRZ | 2012–2026 | Yes | 2017–2019: 1 code (depending on the engine) |
-| Crosstrek / XV | 2012–2026 | Yes | 2014: 3 codes · 2015–2016: 2 codes · 2018–2023: 1 code (depending on the engine) |
-| Forester | 1997–2026 | Yes | 2019: 2 codes · 2020–2024: 1 code (depending on the engine) |
-| Impreza | 1994–2026 | Yes | 2017–2019: 1 code · 2020: 2 codes · 2021–2023: 1 code (depending on the engine) |
+| Crosstrek / XV | 2012–2026 | Yes | 2014: 3 codes · 2015–2016: 2 codes · 2018–2024: 1 code (depending on the engine) |
+| Forester | 1997–2026 | Yes | 2019: 2 codes · 2020–2025: 1 code (depending on the engine) |
+| Impreza | 1994–2026 | Yes | 2017–2019: 1 code · 2020: 2 codes · 2021–2024: 1 code (depending on the engine) |
 | Levorg | 2016–2026 | Yes | None yet |
-| Liberty / Legacy | 1994–2026 | Yes | 2017–2019: 1 code · 2020: 3 codes · 2021: 1 code |
-| Outback | 1996–2026 | Yes | 2017–2019: 1 code · 2020: 3 codes · 2021: 1 code |
+| Liberty / Legacy | 1994–2026 | Yes | 2017–2019: 1 code · 2020: 3 codes · 2021: 1 code · 2023–2025: 1 code |
+| Outback | 1996–2026 | Yes | 2017–2019: 1 code · 2020: 3 codes · 2021: 1 code · 2023–2025: 1 code |
 | Solterra | 2023–2026 | Few or none (electric) | 2023: 1 code |
 | Tribeca | 2006–2014 | Yes | None yet |
 | WRX / STI | 1994–2026 | Yes | 2022: 2 codes · 2023–2024: 1 code (depending on the engine) |

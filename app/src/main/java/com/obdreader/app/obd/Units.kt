@@ -34,10 +34,13 @@ object Units {
     /** Readings that are temperatures: coolant, intake air, ambient air, oil, catalyst and exhaust gas. */
     private val TEMPERATURES = setOf("05", "0F", "46", "5C", "3C", "3D", "3E", "3F", "78", "79")
     private const val SPEED_KEY = "0D"
+    /** Readings that are distances in km: the odometer. */
+    private val DISTANCES = setOf("A6")
 
     fun isTemperature(key: String) = key in TEMPERATURES
     fun isSpeed(key: String) = key == SPEED_KEY
     fun isPressure(key: String) = key in PRESSURES
+    fun isDistance(key: String) = key in DISTANCES
 
     fun speed(kmh: Double): Double = if (mph) kmh * 0.621371 else kmh
     fun temperature(c: Double): Double = if (fahrenheit) c * 9.0 / 5.0 + 32.0 else c
@@ -47,9 +50,10 @@ object Units {
     val temperatureUnit: String get() = if (fahrenheit) "°F" else "°C"
     val distanceUnit: String get() = if (mph) "mi" else "km"
 
-    /** A reading converted for display; values that aren't speed or temperature pass through. */
+    /** A reading converted for display; values that aren't speed, distance, temperature or pressure pass through. */
     fun value(key: String, v: Double): Double = when {
         isSpeed(key) -> speed(v)
+        isDistance(key) -> distance(v)
         isTemperature(key) -> temperature(v)
         isPressure(key) -> v * pressure.perKpa
         else -> v
@@ -60,6 +64,7 @@ object Units {
     /** The display unit for a reading whose metric unit is [metric]. */
     fun unit(key: String, metric: String): String = when {
         isSpeed(key) -> speedUnit
+        isDistance(key) -> distanceUnit
         isTemperature(key) -> temperatureUnit
         isPressure(key) -> pressure.unit
         else -> metric
