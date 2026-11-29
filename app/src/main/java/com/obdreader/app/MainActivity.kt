@@ -178,12 +178,17 @@ open class MainActivity : AppCompatActivity() {
             ?: if (key == Boost.KEY) Readout(Boost.KEY, Boost.LABEL, "kPa", 0, Boost.MIN, Boost.MAX, null)
             else if (key == GForce.FORWARD_KEY) Readout(key, getString(R.string.g_forward), "g", 2, -1.0, 1.0, null)
             else if (key == GForce.SIDE_KEY) Readout(key, getString(R.string.g_side), "g", 2, -1.0, 1.0, null)
-            else Readout(VOLTAGE_KEY, "Battery", "V", 1, 11.0, 15.0, null)).inUnits()
+            else Readout(VOLTAGE_KEY, "Battery", "V", 1, 11.0, 15.0, null)).inUnits().inThousands()
 
-    /** The readout in the chosen units (°F, mph, psi) where that applies. */
-    internal fun Readout.inUnits(): Readout = if (!Units.isTemperature(key) && !Units.isSpeed(key) && !Units.isPressure(key)) this else copy(
+    /** The readout in the chosen units (°F, mph, psi, miles) where that applies. */
+    internal fun Readout.inUnits(): Readout = if (!Units.isTemperature(key) && !Units.isSpeed(key) && !Units.isPressure(key) && !Units.isDistance(key)) this else copy(
         unit = Units.unit(key, unit), decimals = Units.decimals(key, decimals),
         min = Units.value(key, min), max = Units.value(key, max), warn = warn?.let { Units.value(key, it) },
+    )
+
+    /** The odometer in thousands ("184.5 k km"), so six figures fit a readout; [setBigReading] divides its value to match. */
+    internal fun Readout.inThousands(): Readout = if (!Units.inThousands(key)) this else copy(
+        unit = "k $unit", decimals = 1, min = min / 1000, max = max / 1000, warn = warn?.div(1000),
     )
 
     /** Every reading that can go in a main readout (not engine speed or speed, which have their own). */

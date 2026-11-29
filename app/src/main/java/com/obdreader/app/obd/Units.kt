@@ -41,6 +41,8 @@ object Units {
     fun isSpeed(key: String) = key == SPEED_KEY
     fun isPressure(key: String) = key in PRESSURES
     fun isDistance(key: String) = key in DISTANCES
+    /** Readings the Dashboard's readouts show in thousands, so six figures fit: the odometer. */
+    fun inThousands(key: String) = key in DISTANCES
 
     fun speed(kmh: Double): Double = if (mph) kmh * 0.621371 else kmh
     fun temperature(c: Double): Double = if (fahrenheit) c * 9.0 / 5.0 + 32.0 else c

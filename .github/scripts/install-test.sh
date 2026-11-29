@@ -1508,9 +1508,10 @@ if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && { sleep 1; s
   diag_top
   if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2"; then
     ODO=0
-    for i in 1 2 3 4 5 6 7 8 9 10; do
+    # The picker lists about 90 readings and the odometer is near the end: long swipes.
+    for i in $(seq 1 16); do
       tap_text "Odometer" > /dev/null && { ODO=1; break; }
-      adb shell input swipe 540 1800 540 1000 300; sleep 1
+      adb shell input swipe 540 2000 540 600 300; sleep 1
       [ $i = 4 ] && shot 11a2-readout-picker-scrolled
     done
     if [ $ODO = 1 ] && tap_text "Save"; then
@@ -1518,6 +1519,12 @@ if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && { sleep 1; s
       shot 11d-odometer-readout
       adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-odometer.xml" 2>/dev/null
       grep -q 'content-desc="Odometer' "$OUT/ui-odometer.xml" && log "odometer readout: shown" || log "odometer readout: not seen in the screen dump (screenshot only)"
+      # The same six-figure readout in the styles with their own readout tiles, for the design check.
+      for ST in "Digital cockpit" "Cyberpunk" "Retro digital" "Rally stage" "Hairline" "Race telemetry"; do
+        SLUG=$(echo "$ST" | tr 'A-Z ' 'a-z-')
+        if pick_style "$ST"; then tap_tab Dashboard; sleep 4; scroll_top; shot "11d-odometer-readout-$SLUG"; else log "odometer readout ($ST): style not picked (screenshot only)"; fi
+      done
+      pick_style "Asphalt" || { log "odometer readout: FAILED (Asphalt not picked again)"; FAIL=1; }
       diag_top
       tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && tap_text "Intake air" && tap_text "Save" && sleep 4
     else

@@ -336,7 +336,9 @@ internal fun MainActivity.showNoReading(key: String) {
     glassUnits[key]?.visibility = View.GONE
     teleTexts[key]?.showText("${teleLabels[key].orEmpty()}N/A")
 }
-internal fun MainActivity.setBigReading(key: String, value: Double?) {
+internal fun MainActivity.setBigReading(key: String, reading: Double?) {
+    // The odometer shows in thousands in the readouts (see Readout.inThousands).
+    val value = if (Units.inThousands(key)) reading?.div(1000) else reading
     if (value != null) glassUnits[key]?.visibility = View.VISIBLE
     decals[key]?.setValue(value)
     glass[key]?.set(value?.toFloat())
