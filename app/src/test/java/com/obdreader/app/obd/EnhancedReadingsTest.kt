@@ -69,6 +69,31 @@ class EnhancedReadingsTest {
     }
 
     @Test
+    fun subaruEngineReadingsAreUnconfirmedAndOnlyOnTheirModels() {
+        fun engine(model: String, year: Int?) = EnhancedReadings.forCar("Subaru", model, year).filter { it.header == "7E0" }
+        assertEquals(14, engine("Forester", 2016).size)
+        assertEquals(14, engine("WRX / STI", 2018).size)
+        assertEquals(14, engine("Ascent", 2020).size)
+        assertTrue(engine("Forester", 2012).isEmpty())
+        assertTrue(engine("Outback", 2016).isEmpty())
+        assertTrue(engine("Crosstrek / XV", 2016).isEmpty())
+        assertTrue(engine("Forester", 2016).none { it.confirmed })
+        // Everything else stays confirmed.
+        assertTrue(EnhancedReadings.ALL.filter { !it.id.startsWith("subaru.") || it.header != "7E0" }.all { it.confirmed })
+        // Oil temperature: the Forester/WRX number first, then the Ascent's; it counts once.
+        val tried = EnhancedReadings.forCar("Subaru", "Ascent", 2020)
+        assertEquals(listOf("2210AF", "229D5C"), tried.filter { it.id == "subaru.oil_temp" }.map { it.request })
+        assertEquals(21, EnhancedReadings.known(tried))
+        fun at(id: String) = tried.first { it.id == id }
+        assertEquals(90.0, at("subaru.oil_temp").decode(intArrayOf(130))!!, 1e-9)
+        assertEquals(-2.5, at("subaru.knock").decode(intArrayOf(118))!!, 1e-9)
+        assertEquals(17.5, at("subaru.cam_right").decode(intArrayOf(35))!!, 1e-9)
+        assertEquals(40.0, at("subaru.fuel_pump").decode(intArrayOf(102))!!, 1e-9)
+        assertEquals(3.0, at("subaru.roughness2").decode(intArrayOf(3))!!, 1e-9)
+        assertEquals("-2.50 °", at("subaru.knock").format(-2.5))
+    }
+
+    @Test
     fun gmTransmissionTemperature() {
         listOf("Chevrolet" to "Silverado 1500", "Holden" to "Commodore", "GMC" to "Sierra 1500", "Cadillac" to "Escalade").forEach { (make, model) ->
             val gm = EnhancedReadings.forCar(make, model, 2015).filter { it.id == "gm.trans_temp" }
@@ -104,7 +129,7 @@ class EnhancedReadingsTest {
 
     @Test
     fun aReadingUnderSeveralNumbersShowsOnce() {
-        val tried = EnhancedReadings.forCar("Subaru", "Forester", 2018)
+        val tried = EnhancedReadings.forCar("Subaru", "Outback", 2018)
         assertEquals(8, EnhancedReadings.known(tried))
         // The car answers the temperature under two numbers and the ratio under one: two readings, the first number's value.
         val first = tried.first { it.id == "subaru.trans_temp" }

@@ -29,6 +29,8 @@ object EnhancedReadings {
         val decimals: Int,
         /** The value from the answer's data bytes (after the reply's service and identifier). */
         val decode: (IntArray) -> Double?,
+        /** False for a reading seen in only one owner-made list, not yet checked on a second car: marked "unconfirmed". */
+        val confirmed: Boolean = true,
     ) {
         /** The answer starts with the service + 0x40 and the identifier: "221E1C" → "621E1C". */
         val replyHeader: String get() = String.format(Locale.US, "%02X", request.substring(0, 2).toInt(16) + 0x40) + request.substring(2)
@@ -138,6 +140,28 @@ object EnhancedReadings {
     )
 
     /**
+     * Subaru's engine computer on the 2014 and later Forester and WRX and the Ascent. These have been
+     * seen in only one owner-made list so far, so they're marked unconfirmed. Oil temperature is under
+     * one number on the Forester and WRX and another on the Ascent; the first that answers is shown.
+     */
+    private val SUBARU_ENGINE = listOf(
+        r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "2210AF", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "229D5C", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.roughness1", "Roughness monitor, cylinder 1", PCM, "7E0", "223062", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness2", "Roughness monitor, cylinder 2", PCM, "7E0", "223048", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness3", "Roughness monitor, cylinder 3", PCM, "7E0", "223068", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness4", "Roughness monitor, cylinder 4", PCM, "7E0", "22304A", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.knock", "Knock correction", PCM, "7E0", "223018", "°", 2) { b -> u(b, 0, 1)?.let { it / 4 - 32 } },
+        r("subaru.cam_right", "Cam timing advance, right bank", PCM, "7E0", "221099", "°", 1) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.cam_left", "Cam timing advance, left bank", PCM, "7E0", "2210B9", "°", 1) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.wastegate", "Turbo wastegate duty", PCM, "7E0", "2210C9", "%", 0) { b -> u(b, 0, 1) },
+        r("subaru.fuel_pump", "Fuel pump duty", PCM, "7E0", "2210B3", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
+        r("subaru.alternator", "Alternator duty", PCM, "7E0", "221093", "%", 0) { b -> u(b, 0, 1) },
+        r("subaru.battery_temp", "12 V battery temperature", PCM, "7E0", "22309A", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.fan", "Radiator fan duty", PCM, "7E0", "2210E3", "%", 0) { b -> u(b, 0, 1) },
+    ).map { it.copy(confirmed = false) }
+
+    /**
      * GM's own makes, Holden included, on CAN (about 2008 on): transmission fluid temperature,
      * which GM keeps under the same number on its older cars. Some cars give it from the
      * transmission computer (7E2, Allison gearboxes among them), others from the engine computer.
@@ -163,6 +187,7 @@ object EnhancedReadings {
         if (m in setOf("ford", "lincoln", "mercury") || fordBuiltMazda) list += FORD
         if (m in setOf("toyota", "lexus", "scion")) list += TOYOTA
         if (m == "subaru") list += SUBARU
+        if (m == "subaru" && (mo == "ascent" || ((mo == "forester" || mo == "wrx / sti") && (year == null || year >= 2014)))) list += SUBARU_ENGINE
         if (m in setOf("chevrolet", "gmc", "holden", "buick", "cadillac", "pontiac", "saturn", "hummer")) list += GM
         if (m == "nissan" && mo == "leaf" && (year == null || year <= 2017)) list += LEAF
         if (m == "renault" && mo == "zoe" && (year == null || year <= 2019)) list += ZOE
@@ -181,7 +206,7 @@ object EnhancedReadings {
     fun known(tried: List<Reading>): Int = tried.distinctBy { it.id }.size
 
     /** Every reading, for tests. */
-    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + GM + LEAF + ZOE + OPEL
+    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + SUBARU_ENGINE + GM + LEAF + ZOE + OPEL
 
     /**
      * Module information: the identifiers every UDS module is meant to answer (ISO 14229), so it

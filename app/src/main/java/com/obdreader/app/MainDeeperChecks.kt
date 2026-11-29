@@ -578,7 +578,7 @@ internal suspend fun MainActivity.showEnhanced() {
                     addView(LinearLayout(this@showEnhanced).apply {
                         orientation = LinearLayout.VERTICAL
                         addView(TextView(this@showEnhanced).apply { text = r.name; setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setTextColor(themeColor(R.attr.obdTextPrimary)) })
-                        addView(TextView(this@showEnhanced).apply { text = r.module; setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setTextColor(themeColor(R.attr.obdTextSecondary)) })
+                        addView(TextView(this@showEnhanced).apply { text = if (r.confirmed) r.module else getString(R.string.enhanced_unconfirmed_module, r.module); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setTextColor(themeColor(R.attr.obdTextSecondary)) })
                     }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                     addView(TextView(this@showEnhanced).apply {
                         text = first[r]?.let(r::format) ?: "N/A"; typeface = titleTypeface(); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); setTextColor(themeColor(R.attr.obdAccentText))
@@ -589,6 +589,7 @@ internal suspend fun MainActivity.showEnhanced() {
         }
         if (answered.isNotEmpty() && answered.size < known) line("${known - answered.size} more known for your make weren't answered by your car.", true)
         if (tried.isNotEmpty()) line(getString(R.string.enhanced_source), true)
+        if (answered.any { !it.confirmed }) line(getString(R.string.enhanced_unconfirmed), true)
         heading("Module information")
         line("Part numbers, software versions and the VIN each module holds, read with the standard identifiers every make's modules use.", true)
         body.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
