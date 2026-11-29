@@ -124,6 +124,14 @@ class MoreReadingsTest {
         assertEquals(62.1371, Units.value("A6", 100.0), 1e-4)
         // Other readings in km aren't touched.
         assertEquals(100.0, Units.value("43", 100.0), 1e-9)
+        // The Dashboard's readouts show it in thousands, so six figures fit.
+        assertTrue(Units.inThousands("A6"))
+        assertFalse(Units.inThousands("0D") || Units.inThousands("23"))
+    }
+
+    @Test fun gearAndOdometerAreDrivingReadings() {
+        assertEquals(ReadingGroups.Group.DRIVING, ReadingGroups.of("A4"))
+        assertEquals(ReadingGroups.Group.DRIVING, ReadingGroups.of("A6"))
     }
 
     @Test fun newTemperaturesAndPressuresFollowTheUnits() {
