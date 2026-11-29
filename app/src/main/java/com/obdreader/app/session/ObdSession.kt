@@ -355,7 +355,8 @@ object ObdSession {
         val covered = base.map { it.hex }.toSet() + standIns.map { it.forHex }
         val boostMissing = if ("0B" in covered) emptySet() else setOf(Boost.KEY)
         // More standard readings, only the ones the car lists (none if it won't say): the rest say N/A.
-        val extras = if (supported == null) emptyList() else Pids.extra.filter { it.number in supported }
+        // A reading already polled as a stand-in (accelerator pedal for throttle) isn't polled twice.
+        val extras = if (supported == null) emptyList() else Pids.extra.filter { it.number in supported && it.hex !in standInFor }
         val extrasMissing = Pids.extra.map { it.hex }.toSet() - extras.map { it.hex }.toSet()
         _state.update { s ->
             s.copy(

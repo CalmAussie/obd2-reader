@@ -86,6 +86,46 @@ class MoreReadingsTest {
         assertEquals(1000.0, decode("7F", 0x07, 0x00, 0x36, 0xEE, 0x80, 0, 0, 0, 0, 0, 0, 0, 0), 1e-9)
     }
 
+    @Test fun loadsThrottlesAndPedals() {
+        // Absolute load can pass 100% (a turbo engine filling its cylinders beyond atmospheric).
+        assertEquals(100.0, decode("43", 0x00, 0xFF), 1e-9)
+        assertEquals(200.0, decode("43", 0x01, 0xFE), 1e-9)
+        assertEquals(1.0, decode("44", 0x80, 0x00), 1e-9)
+        assertEquals(0.9, decode("44", 0x73, 0x33), 0.001)
+        listOf("45", "47", "48", "49", "4A", "4B", "4C", "5A").forEach { assertEquals(it, 100.0, decode(it, 255), 1e-9) }
+        assertEquals(20.0, decode("49", 51), 1e-9)
+        // Injection timing: 0° at 26880, 1/128° a step.
+        assertEquals(0.0, decode("5D", 0x69, 0x00), 1e-9)
+        assertEquals(-210.0, decode("5D", 0, 0), 1e-9)
+        assertEquals(-5.0, decode("8E", 120), 1e-9)
+        assertEquals(12.5, decode("A2", 0x01, 0x90), 1e-9)
+    }
+
+    @Test fun wideBandCurrentGearOdometerAndDosing() {
+        // Oxygen sensor current: CD, 0 mA at 0x8000; lambda (AB) isn't shown here.
+        assertEquals(0.0, decode("34", 0x80, 0x00, 0x80, 0x00), 1e-9)
+        assertEquals(-1.5, decode("3B", 0x80, 0x00, 0x7E, 0x80), 1e-9)
+        assertEquals("O2 bank 1 sensor 1 current", pid("34").label)
+        assertEquals("O2 bank 2 sensor 1 current", Pids.o2Relabels(setOf(0x1D))["36"])
+        // Gear ratio: only when A bit 1 says it's given.
+        assertEquals(3.538, decode("A4", 0x02, 0x10, 0x0D, 0xD2), 1e-9)
+        assertTrue(decode("A4", 0x00, 0x10, 0x0D, 0xD2).isNaN())
+        // Odometer: four bytes in tenths of a km.
+        assertEquals(123_456.7, decode("A6", 0x00, 0x12, 0xD6, 0x87), 1e-9)
+        assertEquals(42.5, decode("A5", 0x01, 85, 0, 0), 1e-9)
+        assertTrue(decode("A5", 0x00, 85, 0, 0).isNaN())
+        listOf("34", "44", "A4", "A6").forEach { assertNotNull(it, Pids.about(it)) }
+    }
+
+    @Test fun odometerFollowsTheDistanceUnit() {
+        assertEquals("km", Units.unit("A6", "km"))
+        Units.mph = true
+        assertEquals("mi", Units.unit("A6", "km"))
+        assertEquals(62.1371, Units.value("A6", 100.0), 1e-4)
+        // Other readings in km aren't touched.
+        assertEquals(100.0, Units.value("43", 100.0), 1e-9)
+    }
+
     @Test fun newTemperaturesAndPressuresFollowTheUnits() {
         Units.fahrenheit = true
         assertEquals(1112.0, Units.value("3C", 600.0), 1e-9)
@@ -129,7 +169,7 @@ class MoreReadingsTest {
         val c = ElmClient(DemoTransport().apply { open() })
         val supported = c.supportedPids()!!
         val listed = Pids.extra.filter { it.number in supported }
-        assertEquals(listOf("03", "06", "07", "15", "1F", "23", "24", "32", "3C", "3E", "42", "51", "52", "5E"), listed.map { it.hex }.sorted())
+        assertEquals(listOf("03", "06", "07", "15", "1F", "23", "24", "32", "3C", "3E", "42", "43", "44", "45", "47", "49", "4A", "4C", "51", "52", "5E"), listed.map { it.hex }.sorted())
         for (chunk in listed.chunked(ElmClient.MAX_MULTI_PIDS)) {
             val got = c.readPids(chunk)
             chunk.forEach { p -> assertNotNull("demo answers ${p.hex}", got[p]) }

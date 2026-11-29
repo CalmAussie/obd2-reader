@@ -181,6 +181,14 @@ class DemoTransport(
             0x32 -> two(0x10000 - 200) // -50 Pa
             in 0x3C..0x3F -> two(((min(620.0, 300 + t * 6) + (number - 0x3C) * -40 + 40) * 10).toInt())
             0x42 -> two((demoVoltage() * 1000).toInt())
+            // Loads, the commanded mixture, throttle and pedal positions (it lists these too).
+            0x43 -> two((pct(20 + drive * 60)).toInt())
+            0x44 -> two(((if (warm) 1.0 else 0.95) * 32768).toInt())
+            0x45 -> one(pct(4 + drive * 66))
+            0x47 -> one(pct(16 + drive * 70))
+            0x49 -> one(pct(15 + drive * 65))
+            0x4A -> one(pct(7.5 + drive * 32.5))
+            0x4C -> one(pct(5 + drive * 70))
             0x4D -> two(9)
             0x4E -> two(41)
             0x51 -> "01"

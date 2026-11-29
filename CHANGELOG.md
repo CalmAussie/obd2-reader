@@ -2,6 +2,10 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
+## 2.5.22 (29 November 2026)
+- **More standard readings.** 24 more readings from the OBD2 standard, shown on cars that report them, to graph or put on the Dashboard: absolute engine load, the mixture the engine computer is aiming for, relative and secondary throttle positions, accelerator pedal positions, the commanded throttle, fuel injection timing, engine friction torque, cylinder fuel rate, the gear ratio the gearbox is in, the odometer (in km or miles), diesel exhaust fluid dosing, and the current of wide-band oxygen sensors that report one. Readings whose scaling isn't published openly, such as turbo speed, boost control, the diesel particulate filter and the NOx sensor, are still left out rather than guessed.
+- **One more Subaru code.** U1566, a Multi-View system data fault, on the 2023–2025 Liberty (Legacy) and Outback, 2023–2024 Ascent, 2024 Impreza and XV (Crosstrek) and 2025 Forester. Subaru's own bulletin says it can be set falsely and is fixed by an infotainment software update.
+
 ## 2.5.21 (29 November 2026)
 - **Fixed: the app could close while connecting.** With some adapters (reported with an OBDLink LX on a 2017 Mercedes-Benz E 43 AMG), the app could close during the protocol search. A problem inside the connection now ends it with a "Couldn't connect" message instead of closing the app, the background connection service no longer gets the app closed when Android refuses or delays it, and a protocol the adapter is too busy to switch to is skipped instead of ending the search.
 - **Crash report.** If the app ever does close unexpectedly, the next time it opens it offers a report you can save or share with the developer: the error, your phone and Android version and the adapter log, with no VIN in it. Nothing is sent unless you choose to, and the report is deleted afterwards.

@@ -2632,6 +2632,20 @@ internal object MakerCodeData {
             listOf("A Plug-in Charge System warning on the dash"),
             listOf("Note whether the code appeared after service work", "Have a Subaru dealer check and clear it; if it returns, they need to check the wiring between the modules"),
             "Subaru TechTIPS August 2022: the maker's own technician newsletter, filed with NHTSA")
+        // https://static.nhtsa.gov/odi/tsbs/2024/MC-11005620-0001.pdf
+        e("U1566", "Subaru", listOf(
+                f(2023, 2024, "Ascent"),
+                f(2025, 2025, "Forester"),
+                f(2024, 2024, "Impreza|Crosstrek"),
+                f(2023, 2025, "Legacy|Outback"),
+            ),
+            "Multi-View system data abnormality",
+            "Subaru's definition: a data fault has been reported for the Multi-View system. Subaru's bulletin for these cars says the code can be set when there's no real fault, and lists it among the problems an infotainment software update fixes.",
+            L,
+            listOf("The infotainment unit's software, which Subaru's bulletin says can set this code falsely", "A genuine fault in the Multi-View system or its wiring"),
+            listOf("Often nothing you notice, since Subaru says the code can be set in error"),
+            listOf("Ask a Subaru dealer whether the infotainment software update in their bulletin has been done", "If the code comes back after the update, have the dealer check the Multi-View system"),
+            "Subaru 15-305-22R: the maker's own service bulletin, filed with NHTSA")
     }
 
     private fun mitsubishi(sink: Sink) = with(sink) {
