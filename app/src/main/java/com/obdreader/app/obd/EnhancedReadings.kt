@@ -53,8 +53,10 @@ object EnhancedReadings {
     private fun r(id: String, name: String, module: String, header: String?, request: String, unit: String, decimals: Int, decode: (IntArray) -> Double?) =
         Reading(id, name, module, header, header?.let { replyFor(it) }, request, unit, decimals, decode)
 
-    /** The usual answer address: + 8 for 11-bit addresses. */
-    private fun replyFor(h: String): String = String.format(Locale.US, "%03X", h.toInt(16) + 8)
+    /** The usual answer address: + 8 for 11-bit addresses; for 29-bit ones ("18DA1EF1"), the two addresses swapped ("18DAF11E"). */
+    internal fun replyFor(h: String): String =
+        if (h.length == 8) h.substring(0, 4) + h.substring(6, 8) + h.substring(4, 6)
+        else String.format(Locale.US, "%03X", h.toInt(16) + 8)
 
     private const val PCM = "Engine computer"
     private const val TCM = "Transmission"
@@ -171,6 +173,45 @@ object EnhancedReadings {
         r("gm.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221940", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
     )
 
+    /**
+     * Nissan and Infiniti: transmission (CVT and automatic) fluid temperature, from the transmission
+     * computer at 7E1 on most cars up to about 2020, and on the 29-bit address 18DA18F1 on newer ones
+     * such as the 2021-on Rogue/X-Trail, where it's the 30th byte of a longer answer.
+     */
+    private val NISSAN = listOf(
+        r("nissan.trans_temp", "Transmission fluid temperature", TCM, "7E1", "22110C", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("nissan.trans_temp", "Transmission fluid temperature", TCM, "18DA18F1", "222170", "°C", 0) { b -> u(b, 29, 1)?.minus(40) },
+    )
+
+    /**
+     * Hyundai, Kia and Genesis: transmission fluid temperature from the transmission computer (UDS 22
+     * on newer cars, KWP 21 on older ones; the 14th byte either way), and engine oil temperature from
+     * the engine computer (the 35th byte, in steps of 0.75 °C from -48 °C).
+     */
+    private val HYUNDAI_KIA = listOf(
+        r("hk.trans_temp", "Transmission fluid temperature", TCM, "7E1", "2201A0", "°C", 0) { b -> u(b, 13, 1)?.minus(40) },
+        r("hk.trans_temp", "Transmission fluid temperature", TCM, "7E1", "21A0", "°C", 0) { b -> u(b, 13, 1)?.minus(40) },
+        r("hk.oil_temp", "Engine oil temperature", PCM, "7E0", "22E001", "°C", 0) { b -> u(b, 34, 1)?.let { it * 0.75 - 48 } },
+        r("hk.oil_temp", "Engine oil temperature", PCM, "7E0", "2101", "°C", 0) { b -> u(b, 34, 1)?.let { it * 0.75 - 48 } },
+    )
+
+    /**
+     * Honda and Acura: transmission (CVT and automatic) fluid temperature. Honda's transmission
+     * computer answers on 29-bit addresses even on cars that talk OBD2 on 11-bit ones, so the
+     * adapter switches for it (see ObdSession.readEnhanced): 18DA1EF1 on newer cars, 18DA1DF1 on older.
+     */
+    private val HONDA = listOf(
+        r("honda.trans_temp", "Transmission fluid temperature", TCM, "18DA1EF1", "223083", "°C", 0) { b -> u(b, 14, 1)?.minus(40) },
+        r("honda.trans_temp", "Transmission fluid temperature", TCM, "18DA1EF1", "222201", "°C", 0) { b -> u(b, 26, 1)?.minus(40) },
+        r("honda.trans_temp", "Transmission fluid temperature", TCM, "18DA1DF1", "222201", "°C", 0) { b -> u(b, 26, 1)?.minus(40) },
+    )
+
+    /** Mazda's own cars (the Ford-built ones get Ford's list): transmission fluid temperature, under the number Ford uses too. */
+    private val MAZDA = listOf(
+        r("mazda.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+        r("mazda.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+    )
+
     /** Opel and Vauxhall: GM's own read service, 1A, on the engine computer. */
     private val OPEL = listOf(
         r("opel.oil_life", "Oil life remaining", PCM, "7E0", "1A6D", "%", 0) { b -> u(b, 0, 1)?.div(2.55) },
@@ -189,6 +230,10 @@ object EnhancedReadings {
         if (m == "subaru") list += SUBARU
         if (m == "subaru" && (mo == "ascent" || ((mo == "forester" || mo == "wrx / sti") && (year == null || year >= 2014)))) list += SUBARU_ENGINE
         if (m in setOf("chevrolet", "gmc", "holden", "buick", "cadillac", "pontiac", "saturn", "hummer")) list += GM
+        if (m in setOf("nissan", "infiniti") && mo != "leaf") list += NISSAN
+        if (m in setOf("hyundai", "kia", "genesis")) list += HYUNDAI_KIA
+        if (m in setOf("honda", "acura")) list += HONDA
+        if (m == "mazda" && !fordBuiltMazda) list += MAZDA
         if (m == "nissan" && mo == "leaf" && (year == null || year <= 2017)) list += LEAF
         if (m == "renault" && mo == "zoe" && (year == null || year <= 2019)) list += ZOE
         if (m == "opel / vauxhall" || m == "opel" || m == "vauxhall") list += OPEL
@@ -206,7 +251,7 @@ object EnhancedReadings {
     fun known(tried: List<Reading>): Int = tried.distinctBy { it.id }.size
 
     /** Every reading, for tests. */
-    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + SUBARU_ENGINE + GM + LEAF + ZOE + OPEL
+    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + SUBARU_ENGINE + GM + NISSAN + HYUNDAI_KIA + HONDA + MAZDA + LEAF + ZOE + OPEL
 
     /**
      * Module information: the identifiers every UDS module is meant to answer (ISO 14229), so it

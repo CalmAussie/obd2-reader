@@ -13,9 +13,10 @@ class EnhancedReadingsTest {
     @Test
     fun readingsOnlyGoToTheMakesTheyWereFoundOn() {
         assertTrue(EnhancedReadings.forCar("Ford", "Focus", 2012).any { it.id == "ford.trans_temp" })
-        // The Tribute is Ford-built, so it gets Ford's readings; a Mazda3 doesn't.
+        // The Tribute is Ford-built, so it gets Ford's readings; a Mazda3 gets Mazda's own.
         assertTrue(EnhancedReadings.forCar("Mazda", "Tribute", 2006).any { it.id == "ford.trans_temp" })
-        assertTrue(EnhancedReadings.forCar("Mazda", "Mazda3", 2015).isEmpty())
+        assertTrue(EnhancedReadings.forCar("Mazda", "Tribute", 2006).none { it.id.startsWith("mazda.") })
+        assertEquals(setOf("mazda.trans_temp"), EnhancedReadings.forCar("Mazda", "Mazda3", 2015).map { it.id }.toSet())
         assertTrue(EnhancedReadings.forCar("Nissan", "Leaf", 2015).any { it.id == "leaf.soc" })
         assertTrue(EnhancedReadings.forCar("Nissan", "Leaf", 2020).none { it.id.startsWith("leaf") })
         assertTrue(EnhancedReadings.forCar("Peugeot", "308", 2018).isEmpty())
@@ -125,6 +126,44 @@ class EnhancedReadingsTest {
         assertEquals(listOf("7E0" to "221E1C", "7E1" to "221E1C", "7E1" to "221674", "7E0" to "221674"), ford.map { it.header to it.request })
         assertEquals(80.0, ford[2].decode(intArrayOf(0x05, 0x80))!!, 1e-9)   // 1408 / 8 = 176 °F
         assertEquals("80.0 °C", ford[2].format(80.0))
+    }
+
+    @Test
+    fun nissanHyundaiKiaHondaAndMazdaReadings() {
+        fun ids(make: String, model: String) = EnhancedReadings.forCar(make, model, 2018).map { it.id }.toSet()
+        assertEquals(setOf("nissan.trans_temp"), ids("Nissan", "Rogue"))
+        assertEquals(setOf("nissan.trans_temp"), ids("Infiniti", "QX60"))
+        assertTrue(ids("Nissan", "Leaf").none { it == "nissan.trans_temp" })
+        listOf("Hyundai" to "Tucson", "Kia" to "Sorento", "Genesis" to "G70").forEach { (make, model) ->
+            assertEquals(make, setOf("hk.trans_temp", "hk.oil_temp"), ids(make, model))
+        }
+        assertEquals(setOf("honda.trans_temp"), ids("Honda", "CR-V"))
+        assertEquals(setOf("honda.trans_temp"), ids("Acura", "MDX"))
+
+        fun at(id: String, header: String, request: String) = EnhancedReadings.ALL.first { it.id == id && it.header == header && it.request == request }
+        fun bytes(n: Int, at: Int, v: Int) = IntArray(n).also { it[at] = v }
+        // Nissan: the first byte at 7E1; the 30th of a longer answer on the 29-bit address, which answers from 18DAF118.
+        assertEquals(59.0, at("nissan.trans_temp", "7E1", "22110C").decode(intArrayOf(0x63))!!, 1e-9)
+        val wide = at("nissan.trans_temp", "18DA18F1", "222170")
+        assertEquals("18DAF118", wide.reply)
+        assertEquals(67.0, wide.decode(bytes(31, 29, 0x6B))!!, 1e-9)
+        assertNull(wide.decode(IntArray(20)))
+        // Hyundai and Kia: the 14th byte, newer and older requests; oil in 0.75 °C steps from -48 °C.
+        assertEquals(73.0, at("hk.trans_temp", "7E1", "21A0").decode(bytes(20, 13, 0x71))!!, 1e-9)
+        assertEquals(49.0, at("hk.trans_temp", "7E1", "2201A0").decode(bytes(20, 13, 0x59))!!, 1e-9)
+        assertEquals(93.0, at("hk.oil_temp", "7E0", "2101").decode(bytes(40, 34, 188))!!, 1e-9)
+        assertEquals(72.75, at("hk.oil_temp", "7E0", "22E001").decode(bytes(40, 34, 161))!!, 1e-9)
+        // Honda: 29-bit transmission computer, newer address first.
+        val honda = EnhancedReadings.forCar("Honda", "Pilot", 2017).filter { it.id == "honda.trans_temp" }
+        assertEquals(listOf("18DA1EF1", "18DA1EF1", "18DA1DF1"), honda.map { it.header })
+        assertEquals(listOf("18DAF11E", "18DAF11E", "18DAF11D"), honda.map { it.reply })
+        assertEquals(15.0, honda[0].decode(bytes(20, 14, 0x37))!!, 1e-9)
+        assertEquals(45.0, honda[2].decode(bytes(30, 26, 0x55))!!, 1e-9)
+        // Mazda: signed sixteenths of a degree, as on Fords.
+        val mazda = at("mazda.trans_temp", "7E1", "221E1C")
+        assertEquals(32.0, mazda.decode(intArrayOf(0x02, 0x00))!!, 1e-9)
+        assertEquals(-0.3125, mazda.decode(intArrayOf(0xFF, 0xFB))!!, 1e-9)
+        assertEquals("621E1C", mazda.replyHeader)
     }
 
     @Test
