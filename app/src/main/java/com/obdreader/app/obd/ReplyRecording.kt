@@ -28,7 +28,8 @@ import java.util.Locale
  *
  * Each request starts with "> ", each line of its reply with "< ", and "! no reply" marks a request
  * the adapter didn't answer in time. Replies that hold the VIN are replaced with "(VIN hidden)",
- * and modules' serial numbers with "(serial number hidden)", unless Hide VIN is set to show it in full.
+ * modules' serial numbers with "(serial number hidden)" and the odometer with "(odometer hidden)",
+ * unless Hide VIN is set to show it in full.
  */
 object ReplyRecording {
 
@@ -68,6 +69,9 @@ object ReplyRecording {
     /** Requests for a module's own serial number (UDS 22 F18C, KWP2000 1A 8C): hidden like the VIN. */
     private val SERIAL_REQUESTS = setOf("22F18C", "1A8C")
     const val SERIAL_HIDDEN = "(serial number hidden)"
+
+    /** Replies to odometer requests ([VinPrivacy.isOdometerCommand]): hidden like the VIN, so replay gets no answer for them. */
+    const val ODOMETER_HIDDEN = "(odometer hidden)"
 
     fun normalize(command: String): String = command.replace(" ", "").uppercase(Locale.US)
 
@@ -121,6 +125,7 @@ object ReplyRecording {
                 lines == null -> appendLine(NO_REPLY)
                 !showVin && holdsVin(x.command, lines, known) -> appendLine("< $VIN_HIDDEN")
                 !showVin && normalize(x.command) in SERIAL_REQUESTS -> appendLine("< $SERIAL_HIDDEN")
+                !showVin && VinPrivacy.isOdometerCommand(x.command) -> appendLine("< $ODOMETER_HIDDEN")
                 else -> lines.take(MAX_REPLY_LINES).forEach { appendLine("< ${clean(it, MAX_LINE)}") }
             }
         }
@@ -322,7 +327,7 @@ class ReplayTransport(val recording: ReplyRecording.Recording, val label: String
         val list = replies[k]
         val lines: List<String>? = if (!list.isNullOrEmpty()) take(k, list) else combined(c) ?: fallback(c)
         if (lines == null) throw AdapterTimeoutException("No reply to '$c' in the recording")
-        val shown = lines.map { if (it == ReplyRecording.VIN_HIDDEN || it == ReplyRecording.SERIAL_HIDDEN) "NO DATA" else it }
+        val shown = lines.map { if (it == ReplyRecording.VIN_HIDDEN || it == ReplyRecording.SERIAL_HIDDEN || it == ReplyRecording.ODOMETER_HIDDEN) "NO DATA" else it }
         return shown.joinToString("\r") + "\r\r"
     }
 
