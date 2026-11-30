@@ -2,7 +2,7 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
-## 2.5.23 (29 November 2026)
+## 2.5.23 (30 November 2026)
 - **More Subaru CVT and all-wheel-drive readings.** Enhanced diagnostics now reads, from Subaru's transmission computer, the CVT ratio, the primary and secondary pulley speeds, the torque converter's turbine speed and lock-up duty, and the all-wheel-drive clutch duty, along with the transmission fluid temperature.
 - **Subaru transmission temperature on more cars.** It was only asked for where the 2023 and later Outback keeps it, so many 2013–2022 CVT Subarus may not have shown it. Owners have found these readings under different numbers on different Subarus, so the app now tries each number known and shows the first your car answers. Like the other manufacturer readings, they come from owners testing them on their own cars rather than from Subaru, and the app says so.
 - **Subaru engine readings, marked unconfirmed.** On the 2014 and later Forester and WRX and the Ascent, Enhanced diagnostics also tries engine oil temperature, a roughness (misfire) monitor for each cylinder, knock correction, cam timing advance on each bank, turbo wastegate, fuel pump and alternator duty, 12 V battery temperature and radiator fan duty. They've only been seen in one owner-made list so far, so the app marks them unconfirmed until they're checked on more cars. Target boost and injector pulse width were left out because their scaling didn't add up.
