@@ -44,8 +44,9 @@ object Pids {
      * supported-readings answer. They aren't on the Dashboard by default: they can be graphed and
      * picked for the Dashboard's readouts. Engine oil pressure and oil life aren't here because the
      * standard has no service 01 reading for them (some makers offer them as their own readings).
-     * Turbo speed isn't either: the standard lists it, but its scaling isn't published openly, and
-     * the app doesn't guess.
+     * Turbo speed, boost pressure control, diesel particulate filter pressure and temperature, and
+     * the NOx sensor aren't either: the standard lists them, but their layout and scaling aren't
+     * published openly, and the app doesn't guess.
      *
      * Fuel system status (03) and fuel type (51) are codes, not amounts: they're read like the others
      * and shown as words (see [FuelInfo]), never graphed.
@@ -67,6 +68,10 @@ object Pids {
     ) + (0..7).map { i ->
         // Wide-band oxygen sensors: AB is lambda (the air-fuel equivalence ratio); CD, the voltage, isn't shown.
         Pid(0x24 + i, o2Name(i, false) + " lambda", "λ", 2, 4, false, 0.7, 1.3, null) { (it[0] * 256 + it[1]) * 2.0 / 65536.0 }
+    } + (0..7).map { i ->
+        // Wide-band oxygen sensors that report a current: AB is lambda (as 24 to 2B), CD the sensor's
+        // pumping current in mA. The current is shown: about 0 at lambda 1.
+        Pid(0x34 + i, o2Name(i, false) + " current", "mA", 2, 4, false, -5.0, 5.0, null) { (it[2] * 256 + it[3]) / 256.0 - 128.0 }
     } + listOf(
         Pid(0x2C, "Commanded EGR", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
         Pid(0x2D, "EGR error", "%", 1, 1, false, -50.0, 50.0, null) { trim(it[0]) },
@@ -80,17 +85,41 @@ object Pids {
         Pid(0x3E, "Catalyst temp, bank 1 sensor 2", "°C", 0, 2, false, 0.0, 1000.0, null) { catalyst(it) },
         Pid(0x3F, "Catalyst temp, bank 2 sensor 2", "°C", 0, 2, false, 0.0, 1000.0, null) { catalyst(it) },
         Pid(0x42, "Module voltage", "V", 2, 2, false, 10.0, 16.0, null) { (it[0] * 256 + it[1]) / 1000.0 },
+        Pid(0x43, "Absolute engine load", "%", 0, 2, false, 0.0, 200.0, null) { (it[0] * 256 + it[1]) * 100.0 / 255.0 },
+        Pid(0x44, "Commanded lambda", "λ", 2, 2, false, 0.7, 1.3, null) { (it[0] * 256 + it[1]) * 2.0 / 65536.0 },
+        Pid(0x45, "Relative throttle", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x47, "Throttle position B", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x48, "Throttle position C", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x49, "Accelerator pedal D", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x4A, "Accelerator pedal E", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x4B, "Accelerator pedal F", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x4C, "Commanded throttle", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
         Pid(0x51, "Fuel type", "", 0, 1, false, 0.0, 23.0, null) { it[0].toDouble() },
         Pid(0x52, "Ethanol", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
         Pid(0x59, "Fuel rail pressure (absolute)", "kPa", 0, 2, false, 0.0, 200_000.0, null) { (it[0] * 256 + it[1]) * 10.0 },
+        Pid(0x5A, "Relative accelerator pedal", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
         // Hybrids and electric cars: the high-voltage battery's remaining charge, as the car reports it.
         Pid(0x5B, "Hybrid/EV battery remaining", "%", 0, 1, false, 0.0, 100.0, null) { it[0] * 100.0 / 255.0 },
+        Pid(0x5D, "Fuel injection timing", "°", 1, 2, false, -30.0, 30.0, null) { (it[0] * 256 + it[1]) / 128.0 - 210.0 },
         Pid(0x5E, "Fuel rate", "L/h", 1, 2, false, 0.0, 50.0, null) { (it[0] * 256 + it[1]) / 20.0 },
         Pid(0x61, "Driver demand torque", "%", 0, 1, false, -25.0, 100.0, null) { it[0] - 125.0 },
         Pid(0x62, "Actual torque", "%", 0, 1, false, -25.0, 100.0, null) { it[0] - 125.0 },
         Pid(0x63, "Reference torque", "Nm", 0, 2, false, 0.0, 1000.0, null) { (it[0] * 256 + it[1]).toDouble() },
         Pid(0x78, "Exhaust gas temp, bank 1", "°C", 0, 9, false, 0.0, 1000.0, null) { egt(it) },
         Pid(0x79, "Exhaust gas temp, bank 2", "°C", 0, 9, false, 0.0, 1000.0, null) { egt(it) },
+        Pid(0x8E, "Engine friction torque", "%", 0, 1, false, -25.0, 25.0, null) { it[0] - 125.0 },
+        Pid(0xA2, "Cylinder fuel rate", "mg/stroke", 1, 2, false, 0.0, 100.0, null) { (it[0] * 256 + it[1]) / 32.0 },
+        Pid(0xA4, "Gear ratio", "", 2, 4, false, 0.0, 5.0, null) { b ->
+            // A bit 1 says whether the ratio is given; CD is the ratio of the gear engaged, in thousandths.
+            if (b[0] and 0x02 == 0) Double.NaN else (b[2] * 256 + b[3]) / 1000.0
+        },
+        Pid(0xA5, "AdBlue (DEF) dosing", "%", 1, 4, false, 0.0, 100.0, null) { b ->
+            // A bit 0 says whether dosing is reported; B is the commanded dosing in half per cent.
+            if (b[0] and 0x01 == 0) Double.NaN else b[1] / 2.0
+        },
+        Pid(0xA6, "Odometer", "km", 0, 4, false, 0.0, 500_000.0, null) { b ->
+            ((b[0].toLong() shl 24) or (b[1].toLong() shl 16) or (b[2].toLong() shl 8) or b[3].toLong()) / 10.0
+        },
         Pid(0x7F, "Total engine run time", "h", 1, 13, false, 0.0, 10_000.0, null) { b ->
             // B to E: total run time in seconds (A says which of the three totals are given).
             ((b[1].toLong() shl 24) or (b[2].toLong() shl 16) or (b[3].toLong() shl 8) or b[4].toLong()) / 3600.0
@@ -128,6 +157,7 @@ object Pids {
             listOf(
                 hex(0x14 + i) to o2Name(i, true) + " voltage",
                 hex(0x24 + i) to o2Name(i, true) + " lambda",
+                hex(0x34 + i) to o2Name(i, true) + " current",
             )
         }.toMap()
     }
@@ -146,6 +176,15 @@ object Pids {
             else
                 "After the catalytic converter, it should stay fairly steady. If it flicks like the first sensor, the converter may be tired."
             in 0x24..0x2B -> "1.00 is the ideal mixture: below 1 is rich (extra fuel), above 1 lean (extra air). Diesels, and some petrol engines cruising, run lean on purpose."
+            in 0x34..0x3B -> "The current the sensor pumps to read the mixture: about 0 mA at the ideal mixture, negative when rich, positive when lean."
+            0x43 -> "How much air the engine takes in for its size. It can go past 100 % on a turbo engine."
+            0x44 -> "The mixture the engine computer is aiming for: 1.00 is the ideal mixture, below 1 rich, above 1 lean."
+            0x45 -> "The throttle measured from where it rests when released, so 0 % is closed."
+            0x47, 0x48 -> "Another sensor on the same throttle, which the engine computer checks against the first."
+            0x49, 0x4A, 0x4B -> "Another sensor on the same accelerator pedal, which the engine computer checks against the others."
+            0x5A -> "The accelerator pedal measured from where it rests when released, so 0 % is not pressed."
+            0xA4 -> "The ratio of the gear the gearbox is in, as the car reports it: higher in low gears, lower in high gears."
+            0xA6 -> "The distance the car has covered, as the engine computer stores it. A replaced computer may show a different figure from the dashboard."
             else -> null
         }
     }

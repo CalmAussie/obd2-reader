@@ -957,9 +957,26 @@ replies_sheets() {
   fi
   adb shell input keyevent KEYCODE_BACK; sleep 1
 }
+# The Graphs tab's Engine and Fuel lists and the "Add a graph" sheet, top and bottom, for the design check (screenshots only).
+graph_lists() {
+  tap_tab Graphs; sleep 3; scroll_top
+  tap_text "Engine" > /dev/null && { sleep 2; shot "3d-graphs-engine-$1"; }
+  tap_text "Fuel" > /dev/null && { sleep 2; adb shell input swipe 540 1800 540 900 300; sleep 1; shot "3e-graphs-fuel-$1"; }
+  scroll_top
+  if tap_text "All" > /dev/null && sleep 1 && tap_scrolled "+ Add a graph"; then
+    sleep 2; shot "3f-add-graph-top-$1"
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb shell input swipe 540 1800 540 700 300; done; sleep 1
+    shot "3g-add-graph-bottom-$1"
+    adb shell input keyevent KEYCODE_BACK; sleep 1
+    log "graph lists ($1): shown"
+  else log "graph lists ($1): add sheet not opened (screenshots only)"; fi
+  scroll_top; tap_text "All" > /dev/null; sleep 1
+}
 # Asphalt (a dark style) is showing after the style tour; Pit lane is a light one.
 replies_sheets asphalt
+graph_lists asphalt
 if pick_style "Pit lane"; then replies_sheets pit-lane
+  graph_lists pit-lane
   # The EV battery sheet in the light style too, for the design check (the demo car is petrol: N/A).
   # A tap can land while the list is still settling from the scroll, so check the sheet ran and try twice.
   EVP=0
@@ -1468,7 +1485,7 @@ if adb shell pm list features 2>/dev/null | grep -q picture_in_picture; then
 fi
 # Dashboard readouts: swap fuel for intake air, and the Dashboard shows it.
 diag_top
-if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && tap_text "Intake air" && tap_text "Save"; then
+if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && { sleep 1; shot 11a-readout-picker; true; } && tap_text "Intake air" && tap_text "Save"; then
   sleep 4
   tap_tab Dashboard; sleep 3; scroll_top
   shot 11-custom-readouts
@@ -1487,6 +1504,39 @@ if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && tap_text "In
   # Newer Android can't always dump an animating screen; the saved choice and a running app also count.
   [ $SEEN = 0 ] && adb shell run-as $PKG cat shared_prefs/obd_reader.xml 2>/dev/null | grep -q 'dash_slots">05,0F' && alive && SEEN=1
   [ $SEEN = 1 ] && log "dashboard readouts: intake air shown" || { log "dashboard readouts: FAILED (not shown)"; FAIL=1; }
+  # The odometer (the demo car's is six digits) on Readout 2, for the design check; then intake air again.
+  diag_top
+  if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2"; then
+    ODO=0
+    # The picker lists about 90 readings and the odometer is near the end: long swipes.
+    for i in $(seq 1 16); do
+      tap_text "Odometer" > /dev/null && { ODO=1; break; }
+      adb shell input swipe 540 2000 540 600 300; sleep 1
+      [ $i = 4 ] && shot 11a2-readout-picker-scrolled
+    done
+    if [ $ODO = 1 ] && tap_text "Save"; then
+      sleep 4; tap_tab Dashboard; sleep 4; scroll_top
+      shot 11d-odometer-readout
+      adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-odometer.xml" 2>/dev/null
+      grep -q 'content-desc="Odometer' "$OUT/ui-odometer.xml" && log "odometer readout: shown" || log "odometer readout: not seen in the screen dump (screenshot only)"
+      # The same readout in the styles with their own readout tiles, for the design check. As in the
+      # style loop above: disconnect so the screen is still enough to pick a style, then the demo car again.
+      for ST in "Digital cockpit" "Cyberpunk" "Retro digital" "Rally stage" "Hairline" "Race telemetry" "Asphalt"; do
+        SLUG=$(echo "$ST" | tr 'A-Z ' 'a-z-')
+        tap_tab Dashboard; sleep 2; disconnect_app; close_trip || true
+        if pick_style "$ST"; then
+          connect_demo || { log "odometer readout ($ST): no Demo car (screenshot only)"; continue; }
+          scroll_top; sleep 6
+          [ "$ST" = Asphalt ] || shot "11d-odometer-readout-$SLUG"
+        else log "odometer readout ($ST): style not picked (screenshot only)"; fi
+      done
+      alive || { log "odometer readout: FAILED (app stopped)"; FAIL=1; }
+      diag_top
+      tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && tap_text "Intake air" && tap_text "Save" && sleep 4
+    else
+      log "odometer readout: not in the picker (screenshot only)"; adb shell input keyevent KEYCODE_BACK; sleep 1
+    fi
+  fi
 else
   log "dashboard readouts: FAILED (couldn't change)"; FAIL=1
 fi
