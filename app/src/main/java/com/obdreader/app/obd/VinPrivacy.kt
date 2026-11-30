@@ -12,8 +12,8 @@ object VinPrivacy {
 
     enum class Mode(val key: String, val label: String, val help: String) {
         FULL("full", "Show it in full", "The whole VIN, on screen and in what you share."),
-        PARTIAL("partial", "Hide the last 6 characters", "The last 6, your car's serial number, are hidden. The rest still says the maker, model year and factory. Tap the VIN to see all of it on screen. Adapter logs you share leave out the odometer too."),
-        HIDDEN("hidden", "Hide it completely", "No VIN in anything you share, and on screen only when you tap it. Adapter logs you share leave out the odometer too."),
+        PARTIAL("partial", "Hide the last 6 characters", "The last 6, your car's serial number, are hidden. The rest still says the maker, model year and factory. Tap the VIN to see all of it on screen. Adapter logs and crash reports you share leave out the odometer too."),
+        HIDDEN("hidden", "Hide it completely", "No VIN in anything you share, and on screen only when you tap it. Adapter logs and crash reports you share leave out the odometer too."),
     }
 
     /** Hidden unless the user chooses otherwise (George, 2026-11-12), so nothing on screen or shared identifies the car. */
@@ -88,12 +88,15 @@ object VinPrivacy {
     /** The makers' odometer requests the app sends: Ford (22 DD01), Toyota (21 28), Renault (22 2006) and Volvo's cluster (B9 03). */
     private val ODOMETER_REQUESTS = setOf("22DD01", "2128", "222006", VolvoD3B0.READ_MILEAGE, VolvoD3B0.READ_MILEAGE_PADDED)
 
-    /** A logged exchange that asks for the odometer: one of [ODOMETER_REQUESTS], or a standard request that includes PID A6, alone or with others. */
-    private fun isOdometerRequest(line: String): Boolean {
-        val cmd = command(line) ?: return false
+    /** A request ("01A6", "010C0DA6", "22DD01") that asks for the odometer: one of [ODOMETER_REQUESTS], or a standard request that includes PID A6, alone or with others. */
+    fun isOdometerCommand(command: String): Boolean {
+        val cmd = command.replace(" ", "").uppercase(java.util.Locale.US)
         if (cmd in ODOMETER_REQUESTS) return true
         return cmd.startsWith("01") && cmd.length >= 4 && cmd.length % 2 == 0 && "A6" in cmd.drop(2).chunked(2)
     }
+
+    /** A logged exchange that asks for the odometer. */
+    private fun isOdometerRequest(line: String): Boolean = command(line)?.let(::isOdometerCommand) ?: false
 
     /** The command of a logged exchange ("> 01 A6  < ..." gives "01A6"), or null for any other line. */
     private fun command(line: String): String? =

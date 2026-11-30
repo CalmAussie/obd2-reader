@@ -57,6 +57,7 @@ object EnhancedReadings {
     private fun replyFor(h: String): String = String.format(Locale.US, "%03X", h.toInt(16) + 8)
 
     private const val PCM = "Engine computer"
+    private const val TCM = "Transmission"
 
     /** Ford's (and the Ford-built Mazdas') engine computer and body module. */
     private val FORD = listOf(
@@ -71,8 +72,8 @@ object EnhancedReadings {
         r("ford.fuel_pump", "Fuel pump duty", PCM, "7E0", "220307", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
         r("ford.wastegate", "Turbo wastegate", PCM, "7E0", "220462", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(128) },
         r("ford.odometer", "Odometer", "Body module", "726", "22DD01", "km", 0) { b -> u(b, 0, 3) },
-        r("ford.batt_charge", "12 V battery charge", "Body module", "726", "224028", "%", 0) { b -> u(b, 0, 1) },
-        r("ford.batt_temp", "12 V battery temperature", "Body module", "726", "224029", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("ford.batt_charge", "12-volt battery charge", "Body module", "726", "224028", "%", 0) { b -> u(b, 0, 1) },
+        r("ford.batt_temp", "12-volt battery temperature", "Body module", "726", "224029", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
     )
 
     private val TOYOTA = listOf(
@@ -87,7 +88,6 @@ object EnhancedReadings {
         r("toyota.converter_temp", "Torque converter fluid temperature", PCM, "7E0", "2182", "°C", 0) { b -> u(b, 2, 2)?.let { it / 256 - 40 } },
     )
 
-    private const val TCM = "Transmission"
 
     /**
      * Subaru's CVT (Lineartronic) and all-wheel-drive readings. Owners have found them under different
@@ -126,7 +126,7 @@ object EnhancedReadings {
         r("leaf.soc", "Battery charge (state of charge)", "Battery controller", "79B", "2101", "%", 1) { b -> u(b, 34, 3)?.div(10000) },
         r("leaf.capacity", "Battery capacity", "Battery controller", "79B", "2101", "Ah", 1) { b -> u(b, 39, 3)?.div(10000) },
         r("leaf.hv_volts", "Battery voltage", "Battery controller", "79B", "2101", "V", 1) { b -> u(b, 22, 2)?.div(100) },
-        r("leaf.lv_volts", "12 V battery", "Battery controller", "79B", "2101", "V", 2) { b -> u(b, 24, 2)?.div(1000) },
+        r("leaf.lv_volts", "12-volt battery", "Battery controller", "79B", "2101", "V", 2) { b -> u(b, 24, 2)?.div(1000) },
         r("leaf.temp1", "Battery temperature", "Battery controller", "79B", "2104", "°C", 0) { b -> s(b, 3, 1) },
     ).map { it.copy(reply = "7BB") }
 
@@ -147,17 +147,17 @@ object EnhancedReadings {
     private val SUBARU_ENGINE = listOf(
         r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "2210AF", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
         r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "229D5C", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
-        r("subaru.roughness1", "Roughness monitor, cylinder 1", PCM, "7E0", "223062", "", 0) { b -> u(b, 0, 1) },
-        r("subaru.roughness2", "Roughness monitor, cylinder 2", PCM, "7E0", "223048", "", 0) { b -> u(b, 0, 1) },
-        r("subaru.roughness3", "Roughness monitor, cylinder 3", PCM, "7E0", "223068", "", 0) { b -> u(b, 0, 1) },
-        r("subaru.roughness4", "Roughness monitor, cylinder 4", PCM, "7E0", "22304A", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness1", "Misfire (roughness), cylinder 1", PCM, "7E0", "223062", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness2", "Misfire (roughness), cylinder 2", PCM, "7E0", "223048", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness3", "Misfire (roughness), cylinder 3", PCM, "7E0", "223068", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness4", "Misfire (roughness), cylinder 4", PCM, "7E0", "22304A", "", 0) { b -> u(b, 0, 1) },
         r("subaru.knock", "Knock correction", PCM, "7E0", "223018", "°", 2) { b -> u(b, 0, 1)?.let { it / 4 - 32 } },
         r("subaru.cam_right", "Cam timing advance, right bank", PCM, "7E0", "221099", "°", 1) { b -> u(b, 0, 1)?.div(2) },
         r("subaru.cam_left", "Cam timing advance, left bank", PCM, "7E0", "2210B9", "°", 1) { b -> u(b, 0, 1)?.div(2) },
         r("subaru.wastegate", "Turbo wastegate duty", PCM, "7E0", "2210C9", "%", 0) { b -> u(b, 0, 1) },
         r("subaru.fuel_pump", "Fuel pump duty", PCM, "7E0", "2210B3", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
         r("subaru.alternator", "Alternator duty", PCM, "7E0", "221093", "%", 0) { b -> u(b, 0, 1) },
-        r("subaru.battery_temp", "12 V battery temperature", PCM, "7E0", "22309A", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.battery_temp", "12-volt battery temperature", PCM, "7E0", "22309A", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
         r("subaru.fan", "Radiator fan duty", PCM, "7E0", "2210E3", "%", 0) { b -> u(b, 0, 1) },
     ).map { it.copy(confirmed = false) }
 

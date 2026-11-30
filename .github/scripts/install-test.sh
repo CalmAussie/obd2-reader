@@ -678,6 +678,40 @@ if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q D
   crash_window "Pit lane"; crash_window "Asphalt"
   connect_demo || log "connected after crash window: FAILED (no Demo car)"
 fi
+# Unconfirmed readings in Enhanced diagnostics, for the design check: debug builds can be given a
+# car without the car sheet (demo_car). A 2018 Forester gets the unconfirmed engine readings, and
+# the demo answers its CVT temperature (confirmed) and its oil temperature and knock (unconfirmed).
+enhanced_unconfirmed() {   # $1 style
+  local slug; slug=$(echo "$1" | tr ' A-Z' '-a-z')
+  app_front; disconnect_app; close_trip || true
+  if tap_text "Style"; then sleep 1; for i in 1 2 3 4 5 6; do tap_text "$1" && break; adb shell input swipe 540 1800 540 700 300; sleep 1; done; sleep 3; fi
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car "Subaru|2018|Forester" > /dev/null 2>&1; sleep 4
+  connect_demo || { log "enhanced unconfirmed ($1): FAILED (no Demo car)"; FAIL=1; return; }
+  local ok=0
+  diag_top
+  adb logcat -c
+  if tap_scrolled "Enhanced diagnostics"; then
+    for i in $(seq 1 15); do
+      adb logcat -d -s OBD2Deep:I > "$OUT/deep-unconfirmed-$slug.txt" 2>/dev/null
+      grep -Eq "enhanced: .*Engine oil temperature=90 °C.*Knock correction=" "$OUT/deep-unconfirmed-$slug.txt" && { ok=1; break; }; sleep 2
+    done
+    sleep 2; shot "13-enhanced-unconfirmed-$slug"
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-unconfirmed-$slug.xml" 2>/dev/null
+    adb shell input swipe 540 1800 540 900 300; sleep 1; shot "13-enhanced-unconfirmed-$slug-2"
+    adb shell input keyevent KEYCODE_BACK; sleep 2
+  fi
+  if [ $ok = 1 ] && grep -q "unconfirmed" "$OUT/ui-unconfirmed-$slug.xml"; then log "enhanced unconfirmed ($1): shown"
+  else log "enhanced unconfirmed ($1): FAILED ($(tail -1 "$OUT/deep-unconfirmed-$slug.txt" 2>/dev/null | cut -c1-120))"; FAIL=1; fi
+}
+if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q DEBUGGABLE; then
+  enhanced_unconfirmed "Pit lane"; enhanced_unconfirmed "Asphalt"
+  # Back to no car chosen, as the rest of the tour expects.
+  app_front; disconnect_app; close_trip || true
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car "" > /dev/null 2>&1; sleep 4
+  connect_demo || log "connected after unconfirmed readings: FAILED (no Demo car)"
+fi
 adb shell am start -n $PKG/.HomeActivity --ei demo_speed 0 > /dev/null 2>&1; sleep 2   # back to normal driving
 # A longer drive, then Disconnect: the trip summary should sum it up.
 sleep 35
