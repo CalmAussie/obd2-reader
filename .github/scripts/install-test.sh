@@ -1519,12 +1519,18 @@ if tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && { sleep 1; s
       shot 11d-odometer-readout
       adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-odometer.xml" 2>/dev/null
       grep -q 'content-desc="Odometer' "$OUT/ui-odometer.xml" && log "odometer readout: shown" || log "odometer readout: not seen in the screen dump (screenshot only)"
-      # The same six-figure readout in the styles with their own readout tiles, for the design check.
-      for ST in "Digital cockpit" "Cyberpunk" "Retro digital" "Rally stage" "Hairline" "Race telemetry"; do
+      # The same readout in the styles with their own readout tiles, for the design check. As in the
+      # style loop above: disconnect so the screen is still enough to pick a style, then the demo car again.
+      for ST in "Digital cockpit" "Cyberpunk" "Retro digital" "Rally stage" "Hairline" "Race telemetry" "Asphalt"; do
         SLUG=$(echo "$ST" | tr 'A-Z ' 'a-z-')
-        if pick_style "$ST"; then tap_tab Dashboard; sleep 4; scroll_top; shot "11d-odometer-readout-$SLUG"; else log "odometer readout ($ST): style not picked (screenshot only)"; fi
+        tap_tab Dashboard; sleep 2; disconnect_app; close_trip || true
+        if pick_style "$ST"; then
+          connect_demo || { log "odometer readout ($ST): no Demo car (screenshot only)"; continue; }
+          scroll_top; sleep 6
+          [ "$ST" = Asphalt ] || shot "11d-odometer-readout-$SLUG"
+        else log "odometer readout ($ST): style not picked (screenshot only)"; fi
       done
-      pick_style "Asphalt" || { log "odometer readout: FAILED (Asphalt not picked again)"; FAIL=1; }
+      alive || { log "odometer readout: FAILED (app stopped)"; FAIL=1; }
       diag_top
       tap_scrolled "Dashboard readouts" && tap_contains "Readout 2" && tap_text "Intake air" && tap_text "Save" && sleep 4
     else
