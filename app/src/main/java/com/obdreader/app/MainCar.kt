@@ -74,12 +74,13 @@ internal fun MainActivity.updateCarSetting() {
     findViewById<View>(R.id.carExpect).visibility = if (car != null && CarSupport.expectations(car).isNotEmpty()) View.VISIBLE else View.GONE
 }
 /**
- * Debug builds: the test tour chooses a car without the car sheet ("Subaru|2018|Forester"), so it
- * can check readings only some cars get, or clears it again (""). Release builds ignore it.
+ * Debug builds: the test tour chooses a car without the car sheet ("Subaru,2018,Forester"), so it
+ * can check readings only some cars get, or clears it again ("none"). Commas, because adb passes the
+ * extra through a shell, where "|" would split the command. Release builds ignore it.
  */
 internal fun MainActivity.demoCarIfAsked(intent: android.content.Intent?) {
     if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0 || intent?.hasExtra("demo_car") != true) return
-    val parts = intent.getStringExtra("demo_car").orEmpty().split("|")
+    val parts = intent.getStringExtra("demo_car").orEmpty().split(",").map { it.trim() }
     intent.removeExtra("demo_car")
     val year = parts.getOrNull(1)?.toIntOrNull()
     val edit = prefs.edit().remove(PREF_LAST_PROTOCOL).remove(PREF_CAR_ENGINE)
