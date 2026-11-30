@@ -401,29 +401,7 @@ PY
 # Scrolls down from where the page is, a little at a time, until a button with this label is on
 # screen, then taps it (labels come from the view's text or its spoken description).
 # Diagnostics, scrolled to the very top, so tap_scrolled can work down to any row.
-diag_top() { tap_tab Diagnostics; sleep 2; for k in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 700 540 2000 120; done; sleep 1; [ -n "${GROUPS_OPEN:-}" ] || open_groups; open_car_group; }
-# Car and connection starts open only while no car is chosen, so choosing one (or restarting with
-# one chosen) can close it again: at the top of Diagnostics, open it if it's closed.
-open_car_group() {
-  local i b moved=0
-  for i in 1 2 3 4 5; do
-  adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-cargroup.xml" 2>/dev/null
-  grep -q 'Car and connection, expanded' "$OUT/ui-cargroup.xml" && break
-  b=$(python3 - "$OUT/ui-cargroup.xml" <<'PY'
-import re, sys
-xml = open(sys.argv[1], encoding='utf-8', errors='ignore').read()
-for n in re.findall(r'<node [^>]*>', xml):
-    if 'content-desc="Car and connection, collapsed"' in n:
-        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
-        print((x1 + x2) // 2, (y1 + y2) // 2); break
-PY
-)
-  [ -n "$b" ] && { adb shell input tap $b; sleep 1; break; }
-  adb shell input swipe 540 1500 540 1000 300; sleep 1; moved=1
-  done
-  [ $moved = 1 ] && { for k in 1 2 3 4 5 6; do adb shell input swipe 540 700 540 2000 120; done; sleep 1; }
-  return 0
-}
+diag_top() { tap_tab Diagnostics; sleep 2; for k in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 700 540 2000 120; done; sleep 1; [ -n "${GROUPS_OPEN:-}" ] || open_groups; }
 # Diagnostics keeps its settings and checks in sections that start closed. Open every one once
 # (the app remembers), so later steps find their rows by scrolling, then go back to the top.
 open_groups() {
@@ -732,6 +710,10 @@ if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q D
   app_front; disconnect_app; close_trip || true
   adb shell am force-stop $PKG; sleep 2
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car none > /dev/null 2>&1; sleep 4
+  # Diagnostics lays out its sections before that extra clears the car, so Car and connection
+  # (open while no car is chosen) started closed: open the app once more with no car chosen.
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
   connect_demo || log "connected after unconfirmed readings: FAILED (no Demo car)"
 fi
 adb shell am start -n $PKG/.HomeActivity --ei demo_speed 0 > /dev/null 2>&1; sleep 2   # back to normal driving
