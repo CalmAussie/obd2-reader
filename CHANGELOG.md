@@ -2,7 +2,7 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
-## 2.5.24 (30 November 2026)
+## 2.5.24 (1 December 2026)
 - **Transmission temperature for Nissan and Infiniti.** Enhanced diagnostics now shows the CVT or automatic transmission fluid temperature on Nissans and Infinitis that give it, from the transmission computer on most cars up to about 2020 and on the newer address the 2021 and later Rogue and X-Trail use.
 - **Transmission and oil temperature for Hyundai, Kia and Genesis.** The transmission fluid temperature, under the newer and the older request, and the engine oil temperature from the engine computer.
 - **Transmission temperature for Honda and Acura.** Honda's transmission computer answers on the longer (29-bit) addresses even on cars whose engine computer doesn't, so the adapter switches over to ask it and back again.
