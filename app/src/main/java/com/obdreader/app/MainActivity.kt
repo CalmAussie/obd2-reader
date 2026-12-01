@@ -427,6 +427,7 @@ open class MainActivity : AppCompatActivity() {
         com.obdreader.app.session.UpdateCheckJob.schedule(applicationContext)
         findViewById<View>(R.id.themeButton).setOnClickListener { showThemePicker() }
         findViewById<View>(R.id.carSwitchButton).setOnClickListener { showCarSwitcher() }
+        shrinkClockAmPm()
         findViewById<View>(R.id.logShare).setOnClickListener {
             offerFile(Exports.adapterLog(this, ObdSession.fullLog(), ObdSession.state.value), "OBD2 Reader adapter log")
         }

@@ -209,4 +209,13 @@ class CarProfilesTest {
         val merged = CarProfiles.decode(BackupFile.merge(CarProfiles.PREF, phone, other))
         assertEquals(3, merged.size)
     }
+
+    @Test fun aFullBackupNeverPushesOutCarsOnlyOnThisPhone() {
+        val full = CarProfiles.encode((1..CarProfiles.MAX).map { CarProfiles.Profile("cb$it", null, mapOf("car_make" to "Ford", "car_year" to 1990 + it)) })
+        val phone = twoCars()[CarProfiles.PREF] as String
+        val merged = CarProfiles.decode(BackupFile.merge(CarProfiles.PREF, phone, full))
+        assertEquals(CarProfiles.MAX, merged.size)
+        assertEquals("66:77:88:99:AA:BB", merged.first { it.car?.make == "Toyota" }.values["last_address"])
+        assertTrue(merged.any { it.car?.make == "Mazda" })
+    }
 }

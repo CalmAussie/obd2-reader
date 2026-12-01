@@ -42,6 +42,26 @@ internal fun MainActivity.updateCarSwitch() {
     }
 }
 
+/**
+ * The top bar's clock draws AM/PM at 60 % size, as phone clocks do, so the app name, the time and
+ * the car and style buttons fit on one line. The 24-hour clock is left as it is.
+ */
+internal fun MainActivity.shrinkClockAmPm() {
+    val clock = findViewById<android.widget.TextClock>(R.id.dashClock) ?: return
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "hm")
+    val at = pattern.indexOf('a')
+    if (at < 0) return
+    var start = at
+    var end = at
+    while (end < pattern.length && pattern[end] == 'a') end++
+    // The space next to it shrinks too ("12:47 AM", and "AM 12:47" in some languages).
+    if (start > 0 && pattern[start - 1].isWhitespace()) start--
+    else if (end < pattern.length && pattern[end].isWhitespace()) end++
+    clock.format12Hour = android.text.SpannableString(pattern).apply {
+        setSpan(android.text.style.RelativeSizeSpan(0.6f), start, end, android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE)
+    }
+}
+
 /** The car button: the list of cars, or straight to the car sheet while there are none. */
 internal fun MainActivity.showCarSwitcher() {
     val garage = CarGarage.load(prefs)

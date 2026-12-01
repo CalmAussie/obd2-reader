@@ -718,6 +718,14 @@ car_switcher() {   # $1 style, $2 "add" to also try Add a car
   adb shell am force-stop $PKG; sleep 2
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
   tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14a-car-button-$slug"
+  # And on a 360dp-wide phone, where the app name, time and both buttons are tightest.
+  if [ "$2" = add ]; then
+    local W; W=$(adb shell wm size | grep -o '[0-9]*x' | head -1 | tr -d x)
+    if [ -n "$W" ]; then
+      adb shell wm density $((W * 160 / 360)); sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14e-360dp-$slug"
+      adb shell wm density reset; sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top
+    fi
+  fi
   local ok=0
   if tap_id carSwitchButton; then
     sleep 2; shot "14b-your-cars-$slug"

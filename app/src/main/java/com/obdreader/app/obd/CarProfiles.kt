@@ -184,14 +184,17 @@ object CarProfiles {
     /**
      * The phone's list joined with a backup's: the backup's cars, each keeping this phone's own
      * adapter for the same car (a backup doesn't carry it), then the phone's cars the backup doesn't have.
+     * Past [MAX] cars, the phone's own cars are kept and the backup's last ones are left out, so a
+     * restore never loses a car that's only on this phone.
      */
     fun merge(phone: String?, backup: String): String {
         val mine = decode(phone)
         val theirs = decode(backup)
+        val onlyMine = mine.filter { m -> theirs.none { it.id == m.id } }
         val joined = theirs.map { b ->
             val same = mine.firstOrNull { it.id == b.id && it.car?.label == b.car?.label }
             if (same == null) b else b.copy(values = same.values.filterKeys { !BackupFile.isBackedUp(it) } + b.values)
-        } + mine.filter { m -> theirs.none { it.id == m.id } }
+        }.take((MAX - onlyMine.size).coerceAtLeast(0)) + onlyMine
         return encode(joined.take(MAX))
     }
 

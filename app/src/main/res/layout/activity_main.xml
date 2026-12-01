@@ -54,14 +54,20 @@
                             android:fontFamily="?attr/obdTitleFont"
                 android:tag="@string/tag_title_font"
                             android:text="@string/app_name"
+                            android:autoSizeMaxTextSize="22sp"
+                            android:autoSizeMinTextSize="16sp"
+                            android:autoSizeStepGranularity="1sp"
+                            android:autoSizeTextType="uniform"
                             android:ellipsize="end"
                             android:maxLines="1"
                             android:includeFontPadding="false"
                             android:textColor="?attr/obdTextPrimary"
                             android:textSize="22sp" />
 
-                        <!-- The time, just left of the style button, in the same font, size and colour as
-                             the app name so the two read as one line. Follows the phone's 12 or 24-hour setting. -->
+                        <!-- The time, just left of the car and style buttons, in the same font, size and colour as
+                             the app name so the two read as one line. Follows the phone's 12 or 24-hour setting;
+                             AM/PM is drawn smaller, as phone clocks do (MainCarSwitch.kt). The app name shrinks
+                             to 16sp before it's cut short. -->
                         <TextClock
                             android:id="@+id/dashClock"
                             android:layout_width="wrap_content"
@@ -103,7 +109,7 @@
                                 android:minWidth="16dp"
                                 android:paddingHorizontal="3dp"
                                 android:textColor="?attr/obdOnAccent"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:visibility="gone" />
                         </FrameLayout>
