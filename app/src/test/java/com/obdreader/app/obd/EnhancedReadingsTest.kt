@@ -1,5 +1,6 @@
 package com.obdreader.app.obd
 
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -206,5 +207,26 @@ class EnhancedReadingsTest {
         val abs = c.sequence(listOf("ATSH 760" to 1000L, "22F187" to 2000L), listOf("ATSH 7DF")).last()
         assertEquals("1L8T-2C219-AB", EnhancedReadings.identifierText(ElmParser.extractData(abs, "62F187")))
         assertTrue(ElmParser.errorIn(c.sequence(listOf("ATSH 7E0" to 1000L, "220462" to 2000L), listOf("ATSH 7DF")).last()) != null)
+    }
+
+    @Test
+    fun theAdapterIsPutBackEvenWhenAReadIsCancelled() = runBlocking {
+        val sent = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val started = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val transport = object : ObdTransport {
+            override val name = "test"
+            override fun open() {}
+            override fun close() {}
+            override fun exchange(command: String, timeoutMs: Long): String {
+                sent += command
+                if (command == "222201") { started.complete(Unit); Thread.sleep(300) }
+                return "OK\r\r>"
+            }
+        }
+        val c = ElmClient(transport)
+        val job = launch(kotlinx.coroutines.Dispatchers.Default) { c.sequence(listOf("ATSP7" to 1000L, "222201" to 2000L, "222202" to 2000L), listOf("ATSH 7DF", "ATSP6")) }
+        started.await(); job.cancel(); job.join()
+        assertTrue(sent.toString(), sent.containsAll(listOf("ATSH 7DF", "ATSP6")))
+        assertTrue(sent.toString(), "222202" !in sent)
     }
 }
