@@ -29,6 +29,8 @@ object EnhancedReadings {
         val decimals: Int,
         /** The value from the answer's data bytes (after the reply's service and identifier). */
         val decode: (IntArray) -> Double?,
+        /** False for a reading seen in only one owner-made list, not yet checked on a second car: marked "unconfirmed". */
+        val confirmed: Boolean = true,
     ) {
         /** The answer starts with the service + 0x40 and the identifier: "221E1C" → "621E1C". */
         val replyHeader: String get() = String.format(Locale.US, "%02X", request.substring(0, 2).toInt(16) + 0x40) + request.substring(2)
@@ -55,27 +57,67 @@ object EnhancedReadings {
     private fun replyFor(h: String): String = String.format(Locale.US, "%03X", h.toInt(16) + 8)
 
     private const val PCM = "Engine computer"
+    private const val TCM = "Transmission"
 
     /** Ford's (and the Ford-built Mazdas') engine computer and body module. */
     private val FORD = listOf(
         r("ford.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+        // The same temperature on cars that give it from the transmission computer, and under the number
+        // older Fords (such as the 2002–2010 Explorer) use, which comes in eighths of a °F.
+        r("ford.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221E1C", "°C", 1) { b -> s(b, 0, 2)?.div(16) },
+        r("ford.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221674", "°C", 1) { b -> u(b, 0, 2)?.let { (it / 8 - 32) * 5 / 9 } },
+        r("ford.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221674", "°C", 1) { b -> u(b, 0, 2)?.let { (it / 8 - 32) * 5 / 9 } },
         r("ford.gear", "Gear engaged", PCM, "7E0", "221E12", "", 0) { b -> u(b, 0, 1) },
         r("ford.oil_life", "Oil life remaining", PCM, "7E0", "22054B", "%", 0) { b -> u(b, 0, 1) },
         r("ford.fuel_pump", "Fuel pump duty", PCM, "7E0", "220307", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
         r("ford.wastegate", "Turbo wastegate", PCM, "7E0", "220462", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(128) },
         r("ford.odometer", "Odometer", "Body module", "726", "22DD01", "km", 0) { b -> u(b, 0, 3) },
-        r("ford.batt_charge", "12 V battery charge", "Body module", "726", "224028", "%", 0) { b -> u(b, 0, 1) },
-        r("ford.batt_temp", "12 V battery temperature", "Body module", "726", "224029", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("ford.batt_charge", "12-volt battery charge", "Body module", "726", "224028", "%", 0) { b -> u(b, 0, 1) },
+        r("ford.batt_temp", "12-volt battery temperature", "Body module", "726", "224029", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
     )
 
     private val TOYOTA = listOf(
         r("toyota.odometer", "Odometer", PCM, "7E0", "2128", "km", 0) { b -> u(b, 0, 3) },
         r("toyota.oil_temp", "Engine oil temperature", PCM, "7E0", "2151", "°C", 0) { b -> u(b, 11, 1)?.minus(40) },
         r("toyota.fuel_litres", "Fuel in the tank", "Instrument cluster", "7C0", "2129", "L", 1) { b -> u(b, 0, 1)?.div(2) },
+        // Automatic transmission fluid in the pan (first two bytes) and at the torque converter (next two),
+        // in 1/256 °C above -40: from the transmission computer, or the engine computer on some cars.
+        r("toyota.trans_temp", "Transmission fluid temperature", TCM, "7E1", "2182", "°C", 0) { b -> u(b, 0, 2)?.let { it / 256 - 40 } },
+        r("toyota.trans_temp", "Transmission fluid temperature", PCM, "7E0", "2182", "°C", 0) { b -> u(b, 0, 2)?.let { it / 256 - 40 } },
+        r("toyota.converter_temp", "Torque converter fluid temperature", TCM, "7E1", "2182", "°C", 0) { b -> u(b, 2, 2)?.let { it / 256 - 40 } },
+        r("toyota.converter_temp", "Torque converter fluid temperature", PCM, "7E0", "2182", "°C", 0) { b -> u(b, 2, 2)?.let { it / 256 - 40 } },
     )
 
+
+    /**
+     * Subaru's CVT (Lineartronic) and all-wheel-drive readings. Owners have found them under different
+     * numbers on different cars, so each is listed under every number it's been found under, best
+     * known first: the transmission computer at 7E1 on 2013–2022 CVT cars, then at 7A3 on newer ones.
+     * They share an id, and only the first that answers is shown (see [shown]).
+     */
     private val SUBARU = listOf(
-        r("subaru.trans_temp", "Transmission fluid temperature", "Transmission", "7A3", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7E1", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7E1", "221017", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7A3", "2210D2", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.trans_temp", "Transmission fluid temperature", TCM, "7A3", "221017", "°C", 0) { b -> u(b, 0, 1)?.minus(50) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7E1", "22113E", "", 2) { b -> u(b, 0, 2)?.div(256) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7E1", "2230DA", "", 2) { b -> u(b, 0, 2)?.div(255) },
+        r("subaru.cvt_ratio", "CVT ratio", TCM, "7A3", "2230DA", "", 2) { b -> u(b, 0, 2)?.div(255) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7E1", "221146", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7E1", "22300E", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.primary_pulley", "CVT primary pulley speed", TCM, "7A3", "22300E", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7E1", "221138", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7E1", "2230D0", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.secondary_pulley", "CVT secondary pulley speed", TCM, "7A3", "2230D0", "rpm", 0) { b -> u(b, 0, 2) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7E1", "2210CB", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7E1", "221067", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.turbine", "Torque converter turbine speed", TCM, "7A3", "221067", "rpm", 0) { b -> u(b, 0, 1)?.times(32) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7E1", "2210C8", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7E1", "221045", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.lockup", "Torque converter lock-up duty", TCM, "7A3", "221045", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7E1", "2210C9", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7E1", "221065", "%", 0) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.awd_duty", "All-wheel-drive clutch duty", TCM, "7A3", "221065", "%", 0) { b -> u(b, 0, 1)?.div(2) },
         r("subaru.maf", "Airflow (engine computer)", PCM, "7A2", "2212ED", "g/s", 2) { b -> u(b, 0, 2)?.div(100) },
     )
 
@@ -84,7 +126,7 @@ object EnhancedReadings {
         r("leaf.soc", "Battery charge (state of charge)", "Battery controller", "79B", "2101", "%", 1) { b -> u(b, 34, 3)?.div(10000) },
         r("leaf.capacity", "Battery capacity", "Battery controller", "79B", "2101", "Ah", 1) { b -> u(b, 39, 3)?.div(10000) },
         r("leaf.hv_volts", "Battery voltage", "Battery controller", "79B", "2101", "V", 1) { b -> u(b, 22, 2)?.div(100) },
-        r("leaf.lv_volts", "12 V battery", "Battery controller", "79B", "2101", "V", 2) { b -> u(b, 24, 2)?.div(1000) },
+        r("leaf.lv_volts", "12-volt battery", "Battery controller", "79B", "2101", "V", 2) { b -> u(b, 24, 2)?.div(1000) },
         r("leaf.temp1", "Battery temperature", "Battery controller", "79B", "2104", "°C", 0) { b -> s(b, 3, 1) },
     ).map { it.copy(reply = "7BB") }
 
@@ -95,6 +137,38 @@ object EnhancedReadings {
         r("zoe.range", "Range shown", "Electric vehicle controller", null, "223451", "km", 0) { b -> u(b, 0, 2) },
         r("zoe.odometer", "Odometer", "Electric vehicle controller", null, "222006", "km", 0) { b -> u(b, 0, 3) },
         r("zoe.batt_temp", "Battery temperature", "Electric vehicle controller", null, "222001", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+    )
+
+    /**
+     * Subaru's engine computer on the 2014 and later Forester and WRX and the Ascent. These have been
+     * seen in only one owner-made list so far, so they're marked unconfirmed. Oil temperature is under
+     * one number on the Forester and WRX and another on the Ascent; the first that answers is shown.
+     */
+    private val SUBARU_ENGINE = listOf(
+        r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "2210AF", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.oil_temp", "Engine oil temperature", PCM, "7E0", "229D5C", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.roughness1", "Misfire (roughness), cylinder 1", PCM, "7E0", "223062", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness2", "Misfire (roughness), cylinder 2", PCM, "7E0", "223048", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness3", "Misfire (roughness), cylinder 3", PCM, "7E0", "223068", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.roughness4", "Misfire (roughness), cylinder 4", PCM, "7E0", "22304A", "", 0) { b -> u(b, 0, 1) },
+        r("subaru.knock", "Knock correction", PCM, "7E0", "223018", "°", 2) { b -> u(b, 0, 1)?.let { it / 4 - 32 } },
+        r("subaru.cam_right", "Cam timing advance, right bank", PCM, "7E0", "221099", "°", 1) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.cam_left", "Cam timing advance, left bank", PCM, "7E0", "2210B9", "°", 1) { b -> u(b, 0, 1)?.div(2) },
+        r("subaru.wastegate", "Turbo wastegate duty", PCM, "7E0", "2210C9", "%", 0) { b -> u(b, 0, 1) },
+        r("subaru.fuel_pump", "Fuel pump duty", PCM, "7E0", "2210B3", "%", 0) { b -> u(b, 0, 1)?.times(100)?.div(255) },
+        r("subaru.alternator", "Alternator duty", PCM, "7E0", "221093", "%", 0) { b -> u(b, 0, 1) },
+        r("subaru.battery_temp", "12-volt battery temperature", PCM, "7E0", "22309A", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("subaru.fan", "Radiator fan duty", PCM, "7E0", "2210E3", "%", 0) { b -> u(b, 0, 1) },
+    ).map { it.copy(confirmed = false) }
+
+    /**
+     * GM's own makes, Holden included, on CAN (about 2008 on): transmission fluid temperature,
+     * which GM keeps under the same number on its older cars. Some cars give it from the
+     * transmission computer (7E2, Allison gearboxes among them), others from the engine computer.
+     */
+    private val GM = listOf(
+        r("gm.trans_temp", "Transmission fluid temperature", TCM, "7E2", "221940", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
+        r("gm.trans_temp", "Transmission fluid temperature", PCM, "7E0", "221940", "°C", 0) { b -> u(b, 0, 1)?.minus(40) },
     )
 
     /** Opel and Vauxhall: GM's own read service, 1A, on the engine computer. */
@@ -113,14 +187,26 @@ object EnhancedReadings {
         if (m in setOf("ford", "lincoln", "mercury") || fordBuiltMazda) list += FORD
         if (m in setOf("toyota", "lexus", "scion")) list += TOYOTA
         if (m == "subaru") list += SUBARU
+        if (m == "subaru" && (mo == "ascent" || ((mo == "forester" || mo == "wrx / sti") && (year == null || year >= 2014)))) list += SUBARU_ENGINE
+        if (m in setOf("chevrolet", "gmc", "holden", "buick", "cadillac", "pontiac", "saturn", "hummer")) list += GM
         if (m == "nissan" && mo == "leaf" && (year == null || year <= 2017)) list += LEAF
         if (m == "renault" && mo == "zoe" && (year == null || year <= 2019)) list += ZOE
         if (m == "opel / vauxhall" || m == "opel" || m == "vauxhall") list += OPEL
         return list
     }
 
+    /**
+     * The readings to show, from [values] read for [tried]: those that answered, and for a reading
+     * listed under several numbers, only the first that answered.
+     */
+    fun shown(tried: List<Reading>, values: Map<Reading, Double?>): List<Reading> =
+        tried.filter { values[it] != null }.distinctBy { it.id }
+
+    /** How many different readings [tried] holds: one listed under several numbers counts once. */
+    fun known(tried: List<Reading>): Int = tried.distinctBy { it.id }.size
+
     /** Every reading, for tests. */
-    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + LEAF + ZOE + OPEL
+    val ALL: List<Reading> get() = FORD + TOYOTA + SUBARU + SUBARU_ENGINE + GM + LEAF + ZOE + OPEL
 
     /**
      * Module information: the identifiers every UDS module is meant to answer (ISO 14229), so it

@@ -81,4 +81,33 @@ class VinPrivacyTest {
         assertFalse(out.any { demoVin in it })
         assertFalse(out.any { demoVin.takeLast(6) in it })
     }
+
+    @Test fun adapterLogLosesTheOdometer() {
+        val log = listOf(
+            "> 01A6  < 41A60032D0A4",
+            "= Odometer: 333,343 km",
+            "> 010C0DA6  < 0: 41 0C 1A F8 0D | 1: 3C A6 00 32 D0 A4",
+            "= Engine RPM: 1,726 rpm, Vehicle speed: 60 km/h, Odometer: 333,343.6 km",
+            "> 22DD01  < 62DD01051615",
+            "> 2128  < 612805161500",
+            "> B903  < 7 B9 03 12 34",
+            "= Instrument cluster mileage: 84213 km",
+            "> 010C  < 410C1AF8",
+            "> 22A6  < 7F2231",
+        )
+        val out = VinPrivacy.scrubLog(log, VinPrivacy.Mode.PARTIAL)
+        assertEquals("> 01A6  < (reply hidden: it holds the odometer)", out[0])
+        assertEquals("= Odometer: hidden", out[1])
+        assertEquals("> 010C0DA6  < (reply hidden: it holds the odometer)", out[2])
+        assertEquals("= Engine RPM: 1,726 rpm, Vehicle speed: 60 km/h, Odometer: hidden", out[3])
+        assertEquals("> 22DD01  < (reply hidden: it holds the odometer)", out[4])
+        assertEquals("> 2128  < (reply hidden: it holds the odometer)", out[5])
+        assertEquals("> B903  < (reply hidden: it holds the odometer)", out[6])
+        assertEquals("= Instrument cluster mileage: hidden", out[7])
+        // Other readings, and A6 bytes that aren't the standard odometer request, stay as they are.
+        assertEquals(log[8], out[8])
+        assertEquals(log[9], out[9])
+        assertEquals(VinPrivacy.scrubLog(log, VinPrivacy.Mode.HIDDEN)[0], out[0])
+        assertTrue(VinPrivacy.scrubLog(log, VinPrivacy.Mode.FULL) == log)
+    }
 }

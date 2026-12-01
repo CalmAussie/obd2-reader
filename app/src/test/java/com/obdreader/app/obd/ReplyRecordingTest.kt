@@ -102,6 +102,28 @@ class ReplyRecordingTest {
     }
 
     @Test
+    fun odometerRepliesAreHidden() {
+        val rec = ReplyRecording.Recording(null, null, null, listOf(
+            ReplyRecording.Exchange("ATSH7E0", listOf("OK")),
+            ReplyRecording.Exchange("01A6", listOf("41A60032D0A4")),
+            ReplyRecording.Exchange("010CA6", listOf("410C1AF8A60032D0A4")),
+            ReplyRecording.Exchange("2128", listOf("612805161500")),
+            ReplyRecording.Exchange("010C", listOf("410C1AF8")),
+        ))
+        val hidden = ReplyRecording.encode(rec, showVin = false)
+        assertTrue(hidden.contains("> 01A6\n< ${ReplyRecording.ODOMETER_HIDDEN}\n"))
+        assertTrue(hidden.contains("> 010CA6\n< ${ReplyRecording.ODOMETER_HIDDEN}\n"))
+        assertTrue(hidden.contains("> 2128\n< ${ReplyRecording.ODOMETER_HIDDEN}\n"))
+        assertTrue(hidden.contains("< 410C1AF8\n"))
+        assertFalse(hidden.contains("32D0A4"))
+        assertTrue(ReplyRecording.encode(rec, showVin = true).contains("< 41A60032D0A4"))
+        val r = ReplayTransport(ReplyRecording.parse(hidden), "test")
+        r.open()
+        r.exchange("ATSH7E0", 1000)
+        assertEquals(listOf("NO DATA"), ElmParser.cleanLines(r.exchange("01A6", 1000), "01A6"))
+    }
+
+    @Test
     fun aMillionEmptyLinesIsJustEmpty() {
         parseFails(ReplyRecording.HEADER + "\n".repeat(ReplyRecording.MAX_BYTES - ReplyRecording.HEADER.length - 1), "empty")
         // A bad line stops it there, however long the file is.
