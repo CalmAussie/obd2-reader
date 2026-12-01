@@ -2,6 +2,10 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
+## 2.5.25 (1 December 2026)
+- **Switch between your cars.** A new car button at the top of the home screen, next to the style button, lists your cars. Tap one to switch to it, and the app takes that car's own settings: the car itself, where it was sold, its protocol, its VIN if you typed one in, the adapter you use with it, and its Dashboard tiles, graphs, custom readings and Android Auto readings. Units and styles stay the same for all your cars. **Add a car** opens the car sheet for the new one; **Edit cars** gives a car a nickname or removes it. Code history was already kept for each car. Suggested by a user with five cars.
+- **Backups keep all your cars.** A backup now holds each car's settings too, with each car's VIN only if you choose to include it. A Bluetooth adapter stays on the phone it was paired with, as before.
+
 ## 2.5.24 (1 December 2026)
 - **Transmission temperature for Nissan and Infiniti.** Enhanced diagnostics now shows the CVT or automatic transmission fluid temperature on Nissans and Infinitis that give it, from the transmission computer on most cars up to about 2020, and on the 2021 and later X-Trail (Rogue).
 - **Transmission and oil temperature for Hyundai, Kia and Genesis.** Enhanced diagnostics now shows the transmission fluid temperature on older and newer models, and the engine oil temperature.

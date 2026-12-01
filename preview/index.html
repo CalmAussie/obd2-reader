@@ -155,6 +155,22 @@ button:disabled { opacity: .38; cursor: default; }
 .wordmark { font-size: 22px; flex: 1; letter-spacing: -.01em; }
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 .icon-btn svg { width: 22px; height: 22px; fill: var(--fg-2); }
+.wordmark { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Your cars: the car button, with how many cars once there are two or more (mirrors MainCarSwitch.kt). */
+.car-switch { position: relative; }
+.car-count { position: absolute; top: 3px; right: 1px; min-width: 16px; height: 16px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+.car-count[hidden] { display: none; }
+.car-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border-radius: var(--r); text-align: left; min-height: 60px; margin-bottom: 6px; }
+.car-opt.on { background: var(--panel-2); }
+.car-opt .tile { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r); background: var(--panel-2); }
+.car-opt.on .tile { background: var(--base); }
+.car-opt .tile svg { width: 24px; height: 24px; fill: var(--fg-2); }
+.car-opt.on .tile svg, .car-opt .tick svg { fill: var(--accent); }
+.car-opt .t { flex: 1; min-width: 0; }
+.car-opt .t b, .car-opt .t small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car-opt .t b { font-size: 16px; font-weight: 600; }
+.car-opt .t small { font-size: 13px; color: var(--fg-2); margin-top: 2px; }
+.car-opt .tick { width: 24px; height: 24px; flex: none; }
 
 /* ---------- Roundel ---------- */
 .roundel-wrap { display: grid; place-items: center; margin-top: 8px; position: relative; }
@@ -816,7 +832,7 @@ h1 { font-size: 30px; margin: 0; letter-spacing: -.01em; }
   <div class="scroll" id="pageDash">
     <div class="livery-clip" aria-hidden="true"><div class="livery"><i></i><i></i><i></i></div></div>
     <div class="content">
-      <div class="topbar"><div class="wordmark xb">OBD2 Reader</div><span class="dash-clock xb" id="dashClock" aria-label="Time"></span><button class="icon-btn" id="themeBtn" aria-label="Livery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5L16,16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,9 6.5,9 8,9.67 8,10.5 7.33,12 6.5,12zM9.5,8C8.67,8 8,7.33 8,6.5S8.67,5 9.5,5s1.5,0.67 1.5,1.5S10.33,8 9.5,8zM14.5,8c-0.83,0 -1.5,-0.67 -1.5,-1.5S13.67,5 14.5,5s1.5,0.67 1.5,1.5S15.33,8 14.5,8zM17.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S16.67,9 17.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z"/></svg></button></div>
+      <div class="topbar"><div class="wordmark xb">OBD2 Reader</div><span class="dash-clock xb" id="dashClock" aria-label="Time"></span><button class="icon-btn car-switch" id="carSwitchBtn" aria-label="Your cars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11L5,11z"/></svg><span class="car-count" id="carCount" aria-hidden="true" hidden></span></button><button class="icon-btn" id="themeBtn" aria-label="Livery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5L16,16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,9 6.5,9 8,9.67 8,10.5 7.33,12 6.5,12zM9.5,8C8.67,8 8,7.33 8,6.5S8.67,5 9.5,5s1.5,0.67 1.5,1.5S10.33,8 9.5,8zM14.5,8c-0.83,0 -1.5,-0.67 -1.5,-1.5S13.67,5 14.5,5s1.5,0.67 1.5,1.5S15.33,8 14.5,8zM17.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S16.67,9 17.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z"/></svg></button></div>
       <div class="lay-livery">
       <div class="roundel-wrap"><svg id="rpmGauge" viewBox="0 0 240 240" role="img" aria-label="Engine speed"></svg></div>
       <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -856,7 +872,7 @@ h1 { font-size: 30px; margin: 0; letter-spacing: -.01em; }
         <button class="go-btn xb" id="connectBtn"><span id="connectLabel">Connect</span></button>
         <button class="demo" id="demoBtn"><span>Demo car</span></button>
       </div>
-      <div class="status"><span id="status">Not connected</span><small id="detail"></small></div>
+      <div class="status"><span id="status">Not connected</span><small id="detail"></small><small id="carLine" hidden></small></div>
       <div id="recordGroup" class="record-group" hidden>
         <button class="go-btn xb rec" id="recordBtn"><span id="recordLabel">Record drive</span></button>
         <div class="rec-status" id="recordStatus">Recording is off. Tap Record drive to save every reading to a CSV file on this phone, which you can open in Excel or Google Sheets, and the route too if you choose.</div>
@@ -1501,7 +1517,7 @@ function applyRedline() {
   const r = myCar ? recommend(myCar.make, myCar.year, myCar.model, myCar.engine).redline : null;
   rpmGauge.max = dialMax(r); rpmGauge.warnAt = r || 6500; rpmGauge.build();
 }
-function updateCarSetting() { $("carSetting").textContent = myCar ? carLabel(myCar) : "Not set"; }
+function updateCarSetting() { $("carSetting").textContent = myCar ? carLabel(myCar) : "Not set"; if (typeof updateCarSwitch === "function") updateCarSwitch(); }
 function showCarPicker() {
   let make = myCar ? myCar.make : "Ford", year = myCar ? myCar.year : 2010;
   const years = []; for (let y = 2026; y >= 1994; y--) years.push(y);
@@ -1562,6 +1578,93 @@ function showCarPicker() {
 }
 $("carRow").onclick = showCarPicker;
 $("chooseCarBtn").onclick = showCarPicker;
+// ---- Your cars (mirrors MainCarSwitch.kt / CarProfiles.kt): each car keeps its own adapter, protocol, tiles and readings ----
+let myCars = [];
+try { myCars = JSON.parse(localStorage.getItem("myCars") || "[]"); } catch (e) {}
+const saveCars = () => { try { localStorage.setItem("myCars", JSON.stringify(myCars)); } catch (e) {} };
+const CAR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11L5,11z"/></svg>';
+const PREVIEW_ADAPTERS = ["Veepeak OBDCheck BLE+", "OBDLink MX+", "WiCAN (Wi-Fi)"];
+/** The chosen car's entry, brought up to date with the car sheet (the first time, the chosen car joins the list). */
+function syncCars() {
+  let cur = myCars.find(c => c.active);
+  if (!cur && myCar) {
+    cur = myCars.find(c => c.car && carLabel(c.car) === carLabel(myCar)) || { car: null, adapter: PREVIEW_ADAPTERS[myCars.length % PREVIEW_ADAPTERS.length] };
+    if (!myCars.includes(cur)) myCars.push(cur);
+    myCars.forEach(c => c.active = c === cur);
+  }
+  if (cur) cur.car = myCar;
+  myCars = myCars.filter(c => c.active || c.car);
+  saveCars();
+  return cur;
+}
+const carTitle = c => c.nickname || (c.car ? carLabel(c.car) : "Car not chosen yet");
+function updateCarSwitch() {
+  const cur = syncCars(), n = myCars.length;
+  $("carCount").hidden = n < 2; $("carCount").textContent = n;
+  $("carSwitchBtn").setAttribute("aria-label", cur && cur.car ? `Your cars. Chosen: ${carTitle(cur)}` : "Your cars");
+  $("carLine").hidden = !(n >= 2 && cur && cur.car);
+  $("carLine").textContent = cur && cur.car ? `${carTitle(cur)} · ${cur.adapter || "No adapter used yet"}` : "";
+}
+function pickCar(entry) {
+  myCars.forEach(c => c.active = c === entry);
+  myCar = entry.car; try { if (myCar) localStorage.setItem("myCar", JSON.stringify(myCar)); else localStorage.removeItem("myCar"); } catch (e) {}
+  saveCars(); updateCarSetting(); applyRedline();
+}
+function showCarSwitcher() {
+  syncCars();
+  if (!myCars.length) return showCarPicker();
+  const s = overlay(`<div class="handle"></div><h2>Your cars</h2><p>Each car keeps its own adapter, protocol, tiles, graphs and readings. Units and styles are the same for all your cars.</p>
+    <div id="carList"></div>
+    <div class="sheet-actions"><button class="btn-out" id="carsEdit" style="color:var(--accent)">Edit cars</button><button class="primary" id="carAdd">Add a car</button></div>`, { sheet: true });
+  s.querySelector(".sheet").classList.add("tall");
+  myCars.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "car-opt" + (c.active ? " on" : "");
+    b.setAttribute("aria-pressed", c.active ? "true" : "false");
+    b.innerHTML = `<span class="tile">${CAR_ICON}</span><span class="t"><b></b><small></small></span><span class="tick">${c.active ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,16.2L4.8,12l-1.4,1.4L9,19 21,7l-1.4,-1.4z"/></svg>' : ""}</span>`;
+    b.querySelector("b").textContent = carTitle(c);
+    b.querySelector("small").textContent = (c.nickname && c.car ? carLabel(c.car) + " · " : "") + (c.adapter || "No adapter used yet");
+    b.onclick = () => {
+      closeOverlay();
+      if (c.active) return;
+      if (state === "connected" || state === "connecting") { toast("Disconnect first to switch cars."); return; }
+      pickCar(c); toast(`Switched to ${carTitle(c)}`);
+    };
+    $("carList").appendChild(b);
+  });
+  $("carAdd").onclick = () => {
+    if (myCars.length >= 20) { toast("You have 20 cars, the most the app keeps. Remove one to add another."); return; }
+    const from = myCars.find(c => c.active), added = { car: null, adapter: PREVIEW_ADAPTERS[myCars.length % PREVIEW_ADAPTERS.length] };
+    myCars.push(added); pickCar(added);
+    showCarPicker();
+    // Closed without Save: back to the car that was chosen.
+    $("overlay").addEventListener("closed", () => setTimeout(() => { if (!added.car && from) { myCars = myCars.filter(c => c !== added); pickCar(from); } }, 0));
+  };
+  $("carsEdit").onclick = () => {
+    const e = overlay(`<div class="handle"></div><h2>Edit cars</h2><p>Give a car a nickname, or remove it. Its code history and your drives stay.</p><div id="carEditList"></div>`, { sheet: true });
+    myCars.forEach(c => {
+      const row = document.createElement("div"); row.className = "car-opt" + (c.active ? " on" : "");
+      row.innerHTML = `<span class="tile">${CAR_ICON}</span><span class="t"><b></b><small></small></span><button class="link-btn">Nickname</button><button class="link-btn" style="color:var(--red)">Remove</button>`;
+      row.querySelector("b").textContent = carTitle(c); row.querySelector("small").textContent = c.adapter || "No adapter used yet";
+      const [nick, rem] = row.querySelectorAll("button");
+      nick.onclick = () => {
+        overlay(`<div class="handle"></div><h2>Nickname</h2><p>For example Dad's ute.</p><div class="ofield"><label for="nickIn">Nickname</label><input id="nickIn" class="plain" maxlength="20" autocomplete="off"></div>
+          <div class="sheet-actions"><button class="btn-out" id="nickClear" style="color:var(--accent)">Use the car's name</button><button class="primary" id="nickSave">Save</button></div>`, { sheet: true });
+        $("nickIn").value = c.nickname || "";
+        const done = v => { c.nickname = v; saveCars(); updateCarSwitch(); closeOverlay(); };
+        $("nickSave").onclick = () => done($("nickIn").value.replace(/[^\p{L}\p{N} \-'.&/]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20) || null);
+        $("nickClear").onclick = () => done(null);
+      };
+      rem.onclick = () => {
+        myCars = myCars.filter(x => x !== c);
+        if (c.active) { const next = myCars[0]; if (next) pickCar(next); else { myCar = null; try { localStorage.removeItem("myCar"); } catch (err) {} updateCarSetting(); applyRedline(); } }
+        saveCars(); updateCarSwitch(); closeOverlay();
+      };
+      $("carEditList").appendChild(row);
+    });
+  };
+}
+$("carSwitchBtn").onclick = showCarSwitcher;
 updateCarSetting();
 applyRedline();
 

@@ -116,6 +116,9 @@ object BackupFile {
         // The car.
         "car_make" to text(60), "car_year" to int(1975..2100), "car_model" to text(80), "car_engine" to text(80),
         "car_market" to text(40) { Market.byName(it) != null }, "car_asked" to bool(),
+        // Each car's own settings (CarProfiles), every value checked with the rules here, and which car is chosen.
+        "car_profiles" to Rule(Type.TEXT, 2 * 1024 * 1024, multiline = true) { v -> CarProfiles.forBackup(v as String, includeVin = true).ifEmpty { null } },
+        "active_car" to id(),
         "protocol" to text(3) { it == ObdProtocols.AUTO || ObdProtocols.byCode(it) != null },
         "last_protocol" to text(3) { ObdProtocols.byCode(it) != null },
         "vin_privacy" to text(10) { VinPrivacy.of(it).key == it },
@@ -152,7 +155,7 @@ object BackupFile {
     fun isBackedUp(key: String): Boolean = ruleFor(key) != null
 
     /** Settings that are lists the phone builds up: a restore adds the backup's entries to the phone's. */
-    val MERGED = setOf("trip_history", "code_history", "battery_checks", "perf_history")
+    val MERGED = setOf("trip_history", "code_history", "battery_checks", "perf_history", "car_profiles")
 
     /** Settings that identify the car itself, left out unless the user asks for them. */
     val VIN_KEYS = setOf("user_vin", "user_vin_car")
@@ -190,6 +193,7 @@ object BackupFile {
         "perf_history" -> PerformanceTimer.encode(
             (PerformanceTimer.decode(phone) + PerformanceTimer.decode(backup)).distinct().sortedBy { it.atMs }.takeLast(30),
         )
+        "car_profiles" -> CarProfiles.merge(phone, backup)
         else -> backup
     }
 
@@ -269,6 +273,8 @@ object BackupFile {
         includeVin: Boolean,
     ) {
         val kept = settings.entries
+            // The list of cars carries each car's VIN only when the user chose to include it.
+            .map { (k, v) -> java.util.AbstractMap.SimpleEntry(k, if (k == CarProfiles.PREF && v is String) CarProfiles.forBackup(v, includeVin) else v) }
             .filter { (k, v) -> v != null && isBackedUp(k) && (includeVin || k !in VIN_KEYS) }
             .mapNotNull { (k, v) -> check(k, v!!)?.let { Setting(k, it) } }
             .sortedBy { it.key }
@@ -281,7 +287,7 @@ object BackupFile {
                 append("app=").append(appVersion.filter { it.isLetterOrDigit() || it in ".-+ " }.take(40)).append('\n')
                 append("made=").append(madeAtMs).append('\n')
                 append("routes=").append(includeRoutes).append('\n')
-                append("vin=").append(includeVin && kept.any { it.key in VIN_KEYS }).append('\n')
+                append("vin=").append(includeVin && kept.any { it.key in VIN_KEYS || (it.key == CarProfiles.PREF && CarProfiles.hasVin(it.value as? String)) }).append('\n')
                 append("settings=").append(kept.size).append('\n')
                 append("drives=").append(usable.size).append('\n')
             }.toByteArray(Charsets.UTF_8))
