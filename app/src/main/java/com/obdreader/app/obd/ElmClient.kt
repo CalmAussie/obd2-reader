@@ -1,6 +1,7 @@
 package com.obdreader.app.obd
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -32,7 +33,9 @@ class ElmClient(
         try {
             commands.map { (cmd, timeout) -> try { send(cmd, timeout) } catch (e: AdapterTimeoutException) { emptyList() } }
         } finally {
-            for (cmd in after) try { send(cmd, 2000) } catch (ignored: Exception) {}
+            // Puts the adapter back (header, protocol) even when the read was cancelled part way,
+            // say by closing its sheet; otherwise it could stay on another protocol until reconnecting.
+            withContext(NonCancellable) { for (cmd in after) try { send(cmd, 2000) } catch (ignored: Exception) {} }
         }
     }
 
