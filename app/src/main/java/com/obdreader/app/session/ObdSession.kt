@@ -876,8 +876,17 @@ object ObdSession {
             val (header, request) = key
             val first = group.first()
             if (group.all { it.id in found }) { group.forEach { out[it] = null }; continue }
-            val point = if (header == null) emptyList() else listOfNotNull("ATSH $header", first.reply?.let { "ATCRA $it" }, "ATFCSH $header", "ATFCSD 300000", "ATFCSM 1")
-            val back = if (header == null) emptyList() else ModuleScan.pointBack(defaultHeader)
+            // A 29-bit address (Honda's transmission computer, newer Nissans): on a car that talks OBD2 on
+            // 11-bit addresses, the adapter switches to the 29-bit form of the same speed for it, then back.
+            val wide = header != null && header.length == 8
+            val switch = if (wide && !carIs29Bit()) ModuleScan.protocolSwitch(_state.value.protocolCode) else null
+            if (wide && !carIs29Bit() && switch == null) { group.forEach { out[it] = null }; continue }
+            val point = when {
+                header == null -> emptyList()
+                wide -> listOfNotNull(switch?.first) + ModuleScan.pointAt(ModuleScan.Module(first.module, header!!, first.reply ?: com.obdreader.app.obd.EnhancedReadings.replyFor(header)))
+                else -> listOfNotNull("ATSH $header", first.reply?.let { "ATCRA $it" }, "ATFCSH $header", "ATFCSD 300000", "ATFCSM 1")
+            }
+            val back = if (header == null) emptyList() else ModuleScan.pointBack(defaultHeader) + listOfNotNull(switch?.second)
             val lines = c.sequence(point.map { it to 1500L } + (request to 2000L), back).last()
             val data = if (ElmParser.errorIn(lines) != null) null else ElmParser.extractData(lines, first.replyHeader)
             group.forEach { r -> out[r] = data?.let { d -> try { r.decode(d)?.takeIf { !it.isNaN() && !it.isInfinite() } } catch (e: Exception) { null } }?.also { found += r.id } }
