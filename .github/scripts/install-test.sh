@@ -719,7 +719,7 @@ car_switcher() {   # $1 style, $2 "add" to also try Add a car
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
   tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14a-car-button-$slug"
   # And on a 360dp-wide phone, where the app name, time and both buttons are tightest.
-  if [ "$2" = add ]; then
+  if [ "${2:-}" = add ]; then
     local W; W=$(adb shell wm size | grep -o '[0-9]*x' | head -1 | tr -d x)
     if [ -n "$W" ]; then
       adb shell wm density $((W * 160 / 360)); sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14e-360dp-$slug"
@@ -736,7 +736,7 @@ car_switcher() {   # $1 style, $2 "add" to also try Add a car
       grep -q "Chosen: 2018 Subaru Forester" "$OUT/ui-switched-$slug.xml" && ok=1
     fi
   fi
-  if [ $ok = 1 ] && [ "$2" = add ]; then
+  if [ $ok = 1 ] && [ "${2:-}" = add ]; then
     ok=0
     if tap_id carSwitchButton && sleep 2 && tap_text "Add a car"; then
       sleep 2; shot "14d-add-car-$slug"
