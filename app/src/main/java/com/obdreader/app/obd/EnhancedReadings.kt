@@ -224,7 +224,10 @@ object EnhancedReadings {
     fun forCar(make: String?, model: String?, year: Int?): List<Reading> {
         val m = mk(make); val mo = md(model)
         val list = mutableListOf<Reading>()
-        val fordBuiltMazda = m == "mazda" && (mo == "tribute" || (mo == "bt-50" && (year ?: 0) >= 2011))
+        // The 2011 to 2020 BT-50 is built on Ford's Ranger; the 2021 and later one on Isuzu's D-Max,
+        // so it gets neither Ford's readings nor Mazda's own.
+        val isuzuBuiltMazda = m == "mazda" && mo == "bt-50" && (year ?: 0) >= 2021
+        val fordBuiltMazda = m == "mazda" && (mo == "tribute" || (mo == "bt-50" && (year ?: 0) in 2011..2020))
         if (m in setOf("ford", "lincoln", "mercury") || fordBuiltMazda) list += FORD
         if (m in setOf("toyota", "lexus", "scion")) list += TOYOTA
         if (m == "subaru") list += SUBARU
@@ -233,7 +236,7 @@ object EnhancedReadings {
         if (m in setOf("nissan", "infiniti") && mo != "leaf") list += NISSAN
         if (m in setOf("hyundai", "kia", "genesis")) list += HYUNDAI_KIA
         if (m in setOf("honda", "acura")) list += HONDA
-        if (m == "mazda" && !fordBuiltMazda) list += MAZDA
+        if (m == "mazda" && !fordBuiltMazda && !isuzuBuiltMazda) list += MAZDA
         if (m == "nissan" && mo == "leaf" && (year == null || year <= 2017)) list += LEAF
         if (m == "renault" && mo == "zoe" && (year == null || year <= 2019)) list += ZOE
         if (m == "opel / vauxhall" || m == "opel" || m == "vauxhall") list += OPEL

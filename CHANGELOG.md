@@ -3,11 +3,11 @@
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
 ## 2.5.24 (1 December 2026)
-- **Transmission temperature for Nissan and Infiniti.** Enhanced diagnostics now shows the CVT or automatic transmission fluid temperature on Nissans and Infinitis that give it, from the transmission computer on most cars up to about 2020 and on the newer address the 2021 and later Rogue and X-Trail use.
-- **Transmission and oil temperature for Hyundai, Kia and Genesis.** The transmission fluid temperature, under the newer and the older request, and the engine oil temperature from the engine computer.
-- **Transmission temperature for Honda and Acura.** Honda's transmission computer answers on the longer (29-bit) addresses even on cars whose engine computer doesn't, so the adapter switches over to ask it and back again.
-- **Transmission temperature for Mazda.** Mazda's own cars now show it too, under the same request Ford uses; the Ford-built Tribute and BT-50 already had it.
-- Like the other manufacturer readings, these come from owners testing them on their own cars rather than from the makers. Each was checked against answers recorded from real cars before it went in. Volkswagen and Audi readings were left out for now, because owners' lists disagree on how to read the transmission temperature.
+- **Transmission temperature for Nissan and Infiniti.** Enhanced diagnostics now shows the CVT or automatic transmission fluid temperature on Nissans and Infinitis that give it, from the transmission computer on most cars up to about 2020, and on the 2021 and later X-Trail (Rogue).
+- **Transmission and oil temperature for Hyundai, Kia and Genesis.** Enhanced diagnostics now shows the transmission fluid temperature on older and newer models, and the engine oil temperature.
+- **Transmission temperature for Honda and Acura.** Enhanced diagnostics now shows the transmission fluid temperature on Hondas and Acuras that give it. Honda's transmission computer talks a little differently from the engine's, so the app briefly switches the adapter over to ask it, then back.
+- **Transmission temperature for Mazda.** Mazda's own cars now show it too, the same way as Fords; the Ford-based Tribute and 2011–2020 BT-50 already had it.
+- **Where these readings come from.** Like the other manufacturer readings, these come from owners testing them on their own cars rather than from the makers. Each was checked against answers recorded from real cars before it went in. Volkswagen and Audi readings were left out for now, because owners' lists disagree on how to read the transmission temperature.
 
 ## 2.5.23 (30 November 2026)
 - **More Subaru CVT and all-wheel-drive readings.** Enhanced diagnostics now reads, from Subaru's transmission computer, the CVT ratio, the primary and secondary pulley speeds, the torque converter's turbine speed and lock-up duty, and the all-wheel-drive clutch duty, along with the transmission fluid temperature.

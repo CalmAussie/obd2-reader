@@ -16,6 +16,10 @@ class EnhancedReadingsTest {
         // The Tribute is Ford-built, so it gets Ford's readings; a Mazda3 gets Mazda's own.
         assertTrue(EnhancedReadings.forCar("Mazda", "Tribute", 2006).any { it.id == "ford.trans_temp" })
         assertTrue(EnhancedReadings.forCar("Mazda", "Tribute", 2006).none { it.id.startsWith("mazda.") })
+        // The 2011-2020 BT-50 is a Ford Ranger underneath; the 2021 and later one is an Isuzu D-Max.
+        assertTrue(EnhancedReadings.forCar("Mazda", "BT-50", 2015).any { it.id == "ford.trans_temp" })
+        assertTrue(EnhancedReadings.forCar("Mazda", "BT-50", 2015).none { it.id.startsWith("mazda.") })
+        assertTrue(EnhancedReadings.forCar("Mazda", "BT-50", 2022).none { it.id.startsWith("ford.") || it.id.startsWith("mazda.") })
         assertEquals(setOf("mazda.trans_temp"), EnhancedReadings.forCar("Mazda", "Mazda3", 2015).map { it.id }.toSet())
         assertTrue(EnhancedReadings.forCar("Nissan", "Leaf", 2015).any { it.id == "leaf.soc" })
         assertTrue(EnhancedReadings.forCar("Nissan", "Leaf", 2020).none { it.id.startsWith("leaf") })
