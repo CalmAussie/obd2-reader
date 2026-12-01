@@ -955,7 +955,14 @@ adb logcat -c
 # Opens the Record and replay sheet from Diagnostics. Returns 1 if the row isn't there.
 open_replies() {
   diag_top
-  find_scrolled 'text="Record and replay"' "$OUT/ui-replies.xml" || return 1
+  if ! find_scrolled 'text="Record and replay"' "$OUT/ui-replies.xml"; then
+    # Its section (Car and connection) can have closed again, if the app started up with a car
+    # chosen: open any closed section once more, then look again.
+    cp "$OUT/ui-replies.xml" "$OUT/ui-replies-missing.xml" 2>/dev/null
+    GROUPS_OPEN=; diag_top
+    find_scrolled 'text="Record and replay"' "$OUT/ui-replies.xml" || return 1
+    log "record and replay: its section had closed, opened it again"
+  fi
   tap_text "Record and replay" > /dev/null; sleep 2
 }
 # Picks a style from the Dashboard's Style list (it closes when one is tapped).
