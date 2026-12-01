@@ -426,6 +426,7 @@ open class MainActivity : AppCompatActivity() {
         // And about once a day in the background, so a new version is announced even when the app isn't open.
         com.obdreader.app.session.UpdateCheckJob.schedule(applicationContext)
         findViewById<View>(R.id.themeButton).setOnClickListener { showThemePicker() }
+        findViewById<View>(R.id.carSwitchButton).setOnClickListener { showCarSwitcher() }
         findViewById<View>(R.id.logShare).setOnClickListener {
             offerFile(Exports.adapterLog(this, ObdSession.fullLog(), ObdSession.state.value), "OBD2 Reader adapter log")
         }
@@ -1073,6 +1074,7 @@ open class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         startStyleWatch()
+        updateCarSwitch() // the adapter shown for the chosen car may have changed while connecting
         showBatteryNight() // the overnight readings may have moved on while the app was away
         Updater.showPrompt = { confirm -> showInstallPrompt(confirm) }
         Updater.waitingPrompt?.let { Updater.waitingPrompt = null; showInstallPrompt(it) }

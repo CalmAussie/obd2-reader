@@ -69,6 +69,9 @@ object Backups {
      */
     fun restore(context: Context, contents: BackupFile.Contents): Restored {
         val prefs = AppPrefs.of(context)
+        // The chosen car's settings go into its entry in the list of cars first, so joining the
+        // backup's list with the phone's keeps them.
+        CarGarage.load(prefs)
         val edit = prefs.edit()
         for (s in contents.settings) {
             val v = s.value
@@ -83,7 +86,12 @@ object Backups {
         }
         // A different car's remembered protocol would only slow the first connection down.
         if (contents.has(AppPrefs.CAR_MAKE) && !contents.has(AppPrefs.LAST_PROTOCOL)) edit.remove(AppPrefs.LAST_PROTOCOL)
+        // A backup from before the list of cars: its car joins the phone's list (or becomes the entry
+        // for the same car) rather than taking the place of the car chosen on the phone.
+        val backupHadCars = contents.has(com.obdreader.app.obd.CarProfiles.PREF)
+        if (contents.has(AppPrefs.CAR_MAKE) && !backupHadCars) edit.remove(com.obdreader.app.obd.CarProfiles.ACTIVE)
         edit.commit()
+        CarGarage.afterRestore(prefs, backupHadCars)
         AppPrefs.applyUnits(prefs)
 
         var added = 0; var there = 0

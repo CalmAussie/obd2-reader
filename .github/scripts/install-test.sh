@@ -704,12 +704,53 @@ enhanced_unconfirmed() {   # $1 style
   if [ $ok = 1 ] && grep -q "unconfirmed" "$OUT/ui-unconfirmed-$slug.xml"; then log "enhanced unconfirmed ($1): shown"
   else log "enhanced unconfirmed ($1): FAILED ($(tail -1 "$OUT/deep-unconfirmed-$slug.txt" 2>/dev/null | cut -c1-120))"; FAIL=1; fi
 }
+# Your cars (the car switcher), for the design check: debug builds are given two cars without the
+# car sheet (demo_car, and demo_car_add to start a second car first). Then the car button's list,
+# a switch to the other car, and Add a car closed without saving, which must leave both cars as they were.
+car_switcher() {   # $1 style, $2 "add" to also try Add a car
+  local slug; slug=$(echo "$1" | tr ' A-Z' '-a-z')
+  app_front; disconnect_app; close_trip || true
+  if tap_text "Style"; then sleep 1; for i in 1 2 3 4 5 6; do tap_text "$1" && break; adb shell input swipe 540 1800 540 700 300; sleep 1; done; sleep 3; fi
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car Subaru,2018,Forester --ez demo_cars_clear true > /dev/null 2>&1; sleep 4
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car Mazda,2006,Tribute --ez demo_car_add true > /dev/null 2>&1; sleep 4
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
+  tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14a-car-button-$slug"
+  local ok=0
+  if tap_id carSwitchButton; then
+    sleep 2; shot "14b-your-cars-$slug"
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-cars-$slug.xml" 2>/dev/null
+    if grep -q "2006 Mazda Tribute" "$OUT/ui-cars-$slug.xml" && grep -q "2018 Subaru Forester" "$OUT/ui-cars-$slug.xml" && tap_contains "2018 Subaru Forester"; then
+      sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14c-switched-$slug"
+      adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-switched-$slug.xml" 2>/dev/null
+      grep -q "Chosen: 2018 Subaru Forester" "$OUT/ui-switched-$slug.xml" && ok=1
+    fi
+  fi
+  if [ $ok = 1 ] && [ "$2" = add ]; then
+    ok=0
+    if tap_id carSwitchButton && sleep 2 && tap_text "Add a car"; then
+      sleep 2; shot "14d-add-car-$slug"
+      # Back closes the car sheet without saving (a second Back only if the first just hid the keyboard).
+      adb shell input keyevent KEYCODE_BACK; sleep 2
+      tap_id carSwitchButton || { adb shell input keyevent KEYCODE_BACK; sleep 2; tap_id carSwitchButton; } && {
+        sleep 2; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-cars-after-add-$slug.xml" 2>/dev/null
+        grep -q "2006 Mazda Tribute" "$OUT/ui-cars-after-add-$slug.xml" && grep -q "2018 Subaru Forester" "$OUT/ui-cars-after-add-$slug.xml" \
+          && ! grep -q "Car not chosen yet" "$OUT/ui-cars-after-add-$slug.xml" && ok=1
+        adb shell input keyevent KEYCODE_BACK; sleep 1
+      }
+    fi
+  fi
+  if [ $ok = 1 ]; then log "car switcher ($1): OK"; else log "car switcher ($1): FAILED"; FAIL=1; fi
+}
 if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q DEBUGGABLE; then
   enhanced_unconfirmed "Pit lane"; enhanced_unconfirmed "Asphalt"
+  car_switcher "Pit lane"; car_switcher "Asphalt" add
   # Back to no car chosen, as the rest of the tour expects.
   app_front; disconnect_app; close_trip || true
   adb shell am force-stop $PKG; sleep 2
-  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car none > /dev/null 2>&1; sleep 4
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity --es demo_car none --ez demo_cars_clear true > /dev/null 2>&1; sleep 4
   # Diagnostics lays out its sections before that extra clears the car, so Car and connection
   # (open while no car is chosen) started closed: open the app once more with no car chosen.
   adb shell am force-stop $PKG; sleep 2
