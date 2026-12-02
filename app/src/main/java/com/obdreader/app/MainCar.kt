@@ -72,14 +72,20 @@ internal fun MainActivity.updateCarSetting() {
     val car = savedCar()
     carSetting.text = car?.label ?: getString(R.string.car_not_set)
     findViewById<View>(R.id.carExpect).visibility = if (car != null && CarSupport.expectations(car).isNotEmpty()) View.VISIBLE else View.GONE
+    updateCarSwitch()
 }
 /**
  * Debug builds: the test tour chooses a car without the car sheet ("Subaru,2018,Forester"), so it
- * can check readings only some cars get, or clears it again ("none"). Commas, because adb passes the
+ * can check readings only some cars get, or clears it again ("none"), and the car switcher gets two
+ * cars to list (demo_car_add, demo_cars_clear). Commas, because adb passes the
  * extra through a shell, where "|" would split the command. Release builds ignore it.
  */
 internal fun MainActivity.demoCarIfAsked(intent: android.content.Intent?) {
     if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0 || intent?.hasExtra("demo_car") != true) return
+    // demo_cars_clear empties the list of cars first; demo_car_add starts a new car (as Add a car does) for demo_car to fill in.
+    if (intent.getBooleanExtra("demo_cars_clear", false)) prefs.edit().remove(com.obdreader.app.obd.CarProfiles.PREF).remove(com.obdreader.app.obd.CarProfiles.ACTIVE).commit()
+    if (intent.getBooleanExtra("demo_car_add", false)) com.obdreader.app.session.CarGarage.addCar(prefs)
+    intent.removeExtra("demo_cars_clear"); intent.removeExtra("demo_car_add")
     val parts = intent.getStringExtra("demo_car").orEmpty().split(",").map { it.trim() }
     intent.removeExtra("demo_car")
     val year = parts.getOrNull(1)?.toIntOrNull()
@@ -92,10 +98,12 @@ internal fun MainActivity.demoCarIfAsked(intent: android.content.Intent?) {
 }
 /** No car chosen yet, and the user hasn't said theirs isn't listed. */
 internal fun MainActivity.needsCar(): Boolean = savedCar() == null && !prefs.getBoolean(PREF_CAR_ASKED, false)
-internal fun MainActivity.showCarPicker(firstRun: Boolean = false, prefill: VehicleCatalog.Car? = null, onDone: (() -> Unit)? = null) {
+/** [onCancel] runs when the sheet is closed without Save or Clear. */
+internal fun MainActivity.showCarPicker(firstRun: Boolean = false, prefill: VehicleCatalog.Car? = null, onDone: (() -> Unit)? = null, onCancel: (() -> Unit)? = null) {
     val sheet = BottomSheetDialog(this)
     carPickerShowing = true
-    sheet.setOnDismissListener { carPickerShowing = false }
+    var answered = false
+    sheet.setOnDismissListener { carPickerShowing = false; if (!answered) onCancel?.invoke() }
     val view = layoutInflater.inflate(R.layout.sheet_car, null)
     view.applyTitleFonts()
     if (firstRun) {
@@ -195,6 +203,7 @@ internal fun MainActivity.showCarPicker(firstRun: Boolean = false, prefill: Vehi
     refreshResult()
 
     view.findViewById<View>(R.id.carSave).setOnClickListener {
+        answered = true
         val car = carNow()
         prefs.edit()
             .putString(PREF_CAR_MAKE, car.make)
@@ -220,6 +229,7 @@ internal fun MainActivity.showCarPicker(firstRun: Boolean = false, prefill: Vehi
         if (!showExpectations(car, after)) after()
     }
     view.findViewById<View>(R.id.carClear).setOnClickListener {
+        answered = true
         prefs.edit().remove(PREF_CAR_MAKE).remove(PREF_CAR_YEAR).remove(PREF_CAR_MODEL).remove(PREF_CAR_ENGINE)
             .putBoolean(PREF_CAR_ASKED, true).apply()
         updateCarSetting()

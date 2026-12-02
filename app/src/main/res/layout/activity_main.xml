@@ -54,12 +54,21 @@
                             android:fontFamily="?attr/obdTitleFont"
                 android:tag="@string/tag_title_font"
                             android:text="@string/app_name"
+                            android:autoSizeMaxTextSize="@dimen/top_bar_title"
+                            android:autoSizeMinTextSize="14sp"
+                            android:autoSizeStepGranularity="1sp"
+                            android:autoSizeTextType="uniform"
+                            android:ellipsize="end"
+                            android:maxLines="1"
                             android:includeFontPadding="false"
                             android:textColor="?attr/obdTextPrimary"
-                            android:textSize="22sp" />
+                            android:textSize="@dimen/top_bar_title" />
 
-                        <!-- The time, just left of the style button, in the same font, size and colour as
-                             the app name so the two read as one line. Follows the phone's 12 or 24-hour setting. -->
+                        <!-- The time, just left of the car and style buttons, in the same font, size and colour as
+                             the app name so the two read as one line. Follows the phone's 12 or 24-hour setting;
+                             AM/PM is drawn smaller, as phone clocks do (MainCarSwitch.kt). Both are 17sp on
+                             phones under 400dp wide and 22sp from 400dp (@dimen/top_bar_title); with a large
+                             font size the app name still shrinks, to 14sp, before it's cut short. -->
                         <TextClock
                             android:id="@+id/dashClock"
                             android:layout_width="wrap_content"
@@ -71,7 +80,40 @@
                             android:importantForAccessibility="yes"
                             android:includeFontPadding="false"
                             android:textColor="?attr/obdTextPrimary"
-                            android:textSize="22sp" />
+                            android:textSize="@dimen/top_bar_title" />
+
+                        <!-- Your cars: swaps between the user's cars, each with its own settings. The number
+                             shows once there are two or more. -->
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp">
+
+                            <ImageButton
+                                android:id="@+id/carSwitchButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/your_cars"
+                                android:src="@drawable/ic_car"
+                                app:tint="?attr/obdTextSecondary" />
+
+                            <TextView
+                                android:id="@+id/carCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="16dp"
+                                android:layout_gravity="top|end"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginEnd="3dp"
+                                android:gravity="center"
+                                android:importantForAccessibility="no"
+                                android:includeFontPadding="false"
+                                android:minWidth="16dp"
+                                android:paddingHorizontal="3dp"
+                                android:textColor="?attr/obdOnAccent"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </FrameLayout>
 
                         <ImageButton
                             android:id="@+id/themeButton"
@@ -431,6 +473,18 @@
                         android:layout_marginTop="2dp"
                         android:textColor="?attr/obdTextSecondary"
                         android:textSize="13sp" />
+
+                    <!-- With two or more cars: which one is chosen, and its adapter. -->
+                    <TextView
+                        android:id="@+id/carLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="?attr/obdTextSecondary"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
 
                     <!-- Record drive: only while connected to the car (or while a recording is running, to stop it). -->
                     <LinearLayout
