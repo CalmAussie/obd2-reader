@@ -704,6 +704,23 @@ enhanced_unconfirmed() {   # $1 style
   if [ $ok = 1 ] && grep -q "unconfirmed" "$OUT/ui-unconfirmed-$slug.xml"; then log "enhanced unconfirmed ($1): shown"
   else log "enhanced unconfirmed ($1): FAILED ($(tail -1 "$OUT/deep-unconfirmed-$slug.txt" 2>/dev/null | cut -c1-120))"; FAIL=1; fi
 }
+# The top bar on a 360dp-wide phone, where the app name, time and the car and style buttons are
+# tightest, for the design check: the name and the time should be the same size and both whole.
+shot_360dp() {   # $1 style slug
+  local W; W=$(adb shell wm size | grep -o '[0-9]*x' | head -1 | tr -d x)
+  [ -n "$W" ] || return 0
+  adb shell wm density $((W * 160 / 360)); sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14e-360dp-$1"
+  adb shell wm density reset; sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top
+}
+# The same in a style with a narrow heading font (Race telemetry's is condensed), with two cars set.
+top_bar_360dp() {   # $1 style
+  local slug; slug=$(echo "$1" | tr ' A-Z' '-a-z')
+  app_front; disconnect_app; close_trip || true
+  if tap_text "Style"; then sleep 1; for i in 1 2 3 4 5 6; do tap_text "$1" && break; adb shell input swipe 540 1800 540 700 300; sleep 1; done; sleep 3; fi
+  adb shell am force-stop $PKG; sleep 2
+  timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
+  shot_360dp "$slug"
+}
 # Your cars (the car switcher), for the design check: debug builds are given two cars without the
 # car sheet (demo_car, and demo_car_add to start a second car first). Then the car button's list,
 # a switch to the other car, and Add a car closed without saving, which must leave both cars as they were.
@@ -718,14 +735,7 @@ car_switcher() {   # $1 style, $2 "add" to also try Add a car
   adb shell am force-stop $PKG; sleep 2
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity > /dev/null 2>&1; sleep 4
   tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14a-car-button-$slug"
-  # And on a 360dp-wide phone, where the app name, time and both buttons are tightest.
-  if [ "${2:-}" = add ]; then
-    local W; W=$(adb shell wm size | grep -o '[0-9]*x' | head -1 | tr -d x)
-    if [ -n "$W" ]; then
-      adb shell wm density $((W * 160 / 360)); sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top; shot "14e-360dp-$slug"
-      adb shell wm density reset; sleep 5; tap_tab Dashboard > /dev/null; sleep 1; scroll_top
-    fi
-  fi
+  if [ "${2:-}" = add ]; then shot_360dp "$slug"; fi
   local ok=0
   if tap_id carSwitchButton; then
     sleep 2; shot "14b-your-cars-$slug"
@@ -754,7 +764,7 @@ car_switcher() {   # $1 style, $2 "add" to also try Add a car
 }
 if adb shell dumpsys package $PKG 2>/dev/null | grep -m1 "pkgFlags=" | grep -q DEBUGGABLE; then
   enhanced_unconfirmed "Pit lane"; enhanced_unconfirmed "Asphalt"
-  car_switcher "Pit lane"; car_switcher "Asphalt" add
+  car_switcher "Pit lane"; top_bar_360dp "Race telemetry"; car_switcher "Asphalt" add
   # Back to no car chosen, as the rest of the tour expects.
   app_front; disconnect_app; close_trip || true
   adb shell am force-stop $PKG; sleep 2

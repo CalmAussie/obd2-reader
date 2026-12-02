@@ -54,7 +54,7 @@
                             android:fontFamily="?attr/obdTitleFont"
                 android:tag="@string/tag_title_font"
                             android:text="@string/app_name"
-                            android:autoSizeMaxTextSize="22sp"
+                            android:autoSizeMaxTextSize="@dimen/top_bar_title"
                             android:autoSizeMinTextSize="14sp"
                             android:autoSizeStepGranularity="1sp"
                             android:autoSizeTextType="uniform"
@@ -62,12 +62,13 @@
                             android:maxLines="1"
                             android:includeFontPadding="false"
                             android:textColor="?attr/obdTextPrimary"
-                            android:textSize="22sp" />
+                            android:textSize="@dimen/top_bar_title" />
 
                         <!-- The time, just left of the car and style buttons, in the same font, size and colour as
                              the app name so the two read as one line. Follows the phone's 12 or 24-hour setting;
-                             AM/PM is drawn smaller, as phone clocks do (MainCarSwitch.kt). The app name shrinks
-                             to 14sp before it's cut short. -->
+                             AM/PM is drawn smaller, as phone clocks do (MainCarSwitch.kt). Both are 17sp on
+                             phones under 400dp wide and 22sp from 400dp (@dimen/top_bar_title); with a large
+                             font size the app name still shrinks, to 14sp, before it's cut short. -->
                         <TextClock
                             android:id="@+id/dashClock"
                             android:layout_width="wrap_content"
@@ -79,7 +80,7 @@
                             android:importantForAccessibility="yes"
                             android:includeFontPadding="false"
                             android:textColor="?attr/obdTextPrimary"
-                            android:textSize="22sp" />
+                            android:textSize="@dimen/top_bar_title" />
 
                         <!-- Your cars: swaps between the user's cars, each with its own settings. The number
                              shows once there are two or more. -->
