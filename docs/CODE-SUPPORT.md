@@ -888,7 +888,7 @@ Manufacturer-specific codes: 26. Each is explained only on the cars listed besid
 | P193D | Second gearbox oil pump system fault | Elantra / Lantra 2022 (2.0 turbo (N))<br>Kona 2022 (2.0 turbo (N))<br>Santa Cruz 2022 (2.5 turbo)<br>Santa Fe 2021–2022 (2.5 turbo)<br>Sonata / i45 2021–2022 (2.5 turbo)<br>Veloster 2020–2022 (2.0 turbo (N)) | Hyundai 22-AT-009H: the maker's own service bulletin, filed with NHTSA |
 | P193E | Second gearbox oil pump performance | Elantra / Lantra 2022 (2.0 turbo (N))<br>Kona 2022 (2.0 turbo (N))<br>Santa Cruz 2022 (2.5 turbo)<br>Santa Fe 2021–2022 (2.5 turbo)<br>Sonata / i45 2021–2022 (2.5 turbo)<br>Veloster 2020–2022 (2.0 turbo (N)) | Hyundai 22-AT-009H: the maker's own service bulletin, filed with NHTSA |
 | P1990 | Oil pump unit high-voltage input wiring open | Sonata / i45 2016–2017 (2.4 hybrid) | Hyundai 20-01-003H: the maker's own service bulletin, filed with NHTSA |
-| P1A77 | Check generator belt | Santa Fe 2021–2023 (1.6 turbo hybrid)<br>Tucson / ix35 2022–2023 (1.6 turbo hybrid) | Hyundai 23-EE-007H, 23-EE-002H: the maker's own service bulletins, filed with NHTSA |
+| P1A77 | Starter-generator belt warning | Santa Fe 2021–2023 (1.6 turbo hybrid)<br>Tucson / ix35 2022–2023 (1.6 turbo hybrid) | Hyundai 23-EE-007H, 23-EE-002H: the maker's own service bulletins, filed with NHTSA |
 | P1A90 | DC/DC converter input voltage sensor fault | Ioniq 5 2022–2024<br>Ioniq 6 2023–2025 | Hyundai 26-EV-004H (warranty extension Z14): the maker's own service bulletin, filed with NHTSA |
 | P1AA7 | Drive battery cell voltage deviation | Kona Electric 2019–2023 | Hyundai 23-01-073H-1 (SC9A4): the maker's own service bulletin, filed with NHTSA |
 | P1AA7 | Drive battery abnormal performance: cell voltage deviation | Ioniq 5 2025 | Hyundai 26-EV-002H: the maker's own service bulletin, filed with NHTSA |
@@ -1538,7 +1538,7 @@ Manufacturer-specific codes: 21. Each is explained only on the cars listed besid
 | P1715 | CVT input speed sensor | Altima 2013–2017 (2.5 I4)<br>Rogue 2014–2016 (2.5 I4)<br>Pulsar / Sentra 2017–2018 (1.6 turbo) | Nissan NTB16-110i, NTB18-077C: the maker's own service bulletins, filed with NHTSA |
 | P17F0 | CVT judder (transmission inspection) | Altima 2013–2016 (2.5 I4)<br>Altima 2013–2017 (3.5 V6)<br>Pathfinder 2013–2017 (3.5 V6)<br>Kicks 2018–2022 (1.6 I4)<br>Maxima 2016–2017 (3.5 V6)<br>Murano 2015–2017 (3.5 V6)<br>Rogue 2014–2016 (2.5 I4)<br>Pulsar / Sentra 2013–2017 | Nissan NTB15-084b, NTB17-039h, NTB18-058b, NTB22-021A: the maker's own service bulletins, filed with NHTSA |
 | P17F1 | CVT judder (control unit inspection) | Altima 2013–2016 (2.5 I4)<br>Altima 2013–2017 (3.5 V6)<br>Pathfinder 2013–2017 (3.5 V6)<br>Maxima 2016–2017 (3.5 V6)<br>Murano 2015–2017 (3.5 V6)<br>Rogue 2014–2016 (2.5 I4) | Nissan NTB15-084b, NTB17-039h: the maker's own service bulletins, filed with NHTSA |
-| P17F2 | CVT judder (T/C inspection) | Kicks 2018–2022 (1.6 I4) | Nissan NTB22-021A: the maker's own service bulletin, filed with NHTSA |
+| P17F2 | CVT judder | Kicks 2018–2022 (1.6 I4) | Nissan NTB22-021A: the maker's own service bulletin, filed with NHTSA |
 | P17F4 | Auxiliary gearbox clutch judder | Kicks 2018–2022 (1.6 I4) | Nissan NTB23-048: the maker's own service bulletin, filed with NHTSA |
 | P1C55 | NOx sensor 1/1 intermittent | Titan 2016 (5.0 V8 diesel) | Nissan PC465: the maker's own service bulletin, filed with NHTSA |
 | P1C56 | NOx sensor 1/2 intermittent | Titan 2016 (5.0 V8 diesel) | Nissan PC465: the maker's own service bulletin, filed with NHTSA |

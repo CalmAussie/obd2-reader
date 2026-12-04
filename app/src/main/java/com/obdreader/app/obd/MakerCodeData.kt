@@ -298,7 +298,7 @@ internal object MakerCodeData {
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10235557-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2023/MC-10233539-0001.pdf
         e("P1441", "Hyundai", listOf(f(2021, 2023, "Santa Fe", "1.6 turbo hybrid"), f(2022, 2023, "Tucson", "1.6 turbo hybrid")),
             "Fuel vapour flow while purge is off",
-            "Hyundai's definition: the fuel vapour (EVAP) system sensed flow at a time when the purge valve should be shut and nothing should flow. Hyundai's bulletin for these hybrids says the code was often set by mistake at a steady speed with a light load, and fixed it with an engine computer software update.",
+            "Hyundai's definition: the fuel vapour (EVAP) system sensed flow when the purge valve should be shut. Hyundai says the code was often set by mistake at a steady speed with a light load.",
             L,
             listOf("Engine computer software, which Hyundai updated because the code could be set by mistake", "A purge control valve that leaks or sticks open", "A loose, split or disconnected vapour hose"),
             listOf("Check-engine light on", "Usually no change in how the car drives"),
@@ -306,8 +306,8 @@ internal object MakerCodeData {
             "Hyundai 23-EE-007H, 23-EE-002H: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10235557-0001.pdf; https://static.nhtsa.gov/odi/tsbs/2023/MC-10233539-0001.pdf
         e("P1A77", "Hyundai", listOf(f(2021, 2023, "Santa Fe", "1.6 turbo hybrid"), f(2022, 2023, "Tucson", "1.6 turbo hybrid")),
-            "Check generator belt",
-            "Hyundai's definition: check the belt that drives the hybrid starter-generator, the unit that restarts the engine and helps charge the hybrid battery. Hyundai's bulletin for these hybrids says the code was often set by mistake when the engine stopped, and fixed it with an engine computer software update.",
+            "Starter-generator belt warning",
+            "Hyundai's definition: \"check generator belt\", a warning about the belt that drives the hybrid starter-generator, which restarts the engine and helps charge the hybrid battery. Hyundai says the code was often set by mistake when the engine stopped.",
             M,
             listOf("Engine computer software, which Hyundai updated because the code could be set by mistake", "A worn, stretched or glazed belt", "A weak belt tensioner, or oil or coolant on the belt"),
             listOf("Check-engine light or a hybrid system warning", "Often nothing else, since Hyundai says the code can be set by mistake", "A squeal from the engine bay if the belt really is slipping"),
@@ -2259,7 +2259,7 @@ internal object MakerCodeData {
             "Nissan NTB16-110i, NTB18-077C: the maker's own service bulletins, filed with NHTSA")
         // https://static.nhtsa.gov/odi/tsbs/2023/MC-10232664-0001.pdf
         e("P17F2", "Nissan", listOf(f(2018, 2022, "Kicks", "1.6 I4")),
-            "CVT judder (T/C inspection)",
+            "CVT judder",
             "Nissan's definition: the gearbox computer has detected judder (a shudder) in the CVT automatic. Nissan labels this one T/C inspection without spelling it out; its bulletin for these cars replaces the CVT when this code is stored.",
             M,
             listOf("Wear or damage inside the CVT", "Old or wrong CVT fluid"),

@@ -250,7 +250,7 @@ class MakerCodesTest {
         assertTrue(DtcLibrary.lookup("P1441", "Hyundai", 2022, "Tucson / ix35", "1.6 turbo hybrid").known)
         assertFalse(DtcLibrary.lookup("P1441", "Hyundai", 2021, "Tucson / ix35", "1.6 turbo hybrid").known)
         assertFalse(DtcLibrary.lookup("P1441", "Hyundai", 2024, "Santa Fe", "1.6 turbo hybrid").known)
-        assertEquals("Check generator belt", DtcLibrary.lookup("P1A77", "Hyundai", 2023, "Tucson / ix35", "1.6 turbo hybrid").title)
+        assertEquals("Starter-generator belt warning", DtcLibrary.lookup("P1A77", "Hyundai", 2023, "Tucson / ix35", "1.6 turbo hybrid").title)
         assertEquals("Purge valve downstream hose off", DtcLibrary.lookup("P1441", "Kia", 2022, "Sorento", "1.6 turbo hybrid").title)
         // P1C2D: Kia TRA111 Rev 2 and Hyundai 25-AT-001H add 2023; Kia PI2103Y/Z the 2011-2013 Sportage 2.4.
         assertTrue(DtcLibrary.lookup("P1C2D", "Kia", 2023, "K5", "2.5 turbo").known)
@@ -414,7 +414,7 @@ class MakerCodesTest {
         assertFalse(DtcLibrary.lookup("P1715", "Nissan", 2017, "Rogue", "2.5 I4").known)
         // Nissan NTB22-021A: the Kicks gets P17F0 and P17F2.
         assertTrue(DtcLibrary.title("P17F0", "Nissan", 2020, "Kicks", "1.6 I4").startsWith("CVT judder"))
-        assertEquals("CVT judder (T/C inspection)", DtcLibrary.title("P17F2", "Nissan", 2020, "Kicks", "1.6 I4"))
+        assertEquals("CVT judder", DtcLibrary.title("P17F2", "Nissan", 2020, "Kicks", "1.6 I4"))
         assertFalse(DtcLibrary.lookup("P17F2", "Nissan", 2023, "Kicks", "1.6 I4").known)
         // P1545: Volkswagen 2018652 and Audi 2018260, petrol engines only.
         assertTrue(DtcLibrary.lookup("P1545", "Volkswagen", 2007, "Jetta", "2.0 turbo").known)
