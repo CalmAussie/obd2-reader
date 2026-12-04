@@ -80,9 +80,9 @@ data class TripSummary(
         /** A car id as the list of cars makes them (letters and digits), else nothing. */
         fun cleanCarId(id: String?): String? = id?.takeIf { Regex("[a-z0-9]{1,40}").matches(it) }
 
-        /** A car's name as a drive keeps it: one line, no control characters, at most 80 characters. */
+        /** A car's name as a drive keeps it: one line, no control or direction-changing characters, at most 80 characters. */
         fun cleanCar(name: String?): String? =
-            name?.filter { !it.isISOControl() }?.replace(Regex("\\s+"), " ")?.trim()?.take(80)?.trim()?.ifEmpty { null }
+            name?.filter { !it.isISOControl() && Character.getType(it) != Character.FORMAT.toInt() }?.replace(Regex("\\s+"), " ")?.trim()?.take(80)?.trim()?.ifEmpty { null }
 
         /** A saved drive's g-force, when it has one; numbers outside what a car can do are left out. */
         private fun motion(m: Map<String, String>): Motion? {
