@@ -2,6 +2,11 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
+## 2.5.27 (4 December 2026)
+- **Two Hyundai hybrid codes brought up to date.** Hyundai replaced the bulletin the app used for P1441 and P1A77 on the 2021–2023 Santa Fe Hybrid and Plug-in Hybrid, and its newer bulletin names them differently: fuel vapour flow while purge is off, and check generator belt. Hyundai says both were often set by mistake and fixed them with a software update, and the app now says so. The 2022–2023 Tucson Hybrid and Plug-in Hybrid get the same two codes.
+- **More maker codes for Nissan and Audi.** A CVT input speed sensor code on the 2013–2017 Altima, 2014–2016 Rogue and 2017–2018 Pulsar (Sentra) 1.6 turbo, a CVT judder code on the 2018–2022 Kicks, and a throttle control code on 2005–2009 Audi A3, A4, A6, TT and Q7 petrol engines.
+- **Codes that cover more cars.** Each from the maker's own newer bulletin: P1C2D on the 2023 Kia Sorento and K5 and the 2023 Hyundai Santa Fe 2.5 turbo, P1467 on the 2020 Silverado and Sierra 1500 2.7 turbo, P1326 on the 2011 and 2013 Kia Sportage 2.4, the CVT judder code P17F0 on the Nissan Kicks, and P1545 on the 2006–2009 Volkswagen Jetta, Golf GTI, Passat and Eos 2.0 turbo.
+
 ## 2.5.25 (1 December 2026)
 - **Switch between your cars.** A new car button at the top of the home screen, next to the style button, lists your cars. Tap one to switch to it, and the app takes that car's own settings: the car itself, where it was sold, its protocol, its VIN if you typed one in, the adapter you use with it, and its Dashboard tiles, graphs, custom readings and Android Auto readings. Units and styles stay the same for all your cars. **Add a car** opens the car sheet for the new one; **Edit cars** gives a car a nickname or removes it. Code history was already kept for each car. Suggested by a user with five cars.
 - **Backups keep all your cars.** A backup now holds each car's settings too, with each car's VIN only if you choose to include it. A Bluetooth adapter stays on the phone it was paired with, as before.
