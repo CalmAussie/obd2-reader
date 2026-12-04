@@ -16,6 +16,27 @@ class TripSummaryTest {
         assertEquals(trip, TripSummary.decode(trip.encode()))
     }
 
+    @Test fun keepsItsCar() {
+        val withCar = trip.copy(carId = "c1x2", car = "2018 Subaru Forester 2.5i; turbo=no")
+        val back = TripSummary.decode(withCar.encode())!!
+        assertEquals(withCar, back)
+        assertEquals("c1x2", back.carId)
+    }
+
+    @Test fun olderDrivesHaveNoCar() {
+        val back = TripSummary.decode(trip.encode())!!
+        assertNull(back.car); assertNull(back.carId)
+    }
+
+    @Test fun oddCarValuesAreLeftOut() {
+        val text = trip.encode() + ";carid=../x;car=%E0%A4"
+        val back = TripSummary.decode(text)!!
+        assertNull(back.carId)
+        assertEquals("Mazda", TripSummary.decode(trip.encode() + ";car=%0AMazda%09")!!.car)
+        assertEquals(80, TripSummary.cleanCar("x".repeat(200))!!.length)
+        assertEquals("Mazda Tribute", TripSummary.cleanCar("\u202EMazda Tribute\u200B"))
+    }
+
     @Test fun badTextLoadsAsNothing() {
         assertNull(TripSummary.decode("start=1;end=oops"))
         assertNull(TripSummary.decode(null))

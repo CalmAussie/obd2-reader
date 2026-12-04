@@ -2707,7 +2707,7 @@ function showTripSummary(t, justEnded) {
     t.avg != null && ["Average speed", uSpeedText(t.avg)], ["Idling", tripDur(t.idle)], t.best != null && ["Best 0–100 km/h", `${t.best.toFixed(1)} s`]].filter(Boolean);
   const sc3 = ["EFFICIENCY", "EVERYDAY", "RACING"].map(k => { const v = t.scores[k]; return `<div><b class="xb" style="color:${v == null ? "var(--fg-2)" : scoreCol(v)}">${v ?? "—"}</b><span>${SCORE_STYLES[k].label}</span></div>`; }).join("");
   const s = overlay(`<div class="handle"></div><h2>${justEnded ? "Your drive" : "Your last drive"}</h2>
-    <p>${day}, ${tm(t.start)} to ${tm(t.end)}${myCar ? " · " + carLabel(myCar) : ""}</p>
+    <p>${day}, ${tm(t.start)} to ${tm(t.end)}${(c => c ? " · " + escH(c) : "")(driveCarTitle(t) || (t.car == null && myCars.length <= 1 && myCar ? carLabel(myCar) : null))}</p>
     <div class="trip-tiles">${tiles.map(([l, v]) => `<div><span>${l}</span><b class="xb">${v}</b></div>`).join("")}</div>
     <div class="trip-h">Driving score</div><div class="trip-scores">${sc3}</div>
     ${Object.values(t.scores).every(v => v == null) ? `<p class="trip-note">Drive for at least half a minute to get a score.</p>` : ""}
@@ -2721,15 +2721,31 @@ $("lastTripBtn").onclick = () => lastTrip && showTripSummary(lastTrip, false);
 /* Drive history (mirrors MainActivity.showHistory and obd/TripHistory.kt). */
 const tripHistory = [];
 $("lastTripBtn").insertAdjacentHTML("afterend", `<button class="link-btn" id="historyBtn" hidden style="display:block;margin-top:2px;text-align:left">Drive history</button>`);
-$("historyBtn").onclick = () => {
+const escH = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+/* Which car a drive was in (mirrors obd/DriveCars.kt): its entry on the list, else the name it kept. */
+const driveKey = t => { const e = t.carEntry && myCars.includes(t.carEntry) ? t.carEntry : t.car && myCars.find(c => c.car && carLabel(c.car) === t.car);
+  return e ? e : t.car ? "car:" + t.car : null; };
+const driveCarTitle = t => { const k = driveKey(t); return k == null ? null : typeof k === "string" ? t.car : carTitle(k); };
+function showHistory(picked) {
   const driveScore = t => { const k = ["EVERYDAY", "EFFICIENCY"].map(x => t.scores[x]).filter(v => v != null); return k.length ? Math.round(k.reduce((a, b) => a + b, 0) / k.length) : null; };
-  const trend = tripHistory.slice(0, 20).reverse().map(driveScore).filter(v => v != null);
-  const km = tripHistory.reduce((a, t) => a + t.km, 0), secs = tripHistory.reduce((a, t) => a + t.drive, 0);
-  const rows = tripHistory.map((t, i) => { const d = new Date(t.start), sc = driveScore(t);
-    return `<button class="hist-row" data-i="${i}" style="display:flex;width:100%;align-items:center;text-align:left;background:var(--panel);border:0;border-radius:12px;padding:12px 16px;margin:0 0 8px;color:inherit"><span style="flex:1"><b style="font-weight:500">${d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}, ${d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</b><br><span style="color:var(--fg-2);font-size:13px">${tripKm(t.km)} · ${tripDur(t.drive)}${t.top != null ? " · top " + uSpeedText(t.top) : ""}</span></span><b class="xb" style="font-size:24px;color:var(--accent)">${sc ?? "–"}</b></button>`; }).join("");
-  const s = overlay(`<div class="handle"></div><h2>Drive history</h2><p>${tripHistory.length} ${tripHistory.length === 1 ? "drive" : "drives"} · ${tripKm(km)} · ${tripDur(secs)} driving</p>
+  const keys = []; tripHistory.forEach(t => { const k = driveKey(t); if (k != null && !keys.includes(k)) keys.push(k); });
+  const shorts = keys.map(k => typeof k !== "string" && k.nickname ? k.nickname : (typeof k === "string" ? k.slice(4) : carLabel(k.car)).replace(/^(19|20)\d\d /, ""));
+  const chipOf = (k, i) => shorts.filter(x => x === shorts[i]).length > 1 ? (typeof k === "string" ? k.slice(4) : carTitle(k)) : shorts[i];
+  const row = keys.length >= 2;
+  if (picked === undefined) { const cur = myCars.find(c => c.active); picked = row && cur && keys.includes(cur) ? keys.indexOf(cur) : -1; }
+  if (!row) picked = -1;
+  const list = picked < 0 ? tripHistory : tripHistory.filter(t => driveKey(t) === keys[picked]);
+  const trend = list.slice(0, 20).reverse().map(driveScore).filter(v => v != null);
+  const km = list.reduce((a, t) => a + t.km, 0), secs = list.reduce((a, t) => a + t.drive, 0);
+  const rows = list.map(t => { const d = new Date(t.start), sc = driveScore(t), i = tripHistory.indexOf(t);
+    const carLine = row && picked < 0 ? `<br><span style="color:var(--fg-2);font-size:13px">${escH(driveCarTitle(t) || "Before cars were saved")}</span>` : "";
+    return `<button class="hist-row" data-i="${i}" style="display:flex;width:100%;align-items:center;text-align:left;background:var(--panel);border:0;border-radius:12px;padding:12px 16px;margin:0 0 8px;color:inherit"><span style="flex:1;min-width:0"><b style="font-weight:500">${d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}, ${d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</b><br><span style="color:var(--fg-2);font-size:13px">${tripKm(t.km)} · ${tripDur(t.drive)}${t.top != null ? " · top " + uSpeedText(t.top) : ""}</span>${carLine}</span><b class="xb" style="font-size:24px;color:var(--accent)">${sc ?? "–"}</b></button>`; }).join("");
+  const chips = row ? `<div role="group" aria-label="Show drives for" style="display:flex;gap:8px;overflow-x:auto;margin:10px -20px 10px;padding:0 20px">${[["All cars", -1], ...keys.map((k, i) => [chipOf(k, i), i])].map(([l, i]) =>
+    `<button class="car-chip" data-k="${i}" aria-pressed="${i === picked}" style="flex:none;height:34px;padding:0 14px;border-radius:17px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;${i === picked ? "background:var(--accent);color:var(--on-accent,#120500);border:1px solid var(--accent)" : "background:none;color:var(--fg);border:1px solid var(--line)"}">${escH(l)}</button>`).join("")}</div>` : "";
+  const s = overlay(`<div class="handle"></div><h2>Drive history</h2>${chips}<p>${list.length} ${list.length === 1 ? "drive" : "drives"} · ${tripKm(km)} · ${tripDur(secs)} driving</p>
     ${trend.length >= 2 ? `<p class="msg">Drive score, last ${trend.length} drives</p><canvas id="trendCv" width="640" height="190" style="width:100%;height:96px"></canvas>` : ""}
     ${rows}<p class="msg">Tap a drive for its summary and to share its card. Tap and hold to delete it from the history.</p>`, { sheet: true });
+  s.querySelectorAll(".car-chip").forEach(b => b.onclick = () => { if (+b.dataset.k !== picked) { closeOverlay(); setTimeout(() => showHistory(+b.dataset.k), 0); } });
   s.querySelectorAll(".hist-row").forEach(b => b.onclick = () => { closeOverlay(); setTimeout(() => showTripSummary(tripHistory[+b.dataset.i], false), 60); });
   const cv = document.getElementById("trendCv");
   if (cv) { const g = cv.getContext("2d"), W = cv.width - 56, H = cv.height - 20, col = getComputedStyle($("phone")).getPropertyValue("--accent").trim() || "#ff5a1f";
@@ -2738,14 +2754,15 @@ $("historyBtn").onclick = () => {
     g.strokeStyle = col; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath(); trend.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke();
     g.fillStyle = col; trend.forEach((v, i) => { g.beginPath(); g.arc(X(i), Y(v), i === trend.length - 1 ? 10 : 5, 0, 7); g.fill(); });
     g.font = "600 22px Archivo"; g.fillText(trend[trend.length - 1], 16 + W, Y(trend[trend.length - 1]) + 8); }
-};
+}
+$("historyBtn").onclick = () => showHistory();
 {
   const base = disconnect;
   disconnect = function () {
     const wasOn = state === "connected" || state === "waiting";
     const t = wasOn ? tripNow() : null;
     base.apply(this, arguments);
-    if (t && (t.drive >= 30 || t.km >= 0.2)) { lastTrip = t; tripHistory.unshift(t); $("lastTripBtn").hidden = false; $("historyBtn").hidden = false; setTimeout(() => showTripSummary(t, true), 50); }
+    if (t && (t.drive >= 30 || t.km >= 0.2)) { t.car = myCar ? carLabel(myCar) : null; t.carEntry = myCar ? myCars.find(c => c.active) : null; lastTrip = t; tripHistory.unshift(t); $("lastTripBtn").hidden = false; $("historyBtn").hidden = false; setTimeout(() => showTripSummary(t, true), 50); }
   };
 }
 

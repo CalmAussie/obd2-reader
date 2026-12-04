@@ -84,7 +84,7 @@ internal fun MainActivity.showDriveCard(trip: TripSummary, route: com.obdreader.
     fun show(f: DriveCardRenderer.Format) {
         format = f
         image.setImageDrawable(null); preview?.recycle()
-        preview = DriveCardRenderer(this).render(trip, card, savedCar()?.label, f, route, roast, hideRoast = true)
+        preview = DriveCardRenderer(this).render(trip, card, cardCar(trip), f, route, roast, hideRoast = true)
         image.setImageBitmap(preview)
         use.text = f.label.substringAfter(") ").replaceFirstChar { it.uppercase() }
     }
@@ -115,10 +115,13 @@ internal fun MainActivity.showDriveCard(trip: TripSummary, route: com.obdreader.
         .setOnDismissListener { image.setImageDrawable(null); preview?.recycle(); preview = null }
         .show()
 }
+/** The car a drive's share card names: the one it was driven in (see [com.obdreader.app.obd.DriveCars.forCard]). */
+internal fun MainActivity.cardCar(trip: TripSummary): String? =
+    com.obdreader.app.obd.DriveCars.forCard(trip, com.obdreader.app.obd.CarProfiles.load(prefs.all), savedCar()?.label)
 /** Race telemetry shares the Racing score; every other layout the average of Everyday and Efficiency. */
 internal fun MainActivity.shareScore(trip: TripSummary) = com.obdreader.app.obd.ShareScore.of(trip.scores, dashLayout() == com.obdreader.app.ui.DashLayout.TELEMETRY)
 internal fun MainActivity.sendDriveCard(trip: TripSummary, card: com.obdreader.app.obd.ShareScore, format: DriveCardRenderer.Format, route: com.obdreader.app.obd.Route?, roast: String) {
-    val bmp = DriveCardRenderer(this).render(trip, card, savedCar()?.label, format, route, roast)
+    val bmp = DriveCardRenderer(this).render(trip, card, cardCar(trip), format, route, roast)
     val name = "OBD2Reader_drive_" + java.text.SimpleDateFormat("yyyy-MM-dd_HHmmss", Locale.US).format(java.util.Date(trip.startedAt)) + "_${format.name.lowercase(Locale.US)}.png"
     val file = Exports.exportFile(this, name)
     file.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
