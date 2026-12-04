@@ -2,6 +2,10 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
+## 2.5.26 (4 December 2026)
+- **Drive history by car.** Each drive now remembers which car it was in. Once your drives cover two or more cars, Drive history has a row of your cars at the top: tap one to see just that car's drives, distance, driving time and score trend, or **All cars** to see them together, each named under its date. It opens on the car you have chosen.
+- **A drive's summary and picture name the right car.** They used to name whichever car was chosen when you opened them, so an older drive in another car showed the wrong one. They now name the car it was driven in. Drives from before this update didn't save a car, so with more than one car they show none.
+
 ## 2.5.25 (1 December 2026)
 - **Switch between your cars.** A new car button at the top of the home screen, next to the style button, lists your cars. Tap one to switch to it, and the app takes that car's own settings: the car itself, where it was sold, its protocol, its VIN if you typed one in, the adapter you use with it, and its Dashboard tiles, graphs, custom readings and Android Auto readings. Units and styles stay the same for all your cars. **Add a car** opens the car sheet for the new one; **Edit cars** gives a car a nickname or removes it. Code history was already kept for each car. Suggested by a user with five cars.
 - **Backups keep all your cars.** A backup now holds each car's settings too, with each car's VIN only if you choose to include it. A Bluetooth adapter stays on the phone it was paired with, as before.

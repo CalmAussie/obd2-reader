@@ -21,6 +21,10 @@ data class TripSummary(
     val scores: Map<DrivingScore.Style, Int?>,
     /** G-force from the phone's motion sensor, or null when there was none (no sensor, or the mount was still being learned). */
     val motion: Motion? = null,
+    /** The car it was driven in: its id in the list of cars ([CarProfiles]), when it had one. */
+    val carId: String? = null,
+    /** The car it was driven in, as it was named then ("2018 Subaru Forester"). Null for drives saved before 2.5.26. */
+    val car: String? = null,
 ) {
     /**
      * The drive's hardest moments in g, and how many times it braked, pulled away or cornered harshly
@@ -59,13 +63,26 @@ data class TripSummary(
             add(String.format(Locale.US, "gside=%.3f", m.peakSide))
             add("hbrake=${m.harshBrakes}"); add("haccel=${m.harshAccels}"); add("hcorner=${m.harshCorners}")
         }
+        carId?.let { add("carid=$it") }
+        car?.let { add("car=" + java.net.URLEncoder.encode(it, "UTF-8")) }
     }.joinToString(";")
 
     companion object {
-        fun from(result: DrivingScore.Result, all: Map<DrivingScore.Style, DrivingScore.Result>, startedAt: Long, endedAt: Long, motion: Motion? = null) = TripSummary(
+        fun from(
+            result: DrivingScore.Result, all: Map<DrivingScore.Style, DrivingScore.Result>, startedAt: Long, endedAt: Long,
+            motion: Motion? = null, carId: String? = null, car: String? = null,
+        ) = TripSummary(
             startedAt, endedAt, result.distanceKm, result.drivingSeconds, result.connectedSeconds, result.idleSeconds,
             result.topSpeed, result.averageSpeed, result.best0to100, all.mapValues { it.value.score }, motion,
+            cleanCarId(carId), cleanCar(car),
         )
+
+        /** A car id as the list of cars makes them (letters and digits), else nothing. */
+        fun cleanCarId(id: String?): String? = id?.takeIf { Regex("[a-z0-9]{1,40}").matches(it) }
+
+        /** A car's name as a drive keeps it: one line, no control characters, at most 80 characters. */
+        fun cleanCar(name: String?): String? =
+            name?.filter { !it.isISOControl() }?.replace(Regex("\\s+"), " ")?.trim()?.take(80)?.trim()?.ifEmpty { null }
 
         /** A saved drive's g-force, when it has one; numbers outside what a car can do are left out. */
         private fun motion(m: Map<String, String>): Motion? {
@@ -85,6 +102,8 @@ data class TripSummary(
                     m["top"]?.toDouble(), m["avg"]?.toDouble(), m["best"]?.toDouble(),
                     DrivingScore.Style.values().associateWith { m["score_${it.name}"]?.toIntOrNull() },
                     motion(m),
+                    cleanCarId(m["carid"]),
+                    cleanCar(m["car"]?.let { c -> try { java.net.URLDecoder.decode(c, "UTF-8") } catch (e: IllegalArgumentException) { null } }),
                 )
             } catch (e: Exception) {
                 null
