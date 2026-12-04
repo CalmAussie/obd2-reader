@@ -3,7 +3,7 @@
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
 ## 2.5.26 (4 December 2026)
-- **Drive history by car.** Each drive now remembers which car it was in. Once your drives cover two or more cars, Drive history has a row of your cars at the top: tap one to see just that car's drives, distance, driving time and score trend, or **All cars** to see them together, each named under its date. It opens on the car you have chosen.
+- **Drive history by car.** Each drive now remembers which car it was in. Once your drives cover two or more cars, Drive history has a row of your cars at the top: tap one to see just that car's drives, distance, driving time and score trend, or **All cars** to see them together, each with its car's name underneath. It opens on the car you have chosen.
 - **A drive's summary and picture name the right car.** They used to name whichever car was chosen when you opened them, so an older drive in another car showed the wrong one. They now name the car it was driven in. Drives from before this update didn't save a car, so with more than one car they show none.
 
 ## 2.5.25 (1 December 2026)

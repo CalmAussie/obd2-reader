@@ -793,6 +793,16 @@ drives_by_car() {   # $1 style
       grep -q 'text="4 drives · ' "$OUT/ui-drives-all-$slug.xml" && grep -q 'text="2006 Mazda Tribute"' "$OUT/ui-drives-all-$slug.xml" && ok=1
     fi
   fi
+  # A car with fewer drives: the sheet keeps its height, so the row of cars stays where it was.
+  if [ $ok = 1 ] && tap_text "Mazda Tribute"; then
+    sleep 2; shot "14h-drives-fewer-$slug"
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/ui-drives-fewer-$slug.xml" 2>/dev/null
+    local before after
+    before=$(grep -o 'text="All cars"[^>]*bounds="[^"]*"' "$OUT/ui-drives-all-$slug.xml" | grep -o 'bounds="[^"]*"')
+    after=$(grep -o 'text="All cars"[^>]*bounds="[^"]*"' "$OUT/ui-drives-fewer-$slug.xml" | grep -o 'bounds="[^"]*"')
+    if grep -q 'text="1 drive · ' "$OUT/ui-drives-fewer-$slug.xml" && [ -n "$before" ] && [ "$before" = "$after" ]; then :
+    else ok=0; echo "  (drive history by car: row of cars moved from $before to $after, or the car's drive wasn't listed)" >> "$OUT/result.txt"; fi
+  fi
   adb shell input keyevent KEYCODE_BACK; sleep 1
   adb shell am force-stop $PKG; sleep 2
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity --ez demo_drives_clear true > /dev/null 2>&1; sleep 4

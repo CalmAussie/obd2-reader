@@ -199,6 +199,8 @@ internal fun MainActivity.showHistory() {
     // Everything under the row of cars, built again for the car picked.
     val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     fun fill(key: String?) {
+        // The sheet never gets shorter when another car is picked, so the row of cars stays under the finger.
+        list.minimumHeight = maxOf(list.minimumHeight, list.height)
         list.removeAllViews()
         historyList(list, sheet, DriveCars.filter(trips, key, garage), garage, carLine = showRow && key == null)
     }
@@ -232,6 +234,15 @@ internal fun MainActivity.showHistory() {
         })
     }
     body.addView(list)
+    if (showRow) {
+        // All cars is the longest list, so the sheet takes its height from the start and keeps it
+        // whichever car is picked: the row of cars never moves under the finger.
+        val probe = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        historyList(probe, sheet, trips, garage, carLine = true)
+        val width = minOf(resources.displayMetrics.widthPixels, dp(640f).toInt()) - 2 * pad
+        probe.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        list.minimumHeight = minOf(probe.measuredHeight, resources.displayMetrics.heightPixels)
+    }
     fill(picked)
     body.addView(TextView(this).apply {
         setText(R.string.history_hint)
@@ -239,6 +250,7 @@ internal fun MainActivity.showHistory() {
         setPadding(0, dp(8f).toInt(), 0, 0)
     })
     sheet.setContentView(androidx.core.widget.NestedScrollView(this).apply { addView(body) })
+    if (showRow) { sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED; sheet.behavior.skipCollapsed = true }
     sheet.show()
 }
 /** Drive history's totals, trend and drives for [trips]; [carLine] names each drive's car under it. */
