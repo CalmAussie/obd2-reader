@@ -770,9 +770,11 @@ drives_by_car() {   # $1 style
   app_front; disconnect_app; close_trip || true
   adb shell am force-stop $PKG; sleep 2
   timeout 60 adb shell am start -W -n $PKG/.HomeActivity --ez demo_drives true > /dev/null 2>&1; sleep 4
-  tap_tab Dashboard > /dev/null; sleep 1; scroll_top
+  app_front; tap_tab Dashboard > /dev/null; sleep 1; scroll_top
   local ok=0 XY try i
-  for try in 1 2; do
+  for try in 1 2 3; do
+    # A slow phone can leave the home screen in front after the restart: bring the app back first.
+    app_front; tap_tab Dashboard > /dev/null; sleep 1
     XY=$(view_center_bottom historyButton pageDashboard)
     [ -n "$XY" ] || { scroll_top; continue; }
     adb shell input tap $XY; sleep 2
@@ -781,9 +783,12 @@ drives_by_car() {   # $1 style
       grep -q 'text="All cars"' "$OUT/ui-drives-car-$slug.xml" && grep -q 'text="Mazda Tribute"' "$OUT/ui-drives-car-$slug.xml" \
         && grep -q 'text="2 drives · ' "$OUT/ui-drives-car-$slug.xml" && { ok=1; break; }; sleep 2
     done
-    shot "14f-drives-one-car-$slug"
-    [ $ok = 1 ] && break
-    adb shell input keyevent KEYCODE_BACK; sleep 1; scroll_top
+    if [ $ok = 1 ]; then shot "14f-drives-one-car-$slug"; break; fi
+    shot "14f-drives-try$try-$slug"
+    echo "  (drive history by car, try $try: $(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -s ' '))" >> "$OUT/result.txt"
+    # Close the sheet only if it opened; a Back with no sheet would leave the app.
+    grep -q 'text="Drive history"' "$OUT/ui-drives-car-$slug.xml" 2>/dev/null && { adb shell input keyevent KEYCODE_BACK; sleep 1; }
+    scroll_top
   done
   if [ $ok = 1 ]; then
     ok=0
