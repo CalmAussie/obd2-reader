@@ -513,7 +513,7 @@ open class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) Exports.cleanUp(this) // shared reports and logs are temporary copies
         com.obdreader.app.session.CrashCatcher.install(this)
         // The app closed unexpectedly last time: offer the report (after the clean-up above, which would delete its copy).
-        if (savedInstanceState == null) { demoCarIfAsked(intent); crashReportDemoIfAsked(intent); offerCrashReport() }
+        if (savedInstanceState == null) { demoCarIfAsked(intent); demoDrivesIfAsked(intent); crashReportDemoIfAsked(intent); offerCrashReport() }
 
         bottomNav.setOnItemSelectedListener { item ->
             showPage(item.itemId)

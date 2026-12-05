@@ -368,12 +368,15 @@ object DriveScorer {
         if (tripEnded) return
         tripEnded = true
         val all = com.obdreader.app.obd.DrivingScore.Style.values().associateWith { score.result(it) }
-        val trip = com.obdreader.app.obd.TripSummary.from(all.values.first(), all, tripStart, maxOf(endedAt, tripStart), PhoneMotion.drive())
+        // The car it was driven in (switching cars needs the app disconnected, so it's the same car all drive).
+        val prefs = appContext?.let { AppPrefs.of(it) }
+        val car = prefs?.let { AppPrefs.savedCar(it)?.label }
+        val carId = if (prefs != null && car != null) CarGarage.load(prefs).active else null
+        val trip = com.obdreader.app.obd.TripSummary.from(all.values.first(), all, tripStart, maxOf(endedAt, tripStart), PhoneMotion.drive(), carId, car)
         if (!trip.isDrive) return
-        appContext?.let {
-            val prefs = AppPrefs.of(it)
-            prefs.edit().putString(PREF_LAST_TRIP, trip.encode())
-                .putString(PREF_TRIP_HISTORY, com.obdreader.app.obd.TripHistory.add(prefs.getString(PREF_TRIP_HISTORY, null), trip)).apply()
+        prefs?.let { p ->
+            p.edit().putString(PREF_LAST_TRIP, trip.encode())
+                .putString(PREF_TRIP_HISTORY, com.obdreader.app.obd.TripHistory.add(p.getString(PREF_TRIP_HISTORY, null), trip)).apply()
         }
         _lastTrip.value = trip
     }
