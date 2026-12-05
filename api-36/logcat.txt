@@ -1,0 +1,231 @@
+--------- beginning of main
+12-05 19:33:23.518  1289 14208 D OverviewCommandHelper: command added: CommandInfo(type=TOGGLE, status=IDLE, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.519  1289 14208 D OverviewCommandHelper: execute: CommandInfo(type=TOGGLE, status=IDLE, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true) - queue size: 1
+--------- beginning of system
+12-05 19:33:23.520   639   665 D AutofillManagerService: Close system dialogs
+12-05 19:33:23.520  1289  1289 D OverviewCommandHelper: executing command: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.521  1289  1289 D OverviewCommandHelper: executeCommand: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true) - visibleRecentsView: null
+12-05 19:33:23.521  1289  1289 D OverviewCommandHelper: Querying TaskbarManager for TaskbarUIController for display: 0
+12-05 19:33:23.521   639   912 V WifiDialogManager: Received action: android.intent.action.CLOSE_SYSTEM_DIALOGS
+12-05 19:33:23.521   639   912 V WifiDialogManager: ACTION_CLOSE_SYSTEM_DIALOGS received, cancelling all legacy dialogs.
+12-05 19:33:23.522  1289  1289 D OverviewCommandHelper: TaskbarUIController for display 0 was found
+12-05 19:33:23.522  1289  1289 D TFOManager: playPanelCloseAnimation() duration=150 traceTag=LauncherOverlay-hide isHomeButtonTap=true
+12-05 19:33:23.522  1289  1289 D TFOManager: Skipped creating panel close animation because -1 is invisible.
+12-05 19:33:23.522  1289  1289 D StateManager: goToState - fromState: Normal, toState: Overview, partial trace:
+12-05 19:33:23.522  1289  1289 D StateManager: 	at com.android.quickstep.LauncherActivityInterface.switchToRecentsIfVisible(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:39)
+12-05 19:33:23.522  1289  1289 D StateManager: 	at com.android.quickstep.OverviewCommandHelper.executeWhenRecentsIsNotVisible(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:292)
+12-05 19:33:23.522  1289  1289 D StateManager: 	at com.android.quickstep.OverviewCommandHelper.executeCommand(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:49)
+12-05 19:33:23.525  1289  1289 D StateManager: onStateTransitionStart - state: Overview
+12-05 19:33:23.525  1289  1289 D RecentsView: updateTaskStackListenerState: true
+12-05 19:33:23.525  1289  1289 D RecentsView: reloadIfNeeded - getTasks: 97
+12-05 19:33:23.528  1289  1289 D KeyboardInsetsHandler: setState, toState:Overview StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Overview, mRestState:null, isInTransition:false)
+12-05 19:33:23.528  1289  1289 D StateManager: onStateTransitionEnd - state: Overview
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: switching to Overview state - onAnimationEnd: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: command executed: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true) with result: true
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: switching to Overview state - waiting: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: command executed: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true) with result: false
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: waiting for command callback: CommandInfo(type=TOGGLE, status=PROCESSING, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.529  1289  1289 D OverviewCommandHelper: command executed successfully! CommandInfo(type=TOGGLE, status=COMPLETED, createTime=5481098, animationCallbacks=null, displayId=0, isLastOfBatch=true)
+12-05 19:33:23.530  1289  1289 D OverviewCommandHelper: no pending commands to be executed.
+12-05 19:33:23.550  1010  1010 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 19:33:23.550   639   964 D BackgroundInstallControlService: Package event received: 0
+12-05 19:33:23.552  1289  1289 D RecentsView: applyLoadPlan - taskGroups: []
+12-05 19:33:23.826   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:24.226   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:24.313   639   912 D WifiClientModeImpl[32128:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=1 freq=2437 RxLinkSpeed=2
+12-05 19:33:24.313   639   912 D WifiDataStall: tx tput in kbps: 37000
+12-05 19:33:24.313   639   912 D WifiDataStall: rx tput in kbps: 37000
+12-05 19:33:24.313   639   912 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:24.313   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:24.314   639   912 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1357400844 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-05 19:33:24.314   639   912 D WifiScoreCard: txRate: 1 txSpeed: 1
+12-05 19:33:24.314   639   912 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1838498785 RSSI -50 txSpeed -1
+12-05 19:33:24.314   639   912 D WifiClientModeImpl[32128:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=1 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3002] from screen [on:0 period:1202874586] score=60
+12-05 19:33:24.627   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:25.029   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:25.431   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:25.831   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:26.234   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:26.602  4127  4127 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-05 19:33:26.602  4127  4127 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-05 19:33:26.602  4127  4127 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-05 19:33:26.605   521  1285 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-05 19:33:26.605   521  1285 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+--------- beginning of kernel
+12-05 19:33:26.764     0     0 I servicemanager: Caller(pid=4127,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-05 19:33:26.771     0     0 I servicemanager: Caller(pid=4127,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-05 19:33:26.774     0     0 I servicemanager: Caller(pid=4127,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
+12-05 19:33:26.634   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:26.810  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch, no task to drag.
+12-05 19:33:26.810  1289  1289 D b/318590728: onInterceptTouchEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=5484387, downTime=5484387, deviceId=-1, source=0x1002, displayId=0, eventId=-893686907 }
+12-05 19:33:26.821  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.837  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.854  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.871  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.888  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.904  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.921  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.938  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.955  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.971  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:26.988  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.004  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.021  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.035   639   985 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:27.038  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.054  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.072  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.073  1289  1289 D TaskViewTouchControllerDeprecated: Not intercepting touch.
+12-05 19:33:27.316   639   912 D WifiClientModeImpl[32128:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=1 freq=2437 RxLinkSpeed=2
+12-05 19:33:27.316   639   912 D WifiDataStall: tx tput in kbps: 37000
+12-05 19:33:27.316   639   912 D WifiDataStall: rx tput in kbps: 37000
+12-05 19:33:27.316   639   912 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-05 19:33:27.316   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:27.316   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:27.316   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:27.316   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:27.317   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:27.317   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:27.317   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:27.317   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:27.317   639   912 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1357400844 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-05 19:33:27.317   639   912 D WifiScoreCard: txRate: 1 txSpeed: 1
+12-05 19:33:27.317   639   912 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1838498785 RSSI -50 txSpeed -1
+12-05 19:33:27.317   639   912 D WifiClientModeImpl[32128:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=1 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3003] from screen [on:0 period:1202877589] score=60
+12-05 19:33:27.435   639  1996 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:27.835   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:28.235   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:28.635   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:29.036   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:29.437   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:29.838   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:30.239   639  1994 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:30.320   639   912 D WifiClientModeImpl[32128:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=1 freq=2437 RxLinkSpeed=2
+12-05 19:33:30.320   639   912 D WifiDataStall: tx tput in kbps: 37000
+12-05 19:33:30.320   639   912 D WifiDataStall: rx tput in kbps: 37000
+12-05 19:33:30.320   639   912 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-05 19:33:30.320   639   912 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-05 19:33:30.322   639   912 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1357400844 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-05 19:33:30.322   639   912 D WifiScoreCard: txRate: 1 txSpeed: 1
+12-05 19:33:30.322   639   912 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1838498785 RSSI -50 txSpeed -1
+12-05 19:33:30.322   639   912 D WifiClientModeImpl[32128:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=1 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3005] from screen [on:0 period:1202880594] score=60
+12-05 19:33:30.527  1139  1433 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 19:33:30.639   639   985 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:31.040   639   985 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-05 19:33:31.150  4139  4139 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-05 19:33:31.150  4139  4139 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-05 19:33:31.150  4139  4139 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-05 19:33:31.152   521  1285 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-05 19:33:31.152   521  1285 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-05 19:33:31.310     0     0 I servicemanager: Caller(pid=4139,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-05 19:33:31.320     0     0 I servicemanager: Caller(pid=4139,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-05 19:33:31.323     0     0 I servicemanager: Caller(pid=4139,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
+12-05 19:33:31.360  4141  4141 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-05 19:33:31.380   639   665 D AutofillManagerService: Close system dialogs
+12-05 19:33:31.380   639   912 V WifiDialogManager: Received action: android.intent.action.CLOSE_SYSTEM_DIALOGS
+12-05 19:33:31.380   639   912 V WifiDialogManager: ACTION_CLOSE_SYSTEM_DIALOGS received, cancelling all legacy dialogs.
+12-05 19:33:31.380   639   666 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+12-05 19:33:31.380   639   666 W ActivityStartInterceptor: Starting home with component specified, uid=0
+12-05 19:33:31.381   639   666 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-05 19:33:31.381   639   666 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-05 19:33:31.381   639   666 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-05 19:33:31.381   639   666 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-05 19:33:31.381   639   666 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@cd90983, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-05 19:33:31.382  1010  8082 D KeyguardService: setOccluded(false)
+12-05 19:33:31.382  1010  8082 D KeyguardViewMediator: setOccluded(false)
+12-05 19:33:31.382  1010  1010 D KeyguardViewMediator: handleSetOccluded(false)
+12-05 19:33:31.382  1010  1010 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-05 19:33:31.384  1010  1010 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 19:33:31.384  1289  1289 W SplitSelectStateCtor: Missing session instanceIds
+12-05 19:33:31.385  1289  1289 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-05 19:33:31.385  1010  1041 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}, wasVisible=true
+12-05 19:33:31.386  1289  1289 D StateManager: goToState - fromState: Overview, toState: Normal, partial trace:
+12-05 19:33:31.386  1289  1289 D StateManager: 	at com.android.launcher3.Launcher.onNewIntent(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:116)
+12-05 19:33:31.386  1289  1289 D StateManager: 	at com.android.launcher3.uioverrides.QuickstepLauncher.onNewIntent(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+12-05 19:33:31.386  1289  1289 D StateManager: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.onNewIntent(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+12-05 19:33:31.386   639   666 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-05 19:33:31.386  1289  1289 D StateManager: onStateTransitionStart - state: Normal
+12-05 19:33:31.386  1289  1289 D RecentsView: updateTaskStackListenerState: false
+12-05 19:33:31.388  1289  1289 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Overview, mState:Normal, mRestState:null, isInTransition:false)
+12-05 19:33:31.389  1289  1289 D StateManager: onStateTransitionEnd - state: Normal
+12-05 19:33:31.389  1289  1289 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+12-05 19:33:31.390   639   964 D BackgroundInstallControlService: Package event received: 0
+12-05 19:33:31.390  1289  1289 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-05 19:33:31.390  1289  1289 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-05 19:33:31.390  1289  1289 D TFOManager: playPanelCloseAnimation() duration=200 traceTag=LauncherOverlay-hide isHomeButtonTap=true
+12-05 19:33:31.390  1289  1289 D TFOManager: Skipped creating panel close animation because -1 is invisible.
+12-05 19:33:31.390  1289  1289 D OverviewCommandHelper: clearing pending commands: []
+12-05 19:33:31.397  1289  1289 D StatsLog: LAUNCHER_ONRESUME
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.398   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.399   521   537 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.403   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.406   476   500 I RanchuHwc: logCompositionFallbackIfChanged: layer 639 CompositionType fallback from 2 to 1
+12-05 19:33:31.553     0     0 I binder_alloc: 1262: pid 639 spamming oneway? 3090 buffers allocated for a total size of 419808
+12-05 19:33:31.555     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4149 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 19:33:31.557     0     0 I binder_alloc: 5100: pid 639 spamming oneway? 3072 buffers allocated for a total size of 416832
+12-05 19:33:31.409  1289  1318 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.410   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.
+12-05 19:33:31.411   639   668 W IPCThreadState: Sending oneway calls to frozen process.

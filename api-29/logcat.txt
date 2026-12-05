@@ -1,0 +1,293 @@
+--------- beginning of main
+12-05 19:45:42.182  1910  3939 W system_server: Long monitor contention with owner Binder:1910_B (2758) at boolean com.android.server.wm.ActivityTaskManagerService$LocalService.dumpActivity(java.io.FileDescriptor, java.io.PrintWriter, java.lang.String, java.lang.String[], int, boolean, boolean, boolean)(ActivityTaskManagerService.java:7168) waiters=0 in boolean com.android.server.wm.ActivityTaskManagerService.isInPictureInPictureMode(android.os.IBinder) for 4.958s
+12-05 19:45:42.184  1910  2293 W system_server: Long monitor contention with owner Binder:1910_B (2758) at boolean com.android.server.wm.ActivityTaskManagerService$LocalService.dumpActivity(java.io.FileDescriptor, java.io.PrintWriter, java.lang.String, java.lang.String[], int, boolean, boolean, boolean)(ActivityTaskManagerService.java:7168) waiters=1 in com.android.server.wm.WindowProcessController com.android.server.wm.ActivityTaskManagerService$LocalService.getTopApp() for 4.881s
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: Write failure
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: java.io.IOException: write failed: EPIPE (Broken pipe)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:392)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:354)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:377)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.appendLocked(FastPrintWriter.java:322)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.print(FastPrintWriter.java:499)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at java.io.PrintWriter.println(PrintWriter.java:739)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7081)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dumpViewHierarchy(ViewRootImpl.java:7092)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.view.ViewRootImpl.dump(ViewRootImpl.java:7072)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.Activity.dumpInner(Activity.java:7001)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.Activity.dump(Activity.java:6963)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at androidx.fragment.app.FragmentActivity.dump(FragmentActivity.java:411)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.ActivityThread.handleDumpActivity(ActivityThread.java:4052)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.ActivityThread.access$2300(ActivityThread.java:219)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1950)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.os.Looper.loop(Looper.java:214)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at java.lang.reflect.Method.invoke(Native Method)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-05 19:45:42.185  5865  5865 W FastPrintWriter: 	... 33 more
+12-05 19:45:42.186  5865  5865 I Choreographer: Skipped 298 frames!  The application may be doing too much work on its main thread.
+12-05 19:45:42.188  1910  2825 W system_server: Long monitor contention with owner Binder:1910_8 (2293) at void com.android.server.am.ActivityManagerService.removeContentProvider(android.os.IBinder, boolean)(ActivityManagerService.java:7267) waiters=0 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 1.500s
+12-05 19:45:42.208  5865  5889 I OpenGLRenderer: Davey! duration=5003ms; Flags=0, IntendedVsync=6225377557835, Vsync=6230344224303, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=6230360387880, AnimationStart=6230360421520, PerformTraversalsStart=6230360457490, DrawStart=6230360959230, SyncQueued=6230361925100, SyncStart=6230362795440, IssueDrawCommandsStart=6230363815830, SwapBuffers=6230380473040, FrameCompleted=6230382346030, DequeueBufferDuration=163000, QueueBufferDuration=362000, 
+12-05 19:45:42.461  5865  5877 I m.obdreader.ap: Background concurrent copying GC freed 158720(6021KB) AllocSpace objects, 3(60KB) LOS objects, 44% free, 7678KB/13MB, paused 9.266ms total 184.123ms
+12-05 19:45:42.565 16181 16181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 19:45:42.560 16181 16181 W app_process: type=1400 audit(0.0:7389): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:42.568 16181 16181 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-05 19:45:42.568 16181 16181 I AndroidRuntime: Using default boot image
+12-05 19:45:42.560 16181 16181 W app_process: type=1400 audit(0.0:7390): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:42.568 16181 16181 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-05 19:45:42.568 16181 16181 I AndroidRuntime: Leaving lock profiling enabled
+12-05 19:45:42.560 16181 16181 W app_process: type=1400 audit(0.0:7391): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:42.568 16181 16181 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-05 19:45:42.569 16181 16181 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 19:45:42.739 16181 16181 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 19:45:42.745 16181 16181 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-05 19:45:42.745 16181 16181 I app_process: The ClassLoaderContext is a special shared library.
+12-05 19:45:42.820 16181 16181 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-05 19:45:42.830 16181 16181 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-05 19:45:42.846 16181 16181 D AndroidRuntime: Shutting down VM
+--------- beginning of system
+12-05 19:45:42.851  1910  1927 D AutofillManagerService: Close system dialogs
+12-05 19:45:42.854  1910  1928 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+12-05 19:45:42.851  2074  2074 V StatusBar: mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{79dc358 V.E...... ........ 0,0-1080,63} canPanelBeCollapsed(): false
+12-05 19:45:42.935  1910  2825 W WindowManager: Ignoring move of always-on-top stack=com.android.server.wm.DisplayContent$TaskStackContainers@c76f358 to bottom
+12-05 19:45:42.971  1910  2293 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:42.979  1910  2293 I chatty  : uid=1000(system) Binder:1910_8 identical 8 lines
+12-05 19:45:42.979  1910  2293 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.061  1700  2650 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:43.084  2877  3342 D EGL_emulation: eglMakeCurrent: 0xdc41b3e0: ver 3 0 (tinfo 0xdc40fcb0)
+12-05 19:45:43.100  1700  2650 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:43.103  1700  2650 I chatty  : uid=1000(system) HwBinder:1700_3 identical 1 line
+12-05 19:45:43.118  1700  2650 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:43.137  2877  2877 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-05 19:45:43.173  2553  3092 D EGL_emulation: eglMakeCurrent: 0x6ffcf4a4a7c0: ver 3 0 (tinfo 0x6ffcf4a3a0a0)
+12-05 19:45:43.187  1700  2650 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:43.194  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:42.935  1910  2825 I chatty  : uid=1000(system) Binder:1910_12 identical 1 line
+12-05 19:45:42.936  1910  2825 W WindowManager: Ignoring move of always-on-top stack=com.android.server.wm.DisplayContent$TaskStackContainers@c76f358 to bottom
+12-05 19:45:43.210  1910  1910 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-05 19:45:43.210  1910  1910 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-05 19:45:43.217  2074  2355 D EGL_emulation: eglMakeCurrent: 0x6ffca86e6420: ver 3 0 (tinfo 0x6ffca6b1c140)
+12-05 19:45:43.218  2877  3267 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-05 19:45:43.284  2074  2355 D EGL_emulation: eglMakeCurrent: 0x6ffca86e6420: ver 3 0 (tinfo 0x6ffca6b1c140)
+12-05 19:45:43.287  1910  2825 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.pip.phone.PipMenuActivity (has extras)} from uid 10110
+12-05 19:45:43.288  1910  2825 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { flg=0x800000 cmp=com.android.systemui/.pip.phone.PipMenuActivity (has extras) }
+12-05 19:45:43.301  1910  2825 W WindowManager: Ignoring move of always-on-top stack=com.android.server.wm.DisplayContent$TaskStackContainers@c76f358 to bottom
+12-05 19:45:43.343  1910  2825 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.344  1910  2825 I chatty  : uid=1000(system) Binder:1910_12 identical 38 lines
+12-05 19:45:43.344  1910  2825 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.364  2074  2074 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@e1200ae
+12-05 19:45:43.424  1910  2758 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.441  1910  2293 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.446  2877 16080 W LocationOracle: No location history returned by ContextManager
+12-05 19:45:43.500  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.507  1910  2825 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.526  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.527  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.530  2074  2355 D EGL_emulation: eglMakeCurrent: 0x6ffca86e6420: ver 3 0 (tinfo 0x6ffca6b1c140)
+12-05 19:45:43.546  1910  2780 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.570  1910  1931 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.570  1910  1931 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-05 19:45:43.570  1910  1931 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.585  1910  2815 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.613  1910  2815 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.638  1910  1935 I ActivityTaskManager: Displayed com.android.systemui/.pip.phone.PipMenuActivity: +282ms
+12-05 19:45:43.679  1910  2825 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.733  1910  2780 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.738  5865  5865 I OBD2Pip : picture-in-picture: on
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: exception when setting module id
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at rok.g(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at sdr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at scr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at sci.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at scl.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):28)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:214)
+12-05 19:45:43.795  2054  2467 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-05 19:45:43.797  5865  5889 D EGL_emulation: eglMakeCurrent: 0x6ffca76d0240: ver 3 0 (tinfo 0x6ffcf43acde0)
+12-05 19:45:43.808  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.814  5865  5889 D EGL_emulation: eglMakeCurrent: 0x6ffca76d0240: ver 3 0 (tinfo 0x6ffcf43acde0)
+12-05 19:45:43.825  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.830  1910  2195 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.840  2054  6542 W ctxmgr  : [AclManager] No 3 for (accnt=account#-517948760#, com.google.android.gms(10118):UserVelocityProducer, vrsn=202414023, 0, 3pPkg = null ,  3pMdlId = null ,  pid = 2054). Was: 3 for 1, account#-517948760# [CONTEXT service_id=47 ]
+12-05 19:45:43.850  2054 16168 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:43.858  1910  2293 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.880  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 806912
+12-05 19:45:43.887  1910  2293 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:43.945  2054  2054 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-05 19:45:43.947  2054  2054 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-05 19:45:43.991  2054 16159 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:43.994  2054 16197 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-05 19:45:44.010  2054 16198 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.014  2054 16199 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.016  2054 16199 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.017  2054 16198 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.019  2877 16080 E PlaceStateUpdater: Received no places
+12-05 19:45:44.077  2054 16202 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-05 19:45:44.080  2054 16202 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-05 19:45:44.080  2054 16202 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:44.092  2054  6542 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-05 19:45:44.127  2054 16203 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.132  2054 16202 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-05 19:45:44.132  2054 16202 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-05 19:45:44.132  2054 16202 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:44.144  2054 16197 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-05 19:45:44.144  2054 16197 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-05 19:45:44.150  2054  2054 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-05 19:45:44.150  2054  2054 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-05 19:45:44.233  2054 16197 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-05 19:45:44.233  2054 16197 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-05 19:45:44.233  2054 16197 W LogUtils: 	at java.lang.Thread.run(Thread.java:919)
+12-05 19:45:44.233  2054 16197 W LogUtils: 
+12-05 19:45:44.233  2054 16197 W LogUtils: [CONTEXT service_id=253 ]
+12-05 19:45:44.233  2054 16197 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-05 19:45:44.234  2054 16199 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.251  2054  2054 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-05 19:45:44.251  2054  2054 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-05 19:45:44.252  2054  2054 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-05 19:45:44.252  2054  2054 W Places  : BLE failure while scanning - code 5
+12-05 19:45:44.270  2054 16196 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-05 19:45:44.566  1910  2815 D WificondControl: Scan result ready event
+12-05 19:45:46.248 16207 16207 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 19:45:46.249 16207 16207 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-05 19:45:46.249 16207 16207 I AndroidRuntime: Using default boot image
+12-05 19:45:46.249 16207 16207 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-05 19:45:46.249 16207 16207 I AndroidRuntime: Leaving lock profiling enabled
+12-05 19:45:46.250 16207 16207 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-05 19:45:46.253 16207 16207 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 19:45:46.240 16207 16207 W app_process: type=1400 audit(0.0:7392): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:46.240 16207 16207 I chatty  : uid=2000(shell) app_process identical 1 line
+12-05 19:45:46.240 16207 16207 W app_process: type=1400 audit(0.0:7394): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:46.304 16207 16207 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 19:45:46.309 16207 16207 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-05 19:45:46.310 16207 16207 I app_process: The ClassLoaderContext is a special shared library.
+12-05 19:45:46.317 16207 16207 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-05 19:45:46.319 16207 16207 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-05 19:45:46.349 16207 16207 D AndroidRuntime: Shutting down VM
+12-05 19:45:46.355  1910  2815 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:43.302  1910  2825 W WindowManager: Ignoring move of always-on-top stack=com.android.server.wm.DisplayContent$TaskStackContainers@c76f358 to bottom
+12-05 19:45:46.357  1910  2823 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 10108
+12-05 19:45:46.360  1910  1927 D AutofillManagerService: Close system dialogs
+12-05 19:45:46.355  1910  2815 I chatty  : uid=1000(system) Binder:1910_F identical 8 lines
+12-05 19:45:46.355  1910  2815 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:46.361  2074  2074 V StatusBar: mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{79dc358 V.E...... ........ 0,0-1080,63} canPanelBeCollapsed(): false
+12-05 19:45:46.412  1910  2823 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:46.675  1910  1910 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-05 19:45:46.675  1910  1910 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-05 19:45:46.705  1910  2293 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:46.938  1910  2823 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:46.945  1910  2823 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:46.945  1910  2823 I chatty  : uid=1000(system) Binder:1910_10 identical 8 lines
+12-05 19:45:46.945  1910  2823 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:46.958  1910  2823 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:46.980  1910  2823 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:46.981  1910  2823 I chatty  : uid=1000(system) Binder:1910_10 identical 18 lines
+12-05 19:45:46.981  1910  2823 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:46.997  1910  2823 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:47.014  1910  2293 E InputDispatcher: Window handle pip_input_consumer has no registered input channel
+12-05 19:45:47.046  2074  2355 D EGL_emulation: eglMakeCurrent: 0x6ffca86e6420: ver 3 0 (tinfo 0x6ffca6b1c140)
+12-05 19:45:49.457  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:49.487  1567  1567 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-05 19:45:49.488 16221 16221 W Gralloc3: mapper 3.x is not supported
+12-05 19:45:49.498 16221 16221 D HostConnection: createUnique: call
+12-05 19:45:49.500 16221 16221 D HostConnection: HostConnection::get() New Host Connection established 0x77f05ecbe5a0, tid 16221
+12-05 19:45:49.502 16221 16221 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-05 19:45:49.502 16221 16221 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-05 19:45:49.502 16221 16221 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff607000 size 0x2000
+12-05 19:45:49.522 16221 16221 D eglCodecCommon: allocate: Ask for block of size 0x9e4000
+12-05 19:45:49.523 16221 16221 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fec24000 size 0x9e5000
+12-05 19:45:49.920 16223 16223 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 19:45:49.910 16223 16223 W app_process: type=1400 audit(0.0:7395): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:49.910 16223 16223 I chatty  : uid=2000(shell) app_process identical 1 line
+12-05 19:45:49.910 16223 16223 W app_process: type=1400 audit(0.0:7397): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:49.921 16223 16223 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-05 19:45:49.921 16223 16223 I AndroidRuntime: Using default boot image
+12-05 19:45:49.921 16223 16223 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-05 19:45:49.921 16223 16223 I AndroidRuntime: Leaving lock profiling enabled
+12-05 19:45:49.921 16223 16223 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-05 19:45:49.924 16223 16223 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 19:45:49.966 16223 16223 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 19:45:49.968 16223 16223 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-05 19:45:49.971 16223 16223 I app_process: The ClassLoaderContext is a special shared library.
+12-05 19:45:49.978 16223 16223 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-05 19:45:49.980 16223 16223 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-05 19:45:50.243 16223 16223 D AndroidRuntime: Shutting down VM
+12-05 19:45:52.304  1910  1929 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-05 19:45:54.293  1700  2492 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-05 19:45:54.319  1567  1567 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-05 19:45:54.319 16237 16237 W Gralloc3: mapper 3.x is not supported
+12-05 19:45:54.327  1910  1936 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-05 19:45:54.327  1910  1936 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-05 19:45:54.335 16237 16237 D HostConnection: createUnique: call
+12-05 19:45:54.336 16237 16237 D HostConnection: HostConnection::get() New Host Connection established 0x759e293b65a0, tid 16237
+12-05 19:45:54.345 16237 16237 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-05 19:45:54.346 16237 16237 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-05 19:45:54.346 16237 16237 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff607000 size 0x2000
+12-05 19:45:54.379 16237 16237 D eglCodecCommon: allocate: Ask for block of size 0x9e4000
+12-05 19:45:54.379 16237 16237 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fec24000 size 0x9e5000
+12-05 19:45:54.830 16247 16247 W app_process: type=1400 audit(0.0:7398): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:54.830 16247 16247 I chatty  : uid=2000(shell) app_process identical 1 line
+12-05 19:45:54.830 16247 16247 W app_process: type=1400 audit(0.0:7400): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=170 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-05 19:45:54.842 16247 16247 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 19:45:54.843 16247 16247 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-05 19:45:54.843 16247 16247 I AndroidRuntime: Using default boot image
+12-05 19:45:54.843 16247 16247 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-05 19:45:54.843 16247 16247 I AndroidRuntime: Leaving lock profiling enabled
+12-05 19:45:54.843 16247 16247 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-05 19:45:54.848 16247 16247 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 19:45:54.918 16247 16247 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 19:45:54.924 16247 16247 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-05 19:45:54.925 16247 16247 I app_process: The ClassLoaderContext is a special shared library.
+12-05 19:45:54.949 16247 16247 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-05 19:45:54.951 16247 16247 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-05 19:45:54.955 16247 16247 D AndroidRuntime: Shutting down VM
+12-05 19:45:54.958  1910  1927 D AutofillManagerService: Close system dialogs
+12-05 19:45:54.959  2074  2074 V StatusBar: mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{79dc358 V.E...... ........ 0,0-1080,63} canPanelBeCollapsed(): false
+12-05 19:45:54.960  1910  1928 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+12-05 19:45:54.964 16247 16257 W app_process: Thread attaching while runtime is shutting down: Binder:16247_1
+12-05 19:45:54.964 16247 16257 I AndroidRuntime: NOTE: attach of thread 'Binder:16247_1' failed
+12-05 19:45:54.965  1910  2293 W InputReader: Device has associated, but no associated display id.
+12-05 19:45:54.968  1910  1910 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-05 19:45:54.968  1910  1910 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
