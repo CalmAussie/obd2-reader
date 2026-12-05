@@ -51,8 +51,8 @@ After the first time, it reconnects by itself. Help is also inside the app, unde
 **On the road**
 - **Live data:** speed, revs, coolant, fuel, throttle, boost, battery and more, gliding smoothly. Readings past their limit turn red. Units in km/h or mph, °C or °F, and kPa, psi or bar.
 - **More readings to graph:** fuel trims, oxygen sensors, fuel and fuel rail pressure, EGR, catalyst and exhaust temperatures, fuel rate, ethanol, torque, accelerator pedal and throttle positions, gear ratio, odometer and more, whichever your car reports. Fuel trims and oxygen sensors say what they tell you. Graphs sorts every reading into tabs by part of the car, up to six at once.
-- **13 styles:** from racing liveries to an 80s digital dash. Every style works in landscape too.
-- **Day and night:** a day style and a night style, switched at sunrise and sunset, with the phone's dark mode or by the light sensor.
+- **19 styles:** from racing liveries to an 80s digital dash, each layout with a day and a night look. Every style works in landscape too.
+- **Day and night:** a day style and a night style in the same layout, switched at sunrise and sunset, with the phone's dark mode or by the light sensor. Only the colours change, never the layout.
 - **Android Auto:** your readings and trouble codes on the car's screen, drawn in your style. You choose which readings it shows. Android Auto only shows apps installed from Google Play, and OBD2 Reader isn't on Google Play, so it doesn't appear there: [see why](#android-auto).
 - **Picture-in-picture (optional):** keep your readings in a small window over other apps.
 - **Home-screen widget:** live readings while connected, the last drive and battery reading when not.
@@ -85,7 +85,7 @@ After the first time, it reconnects by itself. Help is also inside the app, unde
 
 ## Styles
 
-Tap the palette button on the Dashboard. The first seven are colourways; the last six have layouts of their own.
+Tap the palette button on the Dashboard. The first seven are colourways of one layout; the other six layouts have a look of their own for day and for night.
 
 | Style | Look | Screenshot |
 |---|---|---|
@@ -97,11 +97,17 @@ Tap the palette button on the Dashboard. The first seven are colourways; the las
 | Apex | Volt yellow on carbon black | <img src="docs/styles/style-apex.png" width="120" alt="The Apex style"> |
 | British racing | Cream and gold on racing green | <img src="docs/styles/style-british-racing.png" width="120" alt="The British racing style"> |
 | Race telemetry | Shift lights, big numbers and live traces | <img src="docs/styles/style-race-telemetry.png" width="120" alt="The Race telemetry style"> |
+| Race telemetry day | The same, on a white screen for bright sun | <img src="docs/styles/style-race-telemetry-day.png" width="120" alt="The Race telemetry day style"> |
 | Digital cockpit | One big speed in a glowing ring | <img src="docs/styles/style-digital-cockpit.png" width="120" alt="The Digital cockpit style"> |
+| Digital cockpit day | Frosted glass over a pale sky blue | <img src="docs/styles/style-digital-cockpit-day.png" width="120" alt="The Digital cockpit day style"> |
 | Cyberpunk | A neon heads-up display | <img src="docs/styles/style-cyberpunk.png" width="120" alt="The Cyberpunk style"> |
+| Cyberpunk day | The neon in deep ink on a pale city | <img src="docs/styles/style-cyberpunk-day.png" width="120" alt="The Cyberpunk day style"> |
 | Retro digital | An 80s digital dash in glowing teal | <img src="docs/styles/style-retro-digital.png" width="120" alt="The Retro digital style"> |
+| Retro digital day | An unlit LCD: dark digits on grey-green glass | <img src="docs/styles/style-retro-digital-day.png" width="120" alt="The Retro digital day style"> |
 | Rally stage | Paper white, black and orange. Easy to read in sun | <img src="docs/styles/style-rally-stage.png" width="120" alt="The Rally stage style"> |
+| Rally stage night | Paper-white numbers on a black board | <img src="docs/styles/style-rally-stage-night.png" width="120" alt="The Rally stage night style"> |
 | Hairline | Fine lines on black, like a watch face | <img src="docs/styles/style-hairline.png" width="120" alt="The Hairline style"> |
+| Hairline day | Fine black lines on a white watch face | <img src="docs/styles/style-hairline-day.png" width="120" alt="The Hairline day style"> |
 
 ## Compatibility
 

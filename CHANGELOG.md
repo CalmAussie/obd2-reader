@@ -2,6 +2,11 @@
 
 Every change to OBD2 Reader, newest first. Each GitHub release shows the entry for its version.
 
+## 2.5.28 (5 December 2026)
+- **Day and night keep your layout.** With Day and night switched on, the app could swap to a style with a different layout, so the whole Dashboard changed while you were driving. Now the day and night styles always share one layout, and only the colours change.
+- **A day or night look for every layout.** Race telemetry, Digital cockpit, Cyberpunk, Retro digital and Hairline each get a light day look, and Rally stage gets a dark night look. Day and night switches between a layout's two looks, and you can also pick any of them in Style to use all the time. If you pick a day or night style with another layout, the other one moves to that layout too, and the app tells you.
+- **Android Auto keeps the layout too.** When your car's screen is in night mode and your style is a light one, the car now shows the same layout's night look, not a different style.
+
 ## 2.5.26 (4 December 2026)
 - **Drive history by car.** Each drive now remembers which car it was in. Once your drives cover two or more cars, Drive history has a row of your cars at the top: tap one to see just that car's drives, distance, driving time and score trend, or **All cars** to see them together, each with its car's name underneath. It opens on the car you have chosen.
 - **A drive's summary and picture name the right car.** They used to name whichever car was chosen when you opened them, so an older drive in another car showed the wrong one. They now name the car it was driven in. Drives from before this update didn't save a car, so with more than one car they show none.
