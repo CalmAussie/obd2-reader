@@ -31,10 +31,13 @@ class RallyRevView @JvmOverloads constructor(context: Context, attrs: AttributeS
 
     private var rpm: Float? = null
     private val smooth = SmoothValue(tauMs = 110f, settle = 2f)
-    private val ink = context.themeColor(R.attr.obdStripe2)
+    // The board and its numbers: black and paper white by day; by night (Rally stage night) a
+    // charcoal board, a shade off the black page, with the same paper-white numbers.
+    private val ink = context.themeColor(R.attr.obdRoundel)
     private val orange = context.themeColor(R.attr.obdStripe1)
-    private val paper = context.themeColor(R.attr.obdBg)
+    private val paper = context.themeColor(R.attr.obdRoundelInk)
     private val red = context.themeColor(R.attr.obdDanger)
+    private val barTrack = androidx.core.graphics.ColorUtils.blendARGB(ink, paper, 0.12f)
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = context.titleTypeface(); letterSpacing = 0.14f }
     private val small = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = context.uiTypeface(600) }
@@ -96,7 +99,7 @@ class RallyRevView @JvmOverloads constructor(context: Context, attrs: AttributeS
 
         // The rev bar: paper white warming to orange, with the redline marked.
         val barTop = 108f; val barBottom = 122f
-        fill.color = 0xFF2A2A2A.toInt(); canvas.drawRect(left, barTop, right, barBottom, fill)
+        fill.color = barTrack; canvas.drawRect(left, barTop, right, barBottom, fill)
         val f = ((v ?: 0f) / max).coerceIn(0f, 1f)
         if (f > 0f) {
             fill.shader = LinearGradient(left, 0f, right, 0f, paper, orange, Shader.TileMode.CLAMP)
@@ -144,6 +147,8 @@ class RallyBlockView(
     private val outline = context.themeColor(R.attr.obdOutline)
     private val red = context.themeColor(R.attr.obdDanger)
     private val paper = context.themeColor(R.attr.obdBg)
+    /** Text on the orange block: black on both looks (the night look's ink is paper white, too faint on orange). */
+    private val onOrange = listOf(ink, paper).maxByOrNull { androidx.core.graphics.ColorUtils.calculateContrast(it, orange or 0xFF000000.toInt()) } ?: ink
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = context.titleTypeface(); letterSpacing = 0.12f; textSize = dp(10f) }
@@ -210,7 +215,7 @@ class RallyBlockView(
                 canvas.drawLine(w - dp(0.5f), dp(10f), w - dp(0.5f), h - dp(10f), stroke)
             }
         }
-        val textColour = if (style == Style.ORANGE) ink else if (hot) red else ink
+        val textColour = if (style == Style.ORANGE) onOrange else if (hot) red else ink
         label.color = if (style == Style.CELL) muted else ink
         canvas.drawText(fitText(label, (labelOverride ?: name).uppercase(Locale.getDefault()), w - 2 * pad), pad, pad + dp(10f), label)
         val v = value?.let { smooth.shown.toDouble() }
@@ -224,7 +229,7 @@ class RallyBlockView(
         unitPaint.color = textColour
         if (!unsupported) canvas.drawText(unit, pad + number.measureText(t) + dp(4f), baseline, unitPaint)
         note?.takeIf { style != Style.CELL }?.let {
-            unitPaint.color = if (style == Style.ORANGE) ink else muted
+            unitPaint.color = if (style == Style.ORANGE) onOrange else muted
             canvas.drawText(it, pad, h - pad, unitPaint)
         }
         keepAnimating(moving)

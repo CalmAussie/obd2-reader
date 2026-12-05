@@ -44,6 +44,9 @@ class DriveCardRenderer(private val context: Context) {
         else -> style
     }
     private val bg = context.themeColor(R.attr.obdBg)
+    /** The soft haze behind the cockpit and cyberpunk cards: night blue or magenta, pale by day. */
+    private val hazeCentre = context.themeColor(R.attr.obdHazeCentre)
+    private val hazeMiddle = context.themeColor(R.attr.obdHazeMiddle)
     private val surface = context.themeColor(R.attr.obdSurface)
     private val s1 = context.themeColor(R.attr.obdStripe1)
     private val s2 = context.themeColor(R.attr.obdStripe2)
@@ -223,12 +226,12 @@ class DriveCardRenderer(private val context: Context) {
                 fill.color = Channels.SPEED; c.drawRect(w / 2f + 8f, 190f, w - 72f, 196f, fill)
             }
             DashLayout.COCKPIT -> {
-                fill.color = Color.BLACK; fill.shader = RadialGradient(w / 2f, h * 0.15f, h * 0.75f, intArrayOf(Color.parseColor("#13203F"), Color.parseColor("#070A12"), bg), floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
+                fill.color = Color.BLACK; fill.shader = RadialGradient(w / 2f, h * 0.15f, h * 0.75f, intArrayOf(hazeCentre, hazeMiddle, bg), floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
                 c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill)
                 fill.shader = null
             }
             DashLayout.CYBERPUNK -> {
-                fill.color = Color.BLACK; fill.shader = RadialGradient(w / 2f, 0f, h * 0.7f, intArrayOf(Color.parseColor("#2A0A3A"), Color.parseColor("#0B0716"), bg), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+                fill.color = Color.BLACK; fill.shader = RadialGradient(w / 2f, 0f, h * 0.7f, intArrayOf(hazeCentre, hazeMiddle, bg), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
                 c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), fill)
                 fill.shader = null
                 // Scanlines and a neon frame.

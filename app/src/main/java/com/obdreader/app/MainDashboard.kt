@@ -62,16 +62,16 @@ internal fun MainActivity.setupDashboard() {
     if (dash == DashLayout.COCKPIT) {
         findViewById<View>(R.id.root).background = GradientDrawable().apply {
             gradientType = GradientDrawable.RADIAL_GRADIENT
-            colors = intArrayOf(android.graphics.Color.parseColor("#13203F"), android.graphics.Color.parseColor("#070A12"), themeColor(R.attr.obdBg))
+            colors = intArrayOf(themeColor(R.attr.obdHazeCentre), themeColor(R.attr.obdHazeMiddle), themeColor(R.attr.obdBg))
             gradientRadius = resources.displayMetrics.heightPixels * 0.7f
             setGradientCenter(0.5f, 0.15f)
         }
     }
     if (dash == DashLayout.CYBERPUNK) {
-        // A magenta haze over the top of the night-city black.
+        // A magenta haze over the top of the night-city black (a pale pink one on the day look).
         findViewById<View>(R.id.root).background = GradientDrawable().apply {
             gradientType = GradientDrawable.RADIAL_GRADIENT
-            colors = intArrayOf(android.graphics.Color.parseColor("#2A0A3A"), android.graphics.Color.parseColor("#0B0716"), themeColor(R.attr.obdBg))
+            colors = intArrayOf(themeColor(R.attr.obdHazeCentre), themeColor(R.attr.obdHazeMiddle), themeColor(R.attr.obdBg))
             gradientRadius = resources.displayMetrics.heightPixels * 0.6f
             setGradientCenter(0.5f, 0f)
         }
