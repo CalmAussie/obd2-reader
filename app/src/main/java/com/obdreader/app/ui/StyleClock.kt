@@ -14,7 +14,8 @@ import java.util.TimeZone
 
 /**
  * Which style the app shows right now: the one chosen, or, with Day and night switching on, the
- * day or the night style. Used by the phone screens, the widgets and Android Auto.
+ * day or the night style. The two always share one layout, so switching only changes the colours.
+ * Used by the phone screens, the widgets and Android Auto.
  *
  * At sunset and sunrise: the sun's position is worked out on the phone from the phone's last known
  * location (only if the app already may use location; it never asks for a new fix) or, without
@@ -45,8 +46,9 @@ object StyleClock {
         val prefs = AppPrefs.of(context)
         val chosen = prefs.getString(AppPrefs.THEME, null)
         val mode = mode(prefs)
-        return AppThemes.byId(DayNight.styleFor(mode, chosen, prefs.getString(AppPrefs.STYLE_DAY, null), prefs.getString(AppPrefs.STYLE_NIGHT, null),
-            mode != DayNight.Mode.OFF && isNight(context))).id
+        if (mode == DayNight.Mode.OFF) return AppThemes.byId(chosen).id
+        val (day, night) = pair(prefs)
+        return if (isNight(context)) night.id else day.id
     }
 
     /**
@@ -55,9 +57,14 @@ object StyleClock {
      */
     fun carStyleId(context: Context, carNight: Boolean): String {
         val prefs = AppPrefs.of(context)
-        val chosen = prefs.getString(AppPrefs.THEME, null)
-        return AppThemes.byId(DayNight.styleFor(mode(prefs), chosen, prefs.getString(AppPrefs.STYLE_DAY, null), prefs.getString(AppPrefs.STYLE_NIGHT, null), carNight)).id
+        if (mode(prefs) == DayNight.Mode.OFF) return AppThemes.byId(prefs.getString(AppPrefs.THEME, null)).id
+        val (day, night) = pair(prefs)
+        return if (carNight) night.id else day.id
     }
+
+    /** The day and night styles, in one layout (see [AppThemes.dayNightPair]). */
+    fun pair(prefs: SharedPreferences): Pair<AppThemes.AppTheme, AppThemes.AppTheme> =
+        AppThemes.dayNightPair(prefs.getString(AppPrefs.THEME, null), prefs.getString(AppPrefs.STYLE_DAY, null), prefs.getString(AppPrefs.STYLE_NIGHT, null))
 
     /** The phone's last known position, if the app may use location, else a guess from the time zone. */
     @SuppressLint("MissingPermission") // checked first

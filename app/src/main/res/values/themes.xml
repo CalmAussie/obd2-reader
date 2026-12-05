@@ -11,6 +11,8 @@
         <item name="obdPillBg">@drawable/bg_pill</item>
         <item name="obdCardStroke">0dp</item>
         <item name="obdIsLight">false</item>
+        <item name="obdHazeCentre">#13203F</item>
+        <item name="obdHazeMiddle">#070A12</item>
         <item name="obdKerb">false</item>
         <item name="obdSkew">12.0</item>
         <item name="obdLayout">livery</item>
@@ -49,6 +51,8 @@
         <item name="obdPillBg">@drawable/bg_pill</item>
         <item name="obdCardStroke">0dp</item>
         <item name="obdIsLight">true</item>
+        <item name="obdHazeCentre">#DCE4F2</item>
+        <item name="obdHazeMiddle">#ECEFF4</item>
         <item name="obdKerb">false</item>
         <item name="obdSkew">12.0</item>
         <item name="obdLayout">livery</item>
@@ -356,6 +360,8 @@
         <item name="obdRing">#00F0FF</item>
         <item name="obdDanger">#FF3B5C</item>
         <item name="obdLayout">cyberpunk</item>
+        <item name="obdHazeCentre">#2A0A3A</item>
+        <item name="obdHazeMiddle">#0B0716</item>
         <item name="obdSkew">18.0</item>
         <item name="obdGlow">true</item>
         <item name="obdDisplayFont">@font/archivo_expanded_bold</item>
@@ -444,6 +450,8 @@
         <item name="obdCardRadius">16dp</item>
         <item name="obdButtonRadius">16dp</item>
         <item name="obdLayout">cockpit</item>
+        <item name="obdHazeCentre">#13203F</item>
+        <item name="obdHazeMiddle">#070A12</item>
         <!-- Its panels are see-through glass (obdSurface is 8 % white), so sheets and menus can't use
              obdSurface: they showed the page through them. They get an opaque glass of their own. -->
         <item name="colorSurfaceContainerLow">#0E1320</item>
@@ -653,6 +661,281 @@
         <item name="obdCardRadius">14dp</item>
         <item name="obdButtonRadius">24dp</item>
         <item name="obdOk">#5EE38A</item>
+    </style>
+
+    <!-- ===== Day and night partners: the same layout in the other light ===== -->
+    <!-- Day and night switching only ever swaps a layout's own two looks, so the screen keeps its
+         layout and only its colours change. Each style with a layout of its own has one partner here. -->
+
+    <!-- Race telemetry, day: the data logger on a sunlit white screen -->
+    <style name="Theme.ObdReader.Telemetry.Day" parent="Base.ObdReader.Light">
+        <item name="obdBg">#F3F4F6</item>
+        <item name="obdSurface">#FFFFFF</item>
+        <item name="obdSurfaceHigh">#E7E9ED</item>
+        <item name="obdOutline">#D2D5DB</item>
+        <item name="obdTextPrimary">#111317</item>
+        <item name="obdTextSecondary">#5A606A</item>
+        <item name="obdAccent">#C81E15</item>
+        <item name="obdAccentAlt">#111317</item>
+        <item name="obdAccentContainer">#E7E9ED</item>
+        <item name="obdOnAccent">#FFFFFF</item>
+        <item name="obdTrack">#DCDFE4</item>
+        <item name="obdIdle">#5A606A</item>
+        <item name="obdStripe1">#C81E15</item>
+        <item name="obdStripe2">#111317</item>
+        <item name="obdRoundel">#111317</item>
+        <item name="obdRoundelInk">#F3F4F6</item>
+        <item name="obdRing">#C81E15</item>
+        <item name="obdDanger">#C81E15</item>
+        <item name="obdDangerText">#B3140C</item>
+        <item name="obdOkText">#0A6E35</item>
+        <item name="obdSkew">0.0</item>
+        <item name="obdCardRadius">2dp</item>
+        <item name="obdButtonRadius">2dp</item>
+        <item name="obdLayout">telemetry</item>
+        <item name="obdDisplayFont">@font/archivo_condensed_bold</item>
+        <item name="obdTitleFont">@font/archivo_condensed_bold</item>
+        <item name="colorPrimary">#C81E15</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E7E9ED</item>
+        <item name="colorOnPrimaryContainer">#111317</item>
+        <item name="colorSecondaryContainer">#E7E9ED</item>
+        <item name="colorOnSecondaryContainer">#111317</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#111317</item>
+        <item name="colorOnSurfaceVariant">#5A606A</item>
+        <item name="colorOutline">#5A606A</item>
+        <item name="colorError">#C81E15</item>
+        <item name="android:colorBackground">#F3F4F6</item>
+    </style>
+
+    <!-- Digital cockpit, day: frosted glass over a pale sky blue -->
+    <style name="Theme.ObdReader.Cockpit.Day" parent="Base.ObdReader.Light">
+        <item name="obdBg">#ECF0F7</item>
+        <item name="obdSurface">#99FFFFFF</item>
+        <item name="obdSurfaceHigh">#FFFFFF</item>
+        <item name="obdOutline">#1A0E1526</item>
+        <item name="obdTextPrimary">#0E1526</item>
+        <item name="obdTextSecondary">#566074</item>
+        <item name="obdAccent">#2C58D6</item>
+        <item name="obdAccentAlt">#08776E</item>
+        <item name="obdAccentContainer">#DCE4F5</item>
+        <item name="obdOnAccent">#FFFFFF</item>
+        <item name="obdTrack">#170E1526</item>
+        <item name="obdIdle">#566074</item>
+        <item name="obdStripe1">#2C58D6</item>
+        <item name="obdStripe2">#08776E</item>
+        <item name="obdRoundel">#0E1526</item>
+        <item name="obdRoundelInk">#ECF0F7</item>
+        <item name="obdRing">#2C58D6</item>
+        <item name="obdOkText">#0A7A3A</item>
+        <item name="obdDanger">#C81E15</item>
+        <item name="obdDangerText">#B3140C</item>
+        <item name="obdSkew">0.0</item>
+        <item name="obdCardRadius">16dp</item>
+        <item name="obdButtonRadius">16dp</item>
+        <item name="obdLayout">cockpit</item>
+        <item name="obdHazeCentre">#D3E0FB</item>
+        <item name="obdHazeMiddle">#E6ECF7</item>
+        <!-- Its panels are see-through glass, so sheets and menus get an opaque white of their own. -->
+        <item name="colorSurfaceContainerLow">#FFFFFF</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="obdDisplayFont">@font/archivo_light</item>
+        <item name="obdTitleFont">@font/archivo_light</item>
+        <item name="colorPrimary">#2C58D6</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DCE4F5</item>
+        <item name="colorOnPrimaryContainer">#0E1526</item>
+        <item name="colorSecondaryContainer">#DCE4F5</item>
+        <item name="colorOnSecondaryContainer">#0E1526</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#0E1526</item>
+        <item name="colorOnSurfaceVariant">#566074</item>
+        <item name="colorOutline">#566074</item>
+        <item name="colorError">#C81E15</item>
+        <item name="android:colorBackground">#ECF0F7</item>
+    </style>
+
+    <!-- Cyberpunk, day: the neon printed in deep ink on a pale, washed-out city -->
+    <style name="Theme.ObdReader.Cyberpunk.Day" parent="Base.ObdReader.Light">
+        <item name="obdBg">#F2EFF8</item>
+        <item name="obdSurface">#FFFFFF</item>
+        <item name="obdSurfaceHigh">#E7E1F3</item>
+        <item name="obdOutline">#CFC5E6</item>
+        <item name="obdTextPrimary">#170F2B</item>
+        <item name="obdTextSecondary">#625889</item>
+        <item name="obdAccent">#B0008A</item>
+        <item name="obdAccentAlt">#006D7D</item>
+        <item name="obdAccentContainer">#E7E1F3</item>
+        <item name="obdOnAccent">#FFFFFF</item>
+        <item name="obdTrack">#DDD5EE</item>
+        <item name="obdIdle">#625889</item>
+        <item name="obdStripe1">#B0008A</item>
+        <item name="obdStripe2">#006D7D</item>
+        <item name="obdRoundel">#170F2B</item>
+        <item name="obdRoundelInk">#00E5F5</item>
+        <item name="obdRing">#006D7D</item>
+        <item name="obdDanger">#D9123E</item>
+        <item name="obdDangerText">#B30F33</item>
+        <item name="obdLayout">cyberpunk</item>
+        <item name="obdHazeCentre">#F5D8EE</item>
+        <item name="obdHazeMiddle">#F1EAF7</item>
+        <item name="obdOkText">#0A6E35</item>
+        <item name="obdSkew">18.0</item>
+        <item name="obdGlow">false</item>
+        <item name="obdDisplayFont">@font/archivo_expanded_bold</item>
+        <item name="obdTitleFont">@font/archivo_expanded_bold</item>
+        <item name="obdCardRadius">0dp</item>
+        <item name="obdButtonRadius">0dp</item>
+        <item name="obdShapeAppearance">@style/ShapeAppearance.Obd.Apex</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Obd.Cut.4</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Obd.Cut.8</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Obd.Cut.12</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Obd.Cut.16</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Obd.Cut.16</item>
+        <item name="colorPrimary">#B0008A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E7E1F3</item>
+        <item name="colorOnPrimaryContainer">#170F2B</item>
+        <item name="colorSecondaryContainer">#E7E1F3</item>
+        <item name="colorOnSecondaryContainer">#170F2B</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#170F2B</item>
+        <item name="colorOnSurfaceVariant">#625889</item>
+        <item name="colorOutline">#625889</item>
+        <item name="colorError">#D9123E</item>
+        <item name="android:colorBackground">#F2EFF8</item>
+    </style>
+
+    <!-- Retro digital, day: the same dash as an unlit LCD, dark segments on grey-green glass -->
+    <style name="Theme.ObdReader.Retro.Day" parent="Base.ObdReader.Light">
+        <item name="obdBg">#C8D2B4</item>
+        <item name="obdSurface">#BAC5A3</item>
+        <item name="obdSurfaceHigh">#D5DDC2</item>
+        <item name="obdOutline">#9AA687</item>
+        <item name="obdTextPrimary">#18231A</item>
+        <item name="obdTextSecondary">#3F4C3A</item>
+        <item name="obdAccent">#18231A</item>
+        <item name="obdAccentAlt">#6E3F00</item>
+        <item name="obdAccentContainer">#D5DDC2</item>
+        <item name="obdOnAccent">#D5DDC2</item>
+        <item name="obdTrack">#ADB997</item>
+        <item name="obdIdle">#3F4C3A</item>
+        <item name="obdStripe1">#18231A</item>
+        <item name="obdStripe2">#6E3F00</item>
+        <item name="obdRoundel">#18231A</item>
+        <item name="obdRoundelInk">#C8D2B4</item>
+        <item name="obdRing">#18231A</item>
+        <item name="obdDanger">#A3160C</item>
+        <item name="obdDangerText">#A3160C</item>
+        <item name="obdWarn">#6E3F00</item>
+        <item name="obdWarnText">#6B3D00</item>
+        <item name="obdWarnContainer">#E2D7B4</item>
+        <item name="obdOk">#18231A</item>
+        <item name="obdOkText">#1C4D2C</item>
+        <item name="obdAccentText">#18231A</item>
+        <item name="colorPrimary">#18231A</item>
+        <item name="colorOnPrimary">#D5DDC2</item>
+        <item name="colorPrimaryContainer">#D5DDC2</item>
+        <item name="colorOnPrimaryContainer">#18231A</item>
+        <item name="colorSecondaryContainer">#D5DDC2</item>
+        <item name="colorOnSecondaryContainer">#18231A</item>
+        <item name="colorSurface">#D5DDC2</item>
+        <item name="colorOnSurface">#18231A</item>
+        <item name="colorOnSurfaceVariant">#3F4C3A</item>
+        <item name="colorOutline">#3F4C3A</item>
+        <item name="colorError">#A3160C</item>
+        <item name="android:colorBackground">#C8D2B4</item>
+        <item name="obdLayout">retro</item>
+        <item name="obdSkew">0.0</item>
+        <item name="obdGlow">false</item>
+        <item name="obdDisplayFont">@font/archivo_condensed_bold</item>
+        <item name="obdTitleFont">@font/archivo_expanded_bold</item>
+        <item name="obdCardRadius">6dp</item>
+        <item name="obdButtonRadius">6dp</item>
+    </style>
+
+    <!-- Rally stage, night: the co-driver's board after dark, paper-white numbers on black -->
+    <style name="Theme.ObdReader.Rally.Night" parent="Base.ObdReader.Dark">
+        <item name="obdBg">#111111</item>
+        <item name="obdSurface">#1B1B1B</item>
+        <item name="obdSurfaceHigh">#242424</item>
+        <item name="obdOutline">#3A3936</item>
+        <item name="obdTextPrimary">#F2F0EA</item>
+        <item name="obdTextSecondary">#A8A59C</item>
+        <item name="obdAccent">#F2F0EA</item>
+        <item name="obdAccentAlt">#FF6A1A</item>
+        <item name="obdAccentContainer">#242424</item>
+        <item name="obdOnAccent">#111111</item>
+        <item name="obdTrack">#2E2E2C</item>
+        <item name="obdIdle">#A8A59C</item>
+        <item name="obdStripe1">#FF6A1A</item>
+        <item name="obdStripe2">#F2F0EA</item>
+        <item name="obdRoundel">#242424</item>
+        <item name="obdRoundelInk">#F2F0EA</item>
+        <item name="obdRing">#FF6A1A</item>
+        <item name="obdDanger">#FF453A</item>
+        <item name="colorPrimary">#F2F0EA</item>
+        <item name="colorOnPrimary">#111111</item>
+        <item name="colorPrimaryContainer">#242424</item>
+        <item name="colorOnPrimaryContainer">#F2F0EA</item>
+        <item name="colorSecondaryContainer">#242424</item>
+        <item name="colorOnSecondaryContainer">#F2F0EA</item>
+        <item name="colorSurface">#1B1B1B</item>
+        <item name="colorOnSurface">#F2F0EA</item>
+        <item name="colorOnSurfaceVariant">#A8A59C</item>
+        <item name="colorOutline">#A8A59C</item>
+        <item name="colorError">#FF453A</item>
+        <item name="android:colorBackground">#111111</item>
+        <item name="obdLayout">rally</item>
+        <item name="obdTitleFont">@font/archivo_expanded_bold</item>
+        <item name="obdSkew">0.0</item>
+        <item name="obdCardRadius">6dp</item>
+        <item name="obdButtonRadius">6dp</item>
+        <item name="obdWarn">#FFB000</item>
+        <item name="obdOk">#2FD573</item>
+    </style>
+
+    <!-- Hairline, day: fine black lines on a white watch face -->
+    <style name="Theme.ObdReader.Hairline.Day" parent="Base.ObdReader.Light">
+        <item name="obdBg">#F7F7F5</item>
+        <item name="obdSurface">#FFFFFF</item>
+        <item name="obdSurfaceHigh">#EDEDEA</item>
+        <item name="obdOutline">#D9D9D5</item>
+        <item name="obdTextPrimary">#0B0B0C</item>
+        <item name="obdTextSecondary">#5F5F63</item>
+        <item name="obdAccent">#0B0B0C</item>
+        <item name="obdAccentAlt">#C23E18</item>
+        <item name="obdAccentContainer">#EDEDEA</item>
+        <item name="obdOnAccent">#F7F7F5</item>
+        <item name="obdTrack">#E1E1DD</item>
+        <item name="obdIdle">#5F5F63</item>
+        <item name="obdStripe1">#C23E18</item>
+        <item name="obdStripe2">#0B0B0C</item>
+        <item name="obdRoundel">#0B0B0C</item>
+        <item name="obdRoundelInk">#F7F7F5</item>
+        <item name="obdRing">#C23E18</item>
+        <item name="obdDanger">#D9231A</item>
+        <item name="obdDangerText">#B3140C</item>
+        <item name="colorPrimary">#0B0B0C</item>
+        <item name="colorOnPrimary">#F7F7F5</item>
+        <item name="colorPrimaryContainer">#EDEDEA</item>
+        <item name="colorOnPrimaryContainer">#0B0B0C</item>
+        <item name="colorSecondaryContainer">#EDEDEA</item>
+        <item name="colorOnSecondaryContainer">#0B0B0C</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#0B0B0C</item>
+        <item name="colorOnSurfaceVariant">#5F5F63</item>
+        <item name="colorOutline">#5F5F63</item>
+        <item name="colorError">#D9231A</item>
+        <item name="android:colorBackground">#F7F7F5</item>
+        <item name="obdLayout">hairline</item>
+        <item name="obdSkew">0.0</item>
+        <item name="obdDisplayFont">@font/archivo_light</item>
+        <item name="obdTitleFont">@font/archivo_regular</item>
+        <item name="obdCardRadius">14dp</item>
+        <item name="obdButtonRadius">24dp</item>
+        <item name="obdOk">#1E9E55</item>
     </style>
 
 </resources>

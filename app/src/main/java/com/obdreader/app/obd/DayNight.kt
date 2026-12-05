@@ -26,10 +26,6 @@ object DayNight {
 
     fun mode(key: String?): Mode = Mode.entries.firstOrNull { it.key == key } ?: Mode.OFF
 
-    /** The style to show: [chosen] when switching is off, else the day or night style. */
-    fun styleFor(mode: Mode, chosen: String?, day: String?, night: String?, isNight: Boolean): String? =
-        if (mode == Mode.OFF) chosen else (if (isNight) night else day) ?: chosen
-
     // ---------- The sun ----------
 
     /** Where the sun counts as set: its centre 0.833° below the horizon (its size plus the air's bending of light). */
