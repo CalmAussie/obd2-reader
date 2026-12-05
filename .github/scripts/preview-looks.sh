@@ -37,9 +37,9 @@ PY
 }
 open_style() {   # $1 style id
   adb shell am force-stop $PKG; sleep 1
-  timeout 60 adb shell am start -W -n $PKG/.MainActivity --es demo_style "$1" --ei demo_speed 94 > /dev/null
+  timeout 60 adb shell am start -W -n $PKG/.MainActivity --es demo_style "$1" --es demo_car Ford,2010,Focus --ei demo_speed 94 > /dev/null
   sleep 5
-  for i in 1 2 3; do tap_text "Allow" > /dev/null || tap_text "Not now" > /dev/null || tap_text "Cancel" > /dev/null || break; done
+  for i in 1 2 3 4; do tap_text "Not listed" > /dev/null || tap_text "Allow" > /dev/null || tap_text "Not now" > /dev/null || tap_text "Cancel" > /dev/null || break; sleep 1; done
 }
 FIRST=1
 for ID in telemetry telemetry_day cockpit cockpit_day cyberpunk cyberpunk_day retro retro_day rally rally_night hairline hairline_day asphalt pitlane; do
