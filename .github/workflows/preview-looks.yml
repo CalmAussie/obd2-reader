@@ -1,0 +1,49 @@
+name: Preview looks (temporary)
+
+# Temporary, for the day and night looks: builds the debug app on this branch and takes pictures of
+# every layout's day and night look on an emulator. Removed before the pull request.
+on:
+  push:
+    branches: [claude/project-thread-re8hxj]
+
+permissions:
+  contents: read
+
+jobs:
+  looks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "9.8.2" }
+      - name: Build and test
+        run: |
+          mkdir -p reports/looks
+          set -o pipefail
+          gradle --no-daemon assembleDebug testDebugUnitTest 2>&1 | tee reports/build.log
+          cp app/build/outputs/apk/debug/*.apk OBD2Reader.apk
+      - name: Keep test results
+        if: always()
+        run: |
+          mkdir -p reports/tests; cp app/build/test-results/testDebugUnitTest/*.xml reports/tests/ 2>/dev/null || true
+          grep -E "^e: |FAILED|error:" reports/build.log > reports/errors.txt || true
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 6000M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/scripts/preview-looks.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: looks, path: reports/ }

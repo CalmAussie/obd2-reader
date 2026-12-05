@@ -66,7 +66,8 @@ class CarTiles(private val car: Context, private val isNight: () -> Boolean) {
             themeId = id; night = dark
             var theme = AppThemes.byId(id)
             val probe = ContextThemeWrapper(car, theme.style)
-            if (probe.themeInt(R.attr.obdIsLight, 0) != 0 && dark) theme = AppThemes.byId("kerb")
+            // A light look on a dark car screen: the same layout's night look (Pit lane: Kerb, its red).
+            if (probe.themeInt(R.attr.obdIsLight, 0) != 0 && dark) theme = if (theme.layout == "livery") AppThemes.byId("kerb") else AppThemes.look(theme, light = false)
             ctx = ContextThemeWrapper(car, theme.style)
             views.clear()
         }
@@ -227,7 +228,7 @@ class CarTiles(private val car: Context, private val isNight: () -> Boolean) {
             val dir = java.io.File(context.filesDir, "car-tiles").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
             val out = mutableListOf<java.io.File>()
             for (theme in AppThemes.ALL) for (night in listOf(true, false)) {
-                if (!night && theme.id !in setOf("pitlane", "rally")) continue
+                if (!night && !theme.light) continue
                 val tiles = CarTiles(context) { night }.apply { themeOverride = theme.id }
                 val readings = listOf(
                     Reading(HEX_SPEED, "km/h", 0, 0f, 240f, null, 87f, false),

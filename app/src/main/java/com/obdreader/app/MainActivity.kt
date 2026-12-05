@@ -322,6 +322,13 @@ open class MainActivity : AppCompatActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Debug builds: the install test opens the app in a given style (demo_style=<id>), with day and night off.
+        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 && savedInstanceState == null) {
+            intent?.getStringExtra("demo_style")?.let { id ->
+                prefs.edit().putString(PREF_THEME, AppThemes.byId(id).id).putString(AppPrefs.STYLE_AUTO, com.obdreader.app.obd.DayNight.Mode.OFF.key).commit()
+                intent.removeExtra("demo_style")
+            }
+        }
         // The chosen theme (or the day or night one) must be set before any view is created.
         shownStyle = com.obdreader.app.ui.StyleClock.styleId(this)
         setTheme(AppThemes.byId(shownStyle).style)

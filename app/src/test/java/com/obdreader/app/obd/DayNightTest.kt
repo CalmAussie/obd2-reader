@@ -52,12 +52,8 @@ class DayNightTest {
         assertEquals(0.0, DayNight.typicalLatitude("UTC"), 0.0)
     }
 
-    @Test fun styleChoice() {
-        assertEquals("kerb", DayNight.styleFor(DayNight.Mode.OFF, "kerb", "pitlane", "telemetry", true))
-        assertEquals("telemetry", DayNight.styleFor(DayNight.Mode.SUN, "kerb", "pitlane", "telemetry", true))
-        assertEquals("pitlane", DayNight.styleFor(DayNight.Mode.LIGHT, "kerb", "pitlane", "telemetry", false))
-        // Night style not picked yet: the chosen style.
-        assertEquals("kerb", DayNight.styleFor(DayNight.Mode.PHONE, "kerb", "pitlane", null, true))
+    // Which style day and night show (always one layout) is tested in ui/DayNightPairTest.
+    @Test fun modes() {
         assertEquals(DayNight.Mode.OFF, DayNight.mode(null))
         assertEquals(DayNight.Mode.LIGHT, DayNight.mode("light"))
     }

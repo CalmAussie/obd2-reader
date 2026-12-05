@@ -293,7 +293,7 @@
 
     <!-- Day and night styles -->
     <string name="day_night_title">Day and night</string>
-    <string name="day_night_intro">Show one style by day and another by night. The switch fades over gently, and waits while you\'re using the screen.</string>
+    <string name="day_night_intro">Show one style by day and another by night. Both keep the same layout, so only the colours change. The switch fades over gently, and waits while you\'re using the screen.</string>
     <string name="day_night_no_sensor">This phone has no light sensor, so \"With the light around the phone\" goes by sunset and sunrise instead.</string>
     <string name="day_night_privacy">Sunset and sunrise are worked out on your phone from the date, the time and roughly where you are: the phone\'s last known location if you\'ve let the app use location, or else your time zone. Your location is never saved or sent anywhere.</string>
     <string name="day_night_car">Android Auto goes by your car\'s own day and night (its light sensor or headlights), with the same day and night styles. Widgets follow the phone\'s style.</string>
@@ -301,6 +301,9 @@
     <string name="night_style">Night style</string>
     <string name="day_style_set">Day style: %1$s</string>
     <string name="night_style_set">Night style: %1$s</string>
+    <!-- Picking a day or night style in another layout moves the other one to that layout too. -->
+    <string name="night_style_follows">Day style: %1$s. Night style: %2$s, to keep the same layout.</string>
+    <string name="day_style_follows">Night style: %1$s. Day style: %2$s, to keep the same layout.</string>
     <string name="day_night_now_day">Now: day style.</string>
     <string name="day_night_now_night">Now: night style.</string>
     <string name="day_night_next_day">Day style from %1$s.</string>

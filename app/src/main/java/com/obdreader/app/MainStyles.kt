@@ -23,7 +23,6 @@ import com.obdreader.app.MainActivity.Companion.reopenAppearance
 import com.obdreader.app.session.AppPrefs
 import com.obdreader.app.ui.AppThemes
 import com.obdreader.app.ui.ThemeSwatchView
-import com.obdreader.app.ui.themeBool
 import com.obdreader.app.ui.themeColor
 import com.obdreader.app.ui.themeShape
 import com.obdreader.app.ui.uiTypeface
@@ -158,11 +157,23 @@ internal fun MainActivity.showThemePicker() {
 }
 /** Saves a style: the chosen one, or with switching on, the day or night one ([slot]). */
 internal fun MainActivity.applyTheme(theme: AppThemes.AppTheme, slot: String = PREF_THEME) {
-    prefs.edit().putString(slot, theme.id).apply()
+    val edit = prefs.edit().putString(slot, theme.id)
+    var followed: AppThemes.AppTheme? = null
+    if (slot != PREF_THEME) {
+        // Day and night share one layout: a style in another layout takes the other slot along, to
+        // that layout's own night or day look. The style picked is the one the layout comes from.
+        val other = if (slot == AppPrefs.STYLE_NIGHT) AppPrefs.STYLE_DAY else AppPrefs.STYLE_NIGHT
+        val was = com.obdreader.app.ui.StyleClock.pair(prefs).let { if (other == AppPrefs.STYLE_DAY) it.first else it.second }
+        val now = if (was.layout == theme.layout) was else AppThemes.look(theme, light = other == AppPrefs.STYLE_DAY)
+        edit.putString(other, now.id).putString(PREF_THEME, theme.id)
+        if (now != was) followed = now
+    }
+    edit.apply()
+    val note = followed?.let { getString(if (slot == AppPrefs.STYLE_DAY) R.string.night_style_follows else R.string.day_style_follows, theme.name, it.name) }
     // Redraws every screen in the new style, if it's the one showing now. The car connection lives
     // outside this screen, so it carries on uninterrupted.
-    if (com.obdreader.app.ui.StyleClock.styleId(this) != shownStyle) switchStyle()
-    else toast(getString(if (slot == AppPrefs.STYLE_NIGHT) R.string.night_style_set else R.string.day_style_set, theme.name))
+    if (com.obdreader.app.ui.StyleClock.styleId(this) != shownStyle) { note?.let { toast(it) }; switchStyle() }
+    else toast(note ?: getString(if (slot == AppPrefs.STYLE_NIGHT) R.string.night_style_set else R.string.day_style_set, theme.name))
 }
 // ---------- Day and night styles ----------
 
@@ -190,11 +201,14 @@ internal fun MainActivity.setDayNight(mode: com.obdreader.app.obd.DayNight.Mode)
     if (mode == com.obdreader.app.obd.DayNight.Mode.OFF) {
         // Off: keep the style showing now.
         edit.putString(PREF_THEME, showing.id)
-    } else if (prefs.getString(AppPrefs.STYLE_DAY, null) == null || prefs.getString(AppPrefs.STYLE_NIGHT, null) == null) {
-        // First time on: the chosen style for whichever it suits, and a light or dark one for the other.
-        val light = android.view.ContextThemeWrapper(this, showing.style).themeBool(R.attr.obdIsLight)
-        edit.putString(AppPrefs.STYLE_DAY, if (light) showing.id else if (showing.ownLayout) "rally" else "pitlane")
-        edit.putString(AppPrefs.STYLE_NIGHT, if (light) "asphalt" else showing.id)
+    } else {
+        // On: the style showing now keeps its layout. The day and night styles stay as they were if
+        // they're in that layout, else they're its own day and night looks.
+        val day = AppThemes.byId(prefs.getString(AppPrefs.STYLE_DAY, null)).takeIf { prefs.contains(AppPrefs.STYLE_DAY) && it.layout == showing.layout }
+        val night = AppThemes.byId(prefs.getString(AppPrefs.STYLE_NIGHT, null)).takeIf { prefs.contains(AppPrefs.STYLE_NIGHT) && it.layout == showing.layout }
+        edit.putString(PREF_THEME, showing.id)
+        edit.putString(AppPrefs.STYLE_DAY, (day ?: AppThemes.look(showing, light = true)).id)
+        edit.putString(AppPrefs.STYLE_NIGHT, (night ?: AppThemes.look(showing, light = false)).id)
     }
     edit.apply()
     restartStyleWatch()

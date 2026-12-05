@@ -48,7 +48,8 @@ object CarLivery {
     fun colours(context: Context): Colours {
         val night = (context as? androidx.car.app.CarContext)?.isDarkMode ?: false
         val id = com.obdreader.app.ui.StyleClock.carStyleId(context, night)
-        return COLOURS[id] ?: COLOURS.getValue("asphalt")
+        // The day and night looks of a layout share its colours here (the car's screen is always dark).
+        return COLOURS[id] ?: COLOURS[com.obdreader.app.ui.AppThemes.byId(id).layout] ?: COLOURS.getValue("asphalt")
     }
 
     fun accent(context: Context): CarColor = colours(context).accent.let { CarColor.createCustom(it, it) }

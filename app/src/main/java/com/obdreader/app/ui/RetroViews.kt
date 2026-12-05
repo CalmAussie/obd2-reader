@@ -56,6 +56,8 @@ class RetroDashView @JvmOverloads constructor(context: Context, attrs: Attribute
     private val smoothSpeed = SmoothValue(tauMs = 120f, settle = 0.05f)
     private val smoothRpm = SmoothValue(tauMs = 110f, settle = 2f)
     private val glow = context.themeColor(R.attr.obdStripe1)
+    /** Glowing digits on the night look; the day look is an unlit LCD, with crisp digits and no glow. */
+    private val lit = context.themeBool(R.attr.obdGlow)
     private val amber = context.themeColor(R.attr.obdStripe2)
     private val red = context.themeColor(R.attr.obdDanger)
     private val muted = context.themeColor(R.attr.obdTextSecondary)
@@ -142,7 +144,7 @@ class RetroDashView @JvmOverloads constructor(context: Context, attrs: Attribute
         number.color = track
         canvas.drawText(lcdGhost(cells, 0), 18f, 202f, number)
         number.color = glow
-        number.setShadowLayer(12f, 0f, 0f, ColorUtils.setAlphaComponent(glow, 200))
+        if (lit) number.setShadowLayer(12f, 0f, 0f, ColorUtils.setAlphaComponent(glow, 200))
         canvas.drawText(lcdCells(s, cells), 18f, 202f, number)
 
         // Engine speed in amber on the right, on its own four LCD cells, with the drive's top speed under it.
@@ -156,7 +158,7 @@ class RetroDashView @JvmOverloads constructor(context: Context, attrs: Attribute
         number.color = track
         canvas.drawText(lcdGhost(rCells, 0), W - 16f, 186f, number)
         number.color = if (hot) red else amber
-        number.setShadowLayer(8f, 0f, 0f, ColorUtils.setAlphaComponent(if (hot) red else amber, 180))
+        if (lit) number.setShadowLayer(8f, 0f, 0f, ColorUtils.setAlphaComponent(if (hot) red else amber, 180))
         canvas.drawText(lcdCells(r, rCells), W - 16f, 186f, number)
         number.clearShadowLayer()
         top?.let { canvas.drawText("TOP ${it.roundToInt()}", W - 16f, 206f, label) }
@@ -184,6 +186,8 @@ class RetroChipView(
     private var value: Float? = null
     private val smooth = SmoothValue(tauMs = 110f, settle = if (decimals > 0) 0.01f else 0.05f)
     private val glow = context.themeColor(R.attr.obdStripe1)
+    /** Glowing digits on the night look; the day look is an unlit LCD, with crisp digits and no glow. */
+    private val lit = context.themeBool(R.attr.obdGlow)
     private val muted = context.themeColor(R.attr.obdTextSecondary)
     private val surface = context.themeColor(R.attr.obdSurface)
     private val outline = context.themeColor(R.attr.obdOutline)
@@ -253,7 +257,7 @@ class RetroChipView(
             number.color = track
             canvas.drawText(ghost, pad, dp(50f), number)
             number.color = c
-            number.setShadowLayer(dp(5f), 0f, 0f, ColorUtils.setAlphaComponent(c, 170))
+            if (lit) number.setShadowLayer(dp(5f), 0f, 0f, ColorUtils.setAlphaComponent(c, 170))
             canvas.drawText(lcdCells(shown, n).let { if (shown == null && decimals > 0) it.dropLast(decimals) + "." + it.takeLast(decimals) else it }, pad, dp(50f), number)
             number.clearShadowLayer()
             canvas.drawText(unit, pad + number.measureText(ghost) + dp(6f), dp(50f), unitPaint)
