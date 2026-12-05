@@ -522,10 +522,11 @@ close_trip() {
 adb shell am start -n $PKG/.HomeActivity --ei demo_speed 188 > /dev/null 2>&1; sleep 2
 for PASS in normal small; do
 if [ $PASS = small ]; then adb shell wm density 480; adb shell settings put system font_scale 1.15; sleep 3; fi
-for STYLE in "Endurance" "Kerb" "Pit lane" "Drift" "Apex" "British racing" "Race telemetry" "Digital cockpit" "Cyberpunk" "Retro digital" "Rally stage" "Hairline" "Asphalt"; do
+for STYLE in "Endurance" "Kerb" "Pit lane" "Drift" "Apex" "British racing" "Race telemetry" "Race telemetry day" "Digital cockpit" "Digital cockpit day" "Cyberpunk" "Cyberpunk day" "Retro digital" "Retro digital day" "Rally stage" "Rally stage night" "Hairline" "Hairline day" "Asphalt"; do
   [ $PASS = normal ] && [ "$STYLE" = "Asphalt" ] && continue
-  # The livery colourways share one layout: the small phone checks it once, as Asphalt.
-  [ $PASS = small ] && case "$STYLE" in Endurance|Kerb|"Pit lane"|Drift|Apex|"British racing") continue;; esac
+  # The livery colourways share one layout: the small phone checks it once, as Asphalt. The day
+  # and night looks (2.5.28) share their layout too: the small phone checks only the first look.
+  [ $PASS = small ] && case "$STYLE" in Endurance|Kerb|"Pit lane"|Drift|Apex|"British racing"|*" day"|*" night") continue;; esac
   SLUG=$(echo "$STYLE" | tr ' A-Z' '-a-z'); [ $PASS = small ] && SLUG="small-$SLUG"
   disconnect_app   # disconnect, so the screen is still
   # The drive just ended was in the light Pit lane style: keep its trip summary for the design check.

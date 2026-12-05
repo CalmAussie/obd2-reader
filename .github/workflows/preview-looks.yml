@@ -7,7 +7,7 @@ on:
     branches: [claude/project-thread-re8hxj]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   looks:
@@ -47,3 +47,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: looks, path: reports/ }
+      - name: Keep the pictures on this branch (artifacts can't be downloaded from the review session)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_REF_NAME"; git checkout -B looks-out "origin/$GITHUB_REF_NAME"
+          rm -rf preview-looks; mkdir -p preview-looks
+          cp reports/looks/*.png reports/looks/*.txt preview-looks/ 2>/dev/null || true
+          cp reports/errors.txt preview-looks/ 2>/dev/null || true
+          grep -l "<failure" reports/tests/*.xml > preview-looks/failed-tests.txt 2>/dev/null || true
+          git add -f preview-looks && git commit -qm "Preview looks: pictures from run $GITHUB_RUN_ID" && git push origin "HEAD:$GITHUB_REF_NAME"
