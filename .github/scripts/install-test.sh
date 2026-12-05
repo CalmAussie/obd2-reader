@@ -611,6 +611,12 @@ PY
     adb shell input swipe 540 1500 540 800 300; sleep 1; shot 5t5-telemetry-diagnostics-rows
     tap_tab Dashboard; sleep 2; scroll_top; sleep 3
   fi
+  # The light day looks of the glass and neon layouts: their Graphs and Diagnostics tabs too (2.5.28).
+  if [ $PASS = normal ] && { [ "$STYLE" = "Digital cockpit day" ] || [ "$STYLE" = "Cyberpunk day" ]; }; then
+    tap_tab Graphs; sleep 4; shot "5g-$SLUG-graphs"
+    diag_top; sleep 1; shot "5d-$SLUG-diagnostics"
+    tap_tab Dashboard; sleep 2; scroll_top; sleep 3
+  fi
   # Digital cockpit: a sheet must be solid (it was see-through glass before 2.5.11).
   if [ $PASS = normal ] && [ "$STYLE" = "Digital cockpit" ]; then
     if tap_text "Style"; then sleep 2; shot 5c1-cockpit-sheet; adb shell input keyevent KEYCODE_BACK; sleep 2

@@ -169,7 +169,7 @@ internal fun MainActivity.applyTheme(theme: AppThemes.AppTheme, slot: String = P
         if (now != was) followed = now
     }
     edit.apply()
-    val note = followed?.let { getString(if (slot == AppPrefs.STYLE_DAY) R.string.night_style_follows else R.string.day_style_follows, theme.name, it.name) }
+    val note = followed?.let { getString(if (slot == AppPrefs.STYLE_DAY) R.string.night_style_follows else R.string.day_style_follows, it.name) }
     // Redraws every screen in the new style, if it's the one showing now. The car connection lives
     // outside this screen, so it carries on uninterrupted.
     if (com.obdreader.app.ui.StyleClock.styleId(this) != shownStyle) { note?.let { toast(it) }; switchStyle() }
